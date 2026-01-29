@@ -168,6 +168,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
                 _employee.Role = txtRole.Text;
                 _employee.WorkplaceId = (int)comboxWorkplace.SelectedValue!;
                 _employee.IsDeleted = chkboxIsDeleted.Checked;
+                _employee.UpdatedAt = DateTime.Now;
 
                 _serviceEmp.Update(_employee);
                 MessageBox.Show("Cập nhật nhân viên thành công!");
@@ -184,6 +185,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
                     Role = txtRole.Text,
                     WorkplaceId = (int)comboxWorkplace.SelectedValue!,
                     CreatedAt = DateTime.Now,
+                    UpdatedAt = null,
                     IsDeleted = false
                 };
                 _serviceEmp.Add(employee);

@@ -14,5 +14,6 @@ namespace PhoneCareApp.DTO
         public string Address { get; set; } = "";
         public string HomePhone { get; set; } = "";
         public string Hotline { get; set; } = "";
+        public bool IsDeleted { get; set; }
     }
 }

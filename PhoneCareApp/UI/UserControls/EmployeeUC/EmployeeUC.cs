@@ -26,9 +26,6 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
 
         private void EmployeeUC_Load(object sender, EventArgs e)
         {
-            dgvNV.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvNV.MultiSelect = false;
-            dgvNV.ReadOnly = true;
             LoadEmployees();
         }
 

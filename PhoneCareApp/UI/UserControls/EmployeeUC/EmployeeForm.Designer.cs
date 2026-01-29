@@ -234,7 +234,7 @@
             Controls.Add(label1);
             Name = "EmployeeForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Quản lý nhân viên";
+            Text = "Thêm nhân viên mới";
             Load += EmployeeForm_Load;
             ResumeLayout(false);
             PerformLayout();

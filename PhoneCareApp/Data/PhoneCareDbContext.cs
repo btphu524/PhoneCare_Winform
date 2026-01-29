@@ -232,6 +232,8 @@ namespace PhoneCareApp.Data
                     Address = "123 Kim Mã, Ba Đình",
                     HomePhone = "0281111111",
                     Hotline = "0909000001",
+                    CreatedAt = DateTime.Now,
+                    UpdatedAt = null,
                     IsDeleted = false
                 },
                 new Workplace
@@ -242,6 +244,8 @@ namespace PhoneCareApp.Data
                     Address = "456 Dịch Vọng, Cầu Giấy",
                     HomePhone = "0282222222",
                     Hotline = "0909000002",
+                    CreatedAt = DateTime.Now,
+                    UpdatedAt = null,
                     IsDeleted = false
                 }
             );

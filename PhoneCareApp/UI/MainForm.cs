@@ -2,6 +2,7 @@
 using PhoneCareApp.UI;
 using PhoneCareApp.UI.UserControls;
 using PhoneCareApp.UI.UserControls.EmployeeUC;
+using PhoneCareApp.UI.UserControls.WorkplaceUC;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -39,6 +40,7 @@ namespace PhoneCareApp
             {
                 ScreenType.HomeUC => new HomeUC(),
                 ScreenType.EmployeeUC => new EmployeeUC(),
+                ScreenType.WorkplaceUC => new WorkplaceUC(),
                 _ => throw new NotImplementedException()
             };
         }
@@ -65,6 +67,11 @@ namespace PhoneCareApp
         private void mnuQLNV_Click(object sender, EventArgs e)
         {
             LoadScreen(ScreenType.EmployeeUC);
+        }
+
+        private void mnuQLCN_Click(object sender, EventArgs e)
+        {
+            LoadScreen(ScreenType.WorkplaceUC);
         }
     }
 }

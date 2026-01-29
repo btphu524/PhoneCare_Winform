@@ -33,7 +33,6 @@
             mnuQuanTri = new ToolStripMenuItem();
             mnuQLNV = new ToolStripMenuItem();
             mnuQLCN = new ToolStripMenuItem();
-            mnuQLDV = new ToolStripMenuItem();
             mnuDonHang = new ToolStripMenuItem();
             mnuTaiKhoan = new ToolStripMenuItem();
             mnuTroGiup = new ToolStripMenuItem();
@@ -60,7 +59,7 @@
             // 
             // mnuQuanTri
             // 
-            mnuQuanTri.DropDownItems.AddRange(new ToolStripItem[] { mnuQLNV, mnuQLCN, mnuQLDV });
+            mnuQuanTri.DropDownItems.AddRange(new ToolStripItem[] { mnuQLNV, mnuQLCN });
             mnuQuanTri.Name = "mnuQuanTri";
             mnuQuanTri.Size = new Size(76, 24);
             mnuQuanTri.Text = "Quản trị";
@@ -77,12 +76,7 @@
             mnuQLCN.Name = "mnuQLCN";
             mnuQLCN.Size = new Size(224, 26);
             mnuQLCN.Text = "Quản lý chi nhánh";
-            // 
-            // mnuQLDV
-            // 
-            mnuQLDV.Name = "mnuQLDV";
-            mnuQLDV.Size = new Size(224, 26);
-            mnuQLDV.Text = "Quản lý dịch vụ";
+            mnuQLCN.Click += mnuQLCN_Click;
             // 
             // mnuDonHang
             // 
@@ -137,7 +131,6 @@
         private ToolStripMenuItem mnuTaiKhoan;
         private ToolStripMenuItem mnuTroGiup;
         private ToolStripMenuItem mnuQLCN;
-        private ToolStripMenuItem mnuQLDV;
         private Panel pnlContent;
         private ToolStripMenuItem mnuTrangChu;
     }

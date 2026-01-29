@@ -14,6 +14,8 @@ namespace PhoneCareApp.Models
         public string Address { get; set; } = null!;
         public string HomePhone { get; set; } = null!;
         public string Hotline { get; set; } = null!;
+        public DateTime CreatedAt { get; set; }
+        public DateTime? UpdatedAt { get; set; }
         public bool IsDeleted { get; set; }
 
 

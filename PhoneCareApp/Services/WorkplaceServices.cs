@@ -16,15 +16,15 @@ namespace PhoneCareApp.Services
         {
             using var db = new PhoneCareDbContext();
             return db.Workplaces
-                    .Where(e => !e.IsDeleted)
-                    .Select(e => new WorkplaceDTO
+                    .Select(w => new WorkplaceDTO
                     {
-                        WorkplaceId = e.WorkplaceId,
-                        Code = e.Code,
-                        Name = e.Name,
-                        Address = e.Address,
-                        HomePhone = e.HomePhone,
-                        Hotline = e.Hotline
+                        WorkplaceId = w.WorkplaceId,
+                        Code = w.Code,
+                        Name = w.Name,
+                        Address = w.Address,
+                        HomePhone = w.HomePhone,
+                        Hotline = w.Hotline,
+                        IsDeleted = w.IsDeleted
                     })
                     .AsNoTracking()
                     .ToList();
@@ -55,21 +55,74 @@ namespace PhoneCareApp.Services
             }
         }
 
-        //public List<Employee> Search(string keyword)
-        //{
-        //    using var db = new PhoneCareDbContext();
-        //    keyword = keyword.Trim().ToLower();
-        //    return db.Employees
-        //            .Include(e => e.Workplace)
-        //            .AsNoTracking()
-        //            .Where(e => !e.IsDeleted &&
-        //                        (e.FullName.ToLower().Contains(keyword) ||
-        //                         e.Username.ToLower().Contains(keyword) ||
-        //                         e.Email.ToLower().Contains(keyword) ||
-        //                         e.Phone.ToLower().Contains(keyword) ||
-        //                         e.Role.ToLower().Contains(keyword) ||
-        //                         e.Workplace.Name.ToLower().Contains(keyword)))
-        //            .ToList();
-        //}
+        public List<WorkplaceDTO> Search(string keyword)
+        {
+            using var db = new PhoneCareDbContext();
+            keyword = keyword.Trim().ToLower();
+            return db.Workplaces
+                    .AsNoTracking()
+                    .Where(w =>
+                        w.Name.ToLower().Contains(keyword) ||
+                        w.Address.ToLower().Contains(keyword) ||
+                        w.Code.ToLower().Contains(keyword)
+                    )
+                    .Select(w => new WorkplaceDTO
+                    {
+                        WorkplaceId = w.WorkplaceId,
+                        Code = w.Code,
+                        Name = w.Name,
+                        Address = w.Address,
+                        HomePhone = w.HomePhone,
+                        Hotline = w.Hotline,
+                        IsDeleted = w.IsDeleted
+                    })
+                    .ToList();
+        }
+
+        public Workplace GetById(int id)
+        {
+            using var db = new PhoneCareDbContext();
+            return db.Workplaces.Find(id);
+        }
+
+        public bool IsCodeExists(string code, int? excludeId = -1)
+        {
+            using var db = new PhoneCareDbContext();
+            return db.Workplaces.Any(w =>
+                w.Code == code &&
+                !w.IsDeleted &&
+                (excludeId == -1 || w.WorkplaceId != excludeId)
+            );
+        }
+
+        public bool IsAddressExists(string address, int? excludeId = -1)
+        {
+            using var db = new PhoneCareDbContext();
+            return db.Workplaces.Any(w =>
+                w.Address == address &&
+                !w.IsDeleted &&
+                (excludeId == -1 || w.WorkplaceId != excludeId)
+            );
+        }
+
+        public bool IsHomePhoneExists(string phone, int? excludeId = -1)
+        {
+            using var db = new PhoneCareDbContext();
+            return db.Workplaces.Any(w =>
+                w.HomePhone == phone &&
+                !w.IsDeleted &&
+                (excludeId == -1 || w.WorkplaceId != excludeId)
+            );
+        }
+
+        public bool IsHotlineExists(string phone, int? excludeId = -1)
+        {
+            using var db = new PhoneCareDbContext();
+            return db.Workplaces.Any(w =>
+                w.Hotline == phone &&
+                !w.IsDeleted &&
+                (excludeId == -1 || w.WorkplaceId != excludeId)
+            );
+        }
     }
 }

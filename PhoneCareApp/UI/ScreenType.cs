@@ -9,6 +9,7 @@ namespace PhoneCareApp.UI
     public enum ScreenType
     {
         HomeUC,
-        EmployeeUC
+        EmployeeUC,
+        WorkplaceUC,
     }
 }

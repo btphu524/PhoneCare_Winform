@@ -119,6 +119,5 @@ namespace PhoneCareApp.Services
                 (excludeId == -1 || e.EmployeeId != excludeId)
             );
         }
-
     }
 }

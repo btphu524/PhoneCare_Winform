@@ -87,7 +87,7 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 1,
-                            CreatedAt = new DateTime(2026, 1, 28, 16, 3, 37, 524, DateTimeKind.Local).AddTicks(7551),
+                            CreatedAt = new DateTime(2026, 1, 29, 16, 7, 15, 32, DateTimeKind.Local).AddTicks(9906),
                             Email = "admin@phonecare.com",
                             FullName = "Admin System",
                             IsDeleted = false,
@@ -100,7 +100,7 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 2,
-                            CreatedAt = new DateTime(2026, 1, 28, 16, 3, 37, 524, DateTimeKind.Local).AddTicks(7563),
+                            CreatedAt = new DateTime(2026, 1, 29, 16, 7, 15, 32, DateTimeKind.Local).AddTicks(9917),
                             Email = "staff01@phonecare.com",
                             FullName = "Nguyễn Văn A",
                             IsDeleted = false,
@@ -113,7 +113,7 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 3,
-                            CreatedAt = new DateTime(2026, 1, 28, 16, 3, 37, 524, DateTimeKind.Local).AddTicks(7565),
+                            CreatedAt = new DateTime(2026, 1, 29, 16, 7, 15, 32, DateTimeKind.Local).AddTicks(9920),
                             Email = "staff02@phonecare.com",
                             FullName = "Trần Thị B",
                             IsDeleted = false,
@@ -473,6 +473,9 @@ namespace PhoneCareApp.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("HomePhone")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -493,6 +496,9 @@ namespace PhoneCareApp.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("WorkplaceId");
 
                     b.HasIndex("Code")
@@ -506,6 +512,7 @@ namespace PhoneCareApp.Migrations
                             WorkplaceId = 1,
                             Address = "123 Kim Mã, Ba Đình",
                             Code = "BĐ",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HomePhone = "0281111111",
                             Hotline = "0909000001",
                             IsDeleted = false,
@@ -516,6 +523,7 @@ namespace PhoneCareApp.Migrations
                             WorkplaceId = 2,
                             Address = "456 Dịch Vọng, Cầu Giấy",
                             Code = "CG",
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HomePhone = "0282222222",
                             Hotline = "0909000002",
                             IsDeleted = false,
