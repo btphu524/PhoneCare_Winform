@@ -1,7 +1,7 @@
 ﻿using PhoneCareApp.Models;
 using PhoneCareApp.UI;
-using PhoneCareApp.UI.Base;
 using PhoneCareApp.UI.UserControls;
+using PhoneCareApp.UI.UserControls.EmployeeUC;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,7 +17,7 @@ namespace PhoneCareApp
     public partial class MainForm : Form
     {
         private Employee _currentEmployee;
-        private Dictionary<ScreenType, BaseUC> _screens = new();
+        private Dictionary<ScreenType, UserControl> _screens = new();
         public MainForm(Employee employee)
         {
             InitializeComponent();
@@ -33,7 +33,7 @@ namespace PhoneCareApp
             LoadScreen(ScreenType.HomeUC);
         }
 
-        private BaseUC CreateUC(ScreenType screen)
+        private UserControl CreateUC(ScreenType screen)
         {
             return screen switch
             {
@@ -55,13 +55,16 @@ namespace PhoneCareApp
             var uc = _screens[screen];
             uc.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(uc);
-
-            uc.OnShow(); // lifecycle
         }
 
         private void mnuTrangChu_Click(object sender, EventArgs e)
         {
             LoadScreen(ScreenType.HomeUC);
+        }
+
+        private void mnuQLNV_Click(object sender, EventArgs e)
+        {
+            LoadScreen(ScreenType.EmployeeUC);
         }
     }
 }

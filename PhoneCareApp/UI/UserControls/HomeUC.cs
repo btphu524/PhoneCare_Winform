@@ -1,5 +1,4 @@
-﻿using PhoneCareApp.UI.Base;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,15 +10,11 @@ using System.Windows.Forms;
 
 namespace PhoneCareApp.UI.UserControls
 {
-    public partial class HomeUC : BaseUC
+    public partial class HomeUC : UserControl
     {
         public HomeUC()
         {
             InitializeComponent();
-        }
-
-        public override void OnShow()
-        {
         }
     }
 }

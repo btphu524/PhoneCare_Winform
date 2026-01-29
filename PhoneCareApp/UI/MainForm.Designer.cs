@@ -68,19 +68,20 @@
             // mnuQLNV
             // 
             mnuQLNV.Name = "mnuQLNV";
-            mnuQLNV.Size = new Size(209, 26);
+            mnuQLNV.Size = new Size(224, 26);
             mnuQLNV.Text = "Quản lý nhân viên";
+            mnuQLNV.Click += mnuQLNV_Click;
             // 
             // mnuQLCN
             // 
             mnuQLCN.Name = "mnuQLCN";
-            mnuQLCN.Size = new Size(209, 26);
+            mnuQLCN.Size = new Size(224, 26);
             mnuQLCN.Text = "Quản lý chi nhánh";
             // 
             // mnuQLDV
             // 
             mnuQLDV.Name = "mnuQLDV";
-            mnuQLDV.Size = new Size(209, 26);
+            mnuQLDV.Size = new Size(224, 26);
             mnuQLDV.Text = "Quản lý dịch vụ";
             // 
             // mnuDonHang
