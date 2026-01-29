@@ -14,15 +14,15 @@ namespace PhoneCareApp
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            using (var loginForm = new LoginForm())
+            while (true)
             {
-                if (loginForm.ShowDialog() == DialogResult.OK)
+                using (var loginForm = new LoginForm())
                 {
-                    Application.Run(new MainForm(loginForm.LoggedInEmployee));
-                }
-                else
-                {
-                    Application.Exit();
+                    if (loginForm.ShowDialog() != DialogResult.OK)
+                        break;
+                    else
+                        Application.Run(new MainForm(loginForm.LoggedInEmployee));
+
                 }
             }
         }

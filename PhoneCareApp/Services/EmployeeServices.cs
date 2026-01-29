@@ -119,5 +119,25 @@ namespace PhoneCareApp.Services
                 (excludeId == -1 || e.EmployeeId != excludeId)
             );
         }
+
+        public bool ChangePassword(
+                    int employeeId,
+                    string oldPassword,
+                    string newPassword)
+        {
+            using var db = new PhoneCareDbContext();
+
+            var emp = db.Employees
+                        .FirstOrDefault(e => e.EmployeeId == employeeId && !e.IsDeleted);
+
+            if (emp.Password != oldPassword) return false;
+
+            emp.Password = newPassword;
+            emp.UpdatedAt = DateTime.Now;
+
+            db.SaveChanges();
+
+            return true;
+        }
     }
 }

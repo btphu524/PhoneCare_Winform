@@ -3,6 +3,7 @@ using PhoneCareApp.UI;
 using PhoneCareApp.UI.UserControls;
 using PhoneCareApp.UI.UserControls.EmployeeUC;
 using PhoneCareApp.UI.UserControls.WorkplaceUC;
+using PhoneCareApp.UI.UserControls.AccountUC;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -41,6 +42,7 @@ namespace PhoneCareApp
                 ScreenType.HomeUC => new HomeUC(),
                 ScreenType.EmployeeUC => new EmployeeUC(),
                 ScreenType.WorkplaceUC => new WorkplaceUC(),
+                ScreenType.AccountUC => new AccountUC(_currentEmployee),
                 _ => throw new NotImplementedException()
             };
         }
@@ -72,6 +74,24 @@ namespace PhoneCareApp
         private void mnuQLCN_Click(object sender, EventArgs e)
         {
             LoadScreen(ScreenType.WorkplaceUC);
+        }
+
+        private void mnuTaiKhoan_Click(object sender, EventArgs e)
+        {
+            LoadScreen(ScreenType.AccountUC);
+        }
+
+        private void mnuDangXuat_Click(object sender, EventArgs e)
+        {
+            var confirm = MessageBox.Show(
+                "Bạn có chắc chắn muốn đăng xuất?",
+                "Xác nhận",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes) return;
+
+            this.Close();
         }
     }
 }

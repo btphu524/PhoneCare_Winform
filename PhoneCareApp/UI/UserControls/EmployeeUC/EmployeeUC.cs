@@ -45,6 +45,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
                 }
             }
         }
+
         private void dgvNV_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvNV.CurrentRow == null)

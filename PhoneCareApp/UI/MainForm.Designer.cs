@@ -37,13 +37,14 @@
             mnuTaiKhoan = new ToolStripMenuItem();
             mnuTroGiup = new ToolStripMenuItem();
             pnlContent = new Panel();
+            mnuDangXuat = new ToolStripMenuItem();
             menu.SuspendLayout();
             SuspendLayout();
             // 
             // menu
             // 
             menu.ImageScalingSize = new Size(20, 20);
-            menu.Items.AddRange(new ToolStripItem[] { mnuTrangChu, mnuQuanTri, mnuDonHang, mnuTaiKhoan, mnuTroGiup });
+            menu.Items.AddRange(new ToolStripItem[] { mnuTrangChu, mnuQuanTri, mnuDonHang, mnuTaiKhoan, mnuTroGiup, mnuDangXuat });
             menu.Location = new Point(0, 0);
             menu.Name = "menu";
             menu.Size = new Size(1282, 28);
@@ -67,14 +68,14 @@
             // mnuQLNV
             // 
             mnuQLNV.Name = "mnuQLNV";
-            mnuQLNV.Size = new Size(224, 26);
+            mnuQLNV.Size = new Size(209, 26);
             mnuQLNV.Text = "Quản lý nhân viên";
             mnuQLNV.Click += mnuQLNV_Click;
             // 
             // mnuQLCN
             // 
             mnuQLCN.Name = "mnuQLCN";
-            mnuQLCN.Size = new Size(224, 26);
+            mnuQLCN.Size = new Size(209, 26);
             mnuQLCN.Text = "Quản lý chi nhánh";
             mnuQLCN.Click += mnuQLCN_Click;
             // 
@@ -89,6 +90,7 @@
             mnuTaiKhoan.Name = "mnuTaiKhoan";
             mnuTaiKhoan.Size = new Size(85, 24);
             mnuTaiKhoan.Text = "Tài khoản";
+            mnuTaiKhoan.Click += mnuTaiKhoan_Click;
             // 
             // mnuTroGiup
             // 
@@ -103,6 +105,13 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1282, 725);
             pnlContent.TabIndex = 1;
+            // 
+            // mnuDangXuat
+            // 
+            mnuDangXuat.Name = "mnuDangXuat";
+            mnuDangXuat.Size = new Size(91, 24);
+            mnuDangXuat.Text = "Đăng xuất";
+            mnuDangXuat.Click += mnuDangXuat_Click;
             // 
             // MainForm
             // 
@@ -133,5 +142,6 @@
         private ToolStripMenuItem mnuQLCN;
         private Panel pnlContent;
         private ToolStripMenuItem mnuTrangChu;
+        private ToolStripMenuItem mnuDangXuat;
     }
 }
