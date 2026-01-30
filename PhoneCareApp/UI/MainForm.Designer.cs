@@ -84,6 +84,7 @@
             mnuDonHang.Name = "mnuDonHang";
             mnuDonHang.Size = new Size(88, 24);
             mnuDonHang.Text = "Đơn hàng";
+            mnuDonHang.Click += mnuDonHang_Click;
             // 
             // mnuCaiDat
             // 
@@ -95,14 +96,14 @@
             // mnuTaiKhoan
             // 
             mnuTaiKhoan.Name = "mnuTaiKhoan";
-            mnuTaiKhoan.Size = new Size(224, 26);
+            mnuTaiKhoan.Size = new Size(160, 26);
             mnuTaiKhoan.Text = "Tài khoản";
             mnuTaiKhoan.Click += mnuTaiKhoan_Click;
             // 
             // mnuDangXuat
             // 
             mnuDangXuat.Name = "mnuDangXuat";
-            mnuDangXuat.Size = new Size(224, 26);
+            mnuDangXuat.Size = new Size(160, 26);
             mnuDangXuat.Text = "Đăng xuất";
             mnuDangXuat.Click += mnuDangXuat_Click;
             // 

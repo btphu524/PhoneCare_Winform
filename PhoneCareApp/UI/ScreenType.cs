@@ -11,6 +11,7 @@ namespace PhoneCareApp.UI
         HomeUC,
         EmployeeUC,
         WorkplaceUC,
-        AccountUC
+        AccountUC,
+        OrderUC,
     }
 }

@@ -4,6 +4,7 @@ using PhoneCareApp.UI.UserControls;
 using PhoneCareApp.UI.UserControls.EmployeeUC;
 using PhoneCareApp.UI.UserControls.WorkplaceUC;
 using PhoneCareApp.UI.UserControls.AccountUC;
+using PhoneCareApp.UI.UserControls.OrderUC;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -44,6 +45,7 @@ namespace PhoneCareApp
                 ScreenType.EmployeeUC => new EmployeeUC(),
                 ScreenType.WorkplaceUC => new WorkplaceUC(),
                 ScreenType.AccountUC => new AccountUC(_currentEmployee),
+                ScreenType.OrderUC => new OrderUC(),
                 _ => throw new NotImplementedException()
             };
         }
@@ -108,6 +110,11 @@ namespace PhoneCareApp
         private void mnuDangXuat_Click(object sender, EventArgs e)
         {
             Logout();
+        }
+
+        private void mnuDonHang_Click(object sender, EventArgs e)
+        {
+            LoadScreen(ScreenType.OrderUC);
         }
     }
 }
