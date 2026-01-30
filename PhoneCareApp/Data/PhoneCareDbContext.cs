@@ -120,14 +120,52 @@ namespace PhoneCareApp.Data
                     .IsRequired()
                     .HasMaxLength(20);
 
+                o.Property(x => x.CusAddress)
+                    .IsRequired()
+                    .HasMaxLength(250);
+
+                o.Property(x => x.ProductModel)
+                    .IsRequired()
+                    .HasMaxLength(150);
+
                 o.Property(x => x.ProductIMEI)
+                    .IsRequired()
+                    .HasMaxLength(50);
+
+                o.Property(x => x.ProductColor)
+                    .IsRequired()
                     .HasMaxLength(50);
 
                 o.Property(x => x.ProductPassword)
+                    .IsRequired()
                     .HasMaxLength(50);
+
+                o.Property(x => x.OrderNote)
+                    .IsRequired()
+                    .HasMaxLength(500);
+
+                o.Property(x => x.ServiceName)
+                    .IsRequired()
+                    .HasMaxLength(250);
+
+                o.Property(x => x.ServiceLevel)
+                    .IsRequired()
+                    .HasMaxLength(50);
+
+                o.Property(x => x.Technician)
+                    .IsRequired()
+                    .HasMaxLength(150);
 
                 o.Property(x => x.TotalAmount)
                     .HasPrecision(18, 2);
+
+                o.Property(x => x.CreatedBy)
+                    .IsRequired()
+                    .HasMaxLength(100);
+
+                o.Property(x => x.ModifyBy)
+                    .IsRequired()
+                    .HasMaxLength(100);
 
                 o.Property(x => x.DateCreated)
                     .HasDefaultValueSql("GETDATE()");
@@ -146,11 +184,8 @@ namespace PhoneCareApp.Data
 
                 o.HasOne(x => x.Status)
                     .WithMany()
-                    .HasForeignKey(x => x.StatusId);
-
-                o.HasOne(x => x.ServiceLevel)
-                    .WithMany()
-                    .HasForeignKey(x => x.ServiceLevelId);
+                    .HasForeignKey(x => x.StatusId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
 
@@ -166,16 +201,25 @@ namespace PhoneCareApp.Data
                 d.Property(x => x.Price)
                     .HasPrecision(18, 2);
 
+                d.Property(x => x.CreatedBy)
+                    .IsRequired()
+                    .HasMaxLength(100);
+
+                d.Property(x => x.ModifyBy)
+                    .IsRequired()
+                    .HasMaxLength(100);
+
+                d.Property(x => x.DateCreated)
+                    .HasDefaultValueSql("GETDATE()");
+
+                d.Property(x => x.DateModify)
+                    .IsRequired(false);
+
                 d.HasOne(x => x.Order)
                     .WithMany(o => o.OrderDetails)
                     .HasForeignKey(x => x.OrderId)
                     .OnDelete(DeleteBehavior.Cascade);
-
-                d.HasOne(x => x.Service)
-                    .WithMany()
-                    .HasForeignKey(x => x.ServiceId);
             });
-
 
 
             // Service
@@ -212,10 +256,27 @@ namespace PhoneCareApp.Data
 
                 h.Property(x => x.TotalAmount)
                     .HasPrecision(18, 2);
+
+                h.Property(x => x.DateCreated)
+                    .HasDefaultValueSql("GETDATE()");
+
+                h.HasIndex(x => x.OrderId);
             });
 
-            modelBuilder.Entity<OrderDetailHistory>()
-                .HasKey(x => x.OrderDetailHistoryId);
+
+            // OrderDetailHistory
+            modelBuilder.Entity<OrderDetailHistory>(d =>
+            {
+                d.HasKey(x => x.OrderDetailHistoryId);
+
+                d.Property(x => x.Price)
+                    .HasPrecision(18, 2);
+
+                d.Property(x => x.DateCreated)
+                    .HasDefaultValueSql("GETDATE()");
+
+                d.HasIndex(x => x.OrderDetailId);
+            });
 
 
 
@@ -342,128 +403,172 @@ namespace PhoneCareApp.Data
 
             // Seed Order
             modelBuilder.Entity<Order>().HasData(
-                new Order { OrderId = 1, CusName = "Nguyễn Văn A", CusPhone = "0900000001", CusAddress = "Q1 HCM", ProductModel = "iPhone 13", ProductIMEI = "IMEI001", ProductColor = "Đen", ProductPassword = "1111", OrderNote = "Vỡ màn hình", TotalAmount = 1500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 1), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 2 },
-                new Order { OrderId = 2, CusName = "Trần Văn B", CusPhone = "0900000002", CusAddress = "Q3 HCM", ProductModel = "Samsung S21", ProductIMEI = "IMEI002", ProductColor = "Trắng", ProductPassword = "2222", OrderNote = "Pin yếu", TotalAmount = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 2), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 1 },
-                new Order { OrderId = 3, CusName = "Lê Văn C", CusPhone = "0900000003", CusAddress = "Q5 HCM", ProductModel = "iPhone 12", ProductIMEI = "IMEI003", ProductColor = "Xanh", ProductPassword = "3333", OrderNote = "Không lên nguồn", TotalAmount = 2000000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 3), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 3 },
-                new Order { OrderId = 4, CusName = "Phạm Thị D", CusPhone = "0900000004", CusAddress = "Q7 HCM", ProductModel = "Xiaomi Mi 11", ProductIMEI = "IMEI004", ProductColor = "Đen", ProductPassword = "4444", OrderNote = "Loa rè", TotalAmount = 600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 4), EmployeeId = 1, WorkplaceId = 1, StatusId = 3, ServiceLevelId = 1 },
-                new Order { OrderId = 5, CusName = "Ngô Văn E", CusPhone = "0900000005", CusAddress = "Q10 HCM", ProductModel = "Oppo Reno 6", ProductIMEI = "IMEI005", ProductColor = "Bạc", ProductPassword = "5555", OrderNote = "Vỡ kính lưng", TotalAmount = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 5), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 2 },
-
-                new Order { OrderId = 6, CusName = "Đặng Văn F", CusPhone = "0900000006", CusAddress = "Q8 HCM", ProductModel = "iPhone X", ProductIMEI = "IMEI006", ProductColor = "Xám", ProductPassword = "6666", OrderNote = "Thay pin", TotalAmount = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 6), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 1 },
-                new Order { OrderId = 7, CusName = "Võ Thị G", CusPhone = "0900000007", CusAddress = "Q4 HCM", ProductModel = "Samsung A52", ProductIMEI = "IMEI007", ProductColor = "Xanh", ProductPassword = "7777", OrderNote = "Mất sóng", TotalAmount = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 7), EmployeeId = 1, WorkplaceId = 1, StatusId = 3, ServiceLevelId = 2 },
-                new Order { OrderId = 8, CusName = "Huỳnh Văn H", CusPhone = "0900000008", CusAddress = "Q6 HCM", ProductModel = "Realme 8", ProductIMEI = "IMEI008", ProductColor = "Đen", ProductPassword = "8888", OrderNote = "Sạc không vào", TotalAmount = 400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 8), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 1 },
-                new Order { OrderId = 9, CusName = "Phan Văn I", CusPhone = "0900000009", CusAddress = "Q11 HCM", ProductModel = "iPhone 11", ProductIMEI = "IMEI009", ProductColor = "Trắng", ProductPassword = "9999", OrderNote = "FaceID lỗi", TotalAmount = 1200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 9), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 3 },
-                new Order { OrderId = 10, CusName = "Mai Thị K", CusPhone = "0900000010", CusAddress = "Q12 HCM", ProductModel = "Vivo Y20", ProductIMEI = "IMEI010", ProductColor = "Xanh", ProductPassword = "1010", OrderNote = "Loạn cảm ứng", TotalAmount = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 10), EmployeeId = 1, WorkplaceId = 1, StatusId = 3, ServiceLevelId = 2 },
-
-                new Order { OrderId = 11, CusName = "Bùi Văn L", CusPhone = "0900000011", CusAddress = "Tân Bình", ProductModel = "iPhone 14", ProductIMEI = "IMEI011", ProductColor = "Tím", ProductPassword = "1110", OrderNote = "Vỡ màn hình", TotalAmount = 2200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 11), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 3 },
-                new Order { OrderId = 12, CusName = "Đỗ Thị M", CusPhone = "0900000012", CusAddress = "Bình Thạnh", ProductModel = "Samsung S23", ProductIMEI = "IMEI012", ProductColor = "Kem", ProductPassword = "1212", OrderNote = "Máy nóng", TotalAmount = 1000000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 12), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 2 },
-                new Order { OrderId = 13, CusName = "Tạ Văn N", CusPhone = "0900000013", CusAddress = "Gò Vấp", ProductModel = "Nokia 8.3", ProductIMEI = "IMEI013", ProductColor = "Xanh", ProductPassword = "1313", OrderNote = "Không nhận SIM", TotalAmount = 750000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 13), EmployeeId = 1, WorkplaceId = 1, StatusId = 3, ServiceLevelId = 1 },
-                new Order { OrderId = 14, CusName = "Hồ Văn O", CusPhone = "0900000014", CusAddress = "Thủ Đức", ProductModel = "iPhone XR", ProductIMEI = "IMEI014", ProductColor = "Đỏ", ProductPassword = "1414", OrderNote = "Mất mic", TotalAmount = 550000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 14), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 1 },
-                new Order { OrderId = 15, CusName = "Lý Thị P", CusPhone = "0900000015", CusAddress = "Q9 HCM", ProductModel = "Oppo A95", ProductIMEI = "IMEI015", ProductColor = "Đen", ProductPassword = "1515", OrderNote = "Vào nước", TotalAmount = 1300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 15), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 3 }
+            new Order { OrderId = 1, CusName = "Nguyễn Minh Quân", CusPhone = "0909000001", CusAddress = "12 Kim Mã, Ba Đình, Hà Nội", ProductModel = "iPhone 12 Pro", ProductIMEI = "IMEI0000000001", ProductColor = "Đen", ProductPassword = "1234", OrderNote = "Máy sập nguồn đột ngột, không thể khởi động lại", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 20), EmployeeId = 1, WorkplaceId = 1, StatusId = 1 },
+            new Order { OrderId = 2, CusName = "Trần Thị Lan", CusPhone = "0909000002", CusAddress = "45 Dịch Vọng, Cầu Giấy, Hà Nội", ProductModel = "iPhone 13", ProductIMEI = "IMEI0000000002", ProductColor = "Trắng", ProductPassword = "5678", OrderNote = "Pin tụt rất nhanh dù không sử dụng nhiều", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 21), EmployeeId = 2, WorkplaceId = 1, StatusId = 2 },
+            new Order { OrderId = 3, CusName = "Lê Hoàng Nam", CusPhone = "0909000003", CusAddress = "89 Xuân Thủy, Cầu Giấy, Hà Nội", ProductModel = "Samsung Galaxy S22", ProductIMEI = "IMEI0000000003", ProductColor = "Đen", ProductPassword = "1111", OrderNote = "Màn hình xuất hiện sọc xanh và chớp tắt liên tục", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 1200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 22), EmployeeId = 3, WorkplaceId = 1, StatusId = 3 },
+            new Order { OrderId = 4, CusName = "Phạm Thu Hằng", CusPhone = "0909000004", CusAddress = "102 Nguyễn Trãi, Thanh Xuân, Hà Nội", ProductModel = "iPhone 11", ProductIMEI = "IMEI0000000004", ProductColor = "Đỏ", ProductPassword = "2222", OrderNote = "Loa ngoài bị rè, âm thanh nhỏ và méo tiếng", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 23), EmployeeId = 1, WorkplaceId = 2, StatusId = 4 },
+            new Order { OrderId = 5, CusName = "Vũ Đức Long", CusPhone = "0909000005", CusAddress = "18 Trần Thái Tông, Cầu Giấy, Hà Nội", ProductModel = "Xiaomi 12", ProductIMEI = "IMEI0000000005", ProductColor = "Xanh", ProductPassword = "3333", OrderNote = "Máy treo logo khi khởi động, không vào được hệ điều hành", ServiceName = "Cài đặt", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 350000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 24), EmployeeId = 2, WorkplaceId = 2, StatusId = 5 },
+            new Order { OrderId = 6, CusName = "Đỗ Thị Mai", CusPhone = "0909000006", CusAddress = "55 Lạc Long Quân, Tây Hồ, Hà Nội", ProductModel = "Oppo A96", ProductIMEI = "IMEI0000000006", ProductColor = "Đen", ProductPassword = "4444", OrderNote = "Cắm sạc không vào pin, cổng sạc bị lỏng", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 25), EmployeeId = 3, WorkplaceId = 1, StatusId = 6 },
+            new Order { OrderId = 7, CusName = "Hoàng Văn Tùng", CusPhone = "0909000007", CusAddress = "9 Hoàng Quốc Việt, Cầu Giấy, Hà Nội", ProductModel = "Vivo Y20", ProductIMEI = "IMEI0000000007", ProductColor = "Trắng", ProductPassword = "5555", OrderNote = "Máy chạy chậm, giật lag nhiều khi sử dụng", ServiceName = "Vệ sinh", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 250000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 26), EmployeeId = 1, WorkplaceId = 1, StatusId = 7 },
+            new Order { OrderId = 8, CusName = "Nguyễn Thị Hồng", CusPhone = "0909000008", CusAddress = "67 Nguyễn Phong Sắc, Cầu Giấy, Hà Nội", ProductModel = "iPhone XR", ProductIMEI = "IMEI0000000008", ProductColor = "Vàng", ProductPassword = "6666", OrderNote = "Màn hình ám vàng, hiển thị màu sắc không chuẩn", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 27), EmployeeId = 2, WorkplaceId = 2, StatusId = 1 },
+            new Order { OrderId = 9, CusName = "Trịnh Quốc Bảo", CusPhone = "0909000009", CusAddress = "21 Trung Kính, Cầu Giấy, Hà Nội", ProductModel = "Samsung Galaxy A52", ProductIMEI = "IMEI0000000009", ProductColor = "Đen", ProductPassword = "7777", OrderNote = "Camera sau bị mờ, không lấy nét được", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 450000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 28), EmployeeId = 3, WorkplaceId = 1, StatusId = 2 },
+            new Order { OrderId = 10, CusName = "Lương Thu Hà", CusPhone = "0909000010", CusAddress = "88 Láng Hạ, Đống Đa, Hà Nội", ProductModel = "iPhone 14", ProductIMEI = "IMEI0000000010", ProductColor = "Tím", ProductPassword = "8888", OrderNote = "Vỡ kính lưng do rơi từ trên cao", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 1500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 29), EmployeeId = 1, WorkplaceId = 2, StatusId = 3 },
+            new Order { OrderId = 11, CusName = "Phan Tuấn Anh", CusPhone = "0909000011", CusAddress = "14 Nguyễn Chí Thanh, Đống Đa, Hà Nội", ProductModel = "iPhone XS", ProductIMEI = "IMEI0000000011", ProductColor = "Xám", ProductPassword = "9999", OrderNote = "Face ID không hoạt động sau khi rơi nước", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 900000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 30), EmployeeId = 2, WorkplaceId = 1, StatusId = 4 },
+            new Order { OrderId = 12, CusName = "Ngô Thị Hạnh", CusPhone = "0909000012", CusAddress = "33 Lê Văn Lương, Thanh Xuân, Hà Nội", ProductModel = "Samsung Galaxy Z Flip", ProductIMEI = "IMEI0000000012", ProductColor = "Tím", ProductPassword = "1212", OrderNote = "Bản lề phát ra tiếng kêu khi gập mở máy", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 1100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 31), EmployeeId = 3, WorkplaceId = 2, StatusId = 5 },
+            new Order { OrderId = 13, CusName = "Đặng Văn Sơn", CusPhone = "0909000013", CusAddress = "90 Trường Chinh, Thanh Xuân, Hà Nội", ProductModel = "Realme C55", ProductIMEI = "IMEI0000000013", ProductColor = "Vàng", ProductPassword = "1313", OrderNote = "Máy bị đơ cảm ứng khi chơi game", ServiceName = "Vệ sinh", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 1), EmployeeId = 1, WorkplaceId = 1, StatusId = 6 },
+            new Order { OrderId = 14, CusName = "Bùi Ngọc Linh", CusPhone = "0909000014", CusAddress = "5 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội", ProductModel = "iPhone 8 Plus", ProductIMEI = "IMEI0000000014", ProductColor = "Vàng", ProductPassword = "1414", OrderNote = "Pin chai nặng, phần trăm pin nhảy liên tục", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 550000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 2), EmployeeId = 2, WorkplaceId = 2, StatusId = 7 },
+            new Order { OrderId = 15, CusName = "Mai Quốc Khánh", CusPhone = "0909000015", CusAddress = "61 Nguyễn Xiển, Thanh Xuân, Hà Nội", ProductModel = "Oppo Reno 8", ProductIMEI = "IMEI0000000015", ProductColor = "Xanh", ProductPassword = "1515", OrderNote = "Máy bị nóng bất thường khi sạc pin", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 750000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 3), EmployeeId = 3, WorkplaceId = 1, StatusId = 1 },
+            new Order { OrderId = 16, CusName = "Nguyễn Thị Thu", CusPhone = "0909000016", CusAddress = "120 Hồ Tùng Mậu, Bắc Từ Liêm, Hà Nội", ProductModel = "iPhone SE 2022", ProductIMEI = "IMEI0000000016", ProductColor = "Đen", ProductPassword = "1616", OrderNote = "Nút home bấm không ăn", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 480000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 4), EmployeeId = 1, WorkplaceId = 2, StatusId = 2 },
+            new Order { OrderId = 17, CusName = "Tạ Văn Phúc", CusPhone = "0909000017", CusAddress = "7 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội", ProductModel = "Samsung Galaxy Note 20", ProductIMEI = "IMEI0000000017", ProductColor = "Đồng", ProductPassword = "1717", OrderNote = "Bút S-Pen không nhận thao tác", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 850000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 5), EmployeeId = 2, WorkplaceId = 1, StatusId = 3 },
+            new Order { OrderId = 18, CusName = "Lê Thị Phương", CusPhone = "0909000018", CusAddress = "42 Minh Khai, Hai Bà Trưng, Hà Nội", ProductModel = "Xiaomi Redmi Note 12", ProductIMEI = "IMEI0000000018", ProductColor = "Xanh", ProductPassword = "1818", OrderNote = "Máy bị mất sóng, không nhận SIM", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 900000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 6), EmployeeId = 3, WorkplaceId = 2, StatusId = 4 },
+            new Order { OrderId = 19, CusName = "Nguyễn Văn Dũng", CusPhone = "0909000019", CusAddress = "15 Đại Cồ Việt, Hai Bà Trưng, Hà Nội", ProductModel = "iPhone 15 Pro", ProductIMEI = "IMEI0000000019", ProductColor = "Titan", ProductPassword = "1919", OrderNote = "Máy bị trầy viền và xước kính màn hình", ServiceName = "Bảo dưỡng", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 7), EmployeeId = 1, WorkplaceId = 1, StatusId = 5 },
+            new Order { OrderId = 20, CusName = "Phạm Hải Yến", CusPhone = "0909000020", CusAddress = "73 Nguyễn Văn Cừ, Long Biên, Hà Nội", ProductModel = "Samsung Galaxy S24", ProductIMEI = "IMEI0000000020", ProductColor = "Bạc", ProductPassword = "2020", OrderNote = "Máy mới mua nhưng pin hao nhanh bất thường", ServiceName = "Kiểm tra", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 8), EmployeeId = 2, WorkplaceId = 2, StatusId = 6 }
             );
+
 
             // Seed OrderDetail
             modelBuilder.Entity<OrderDetail>().HasData(
-                // Order 1
-                new OrderDetail { OrderDetailId = 1, OrderId = 1, ServiceId = 1, Name = "Thay màn hình", Price = 1400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 1) },
-                new OrderDetail { OrderDetailId = 2, OrderId = 1, ServiceId = 4, Name = "Vệ sinh máy", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 1) },
+            new OrderDetail { OrderDetailId = 1, OrderId = 1, Name = "Thay pin iPhone 12 Pro chính hãng", Price = 350000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 20) },
+            new OrderDetail { OrderDetailId = 2, OrderId = 1, Name = "Vệ sinh mainboard và kiểm tra nguồn", Price = 150000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 20) },
+            new OrderDetail { OrderDetailId = 3, OrderId = 1, Name = "Công tháo lắp và test tổng thể", Price = 0, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 20) },
 
-                // Order 2
-                new OrderDetail { OrderDetailId = 3, OrderId = 2, ServiceId = 2, Name = "Thay pin", Price = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 2) },
+            new OrderDetail { OrderDetailId = 4, OrderId = 2, Name = "Thay pin iPhone 13 dung lượng cao", Price = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 21) },
 
-                // Order 3
-                new OrderDetail { OrderDetailId = 4, OrderId = 3, ServiceId = 3, Name = "Sửa main", Price = 1600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 3) },
-                new OrderDetail { OrderDetailId = 5, OrderId = 3, ServiceId = 2, Name = "Thay pin", Price = 300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 3) },
-                new OrderDetail { OrderDetailId = 6, OrderId = 3, ServiceId = 4, Name = "Vệ sinh máy", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 3) },
+            new OrderDetail { OrderDetailId = 5, OrderId = 3, Name = "Thay màn hình Samsung Galaxy S22 AMOLED", Price = 950000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 22) },
+            new OrderDetail { OrderDetailId = 6, OrderId = 3, Name = "Dán cường lực chống trầy", Price = 150000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 22) },
+            new OrderDetail { OrderDetailId = 7, OrderId = 3, Name = "Kiểm tra và hiệu chỉnh màu màn hình", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 22) },
 
-                // Order 4
-                new OrderDetail { OrderDetailId = 7, OrderId = 4, ServiceId = 2, Name = "Thay loa", Price = 600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 4) },
+            new OrderDetail { OrderDetailId = 8, OrderId = 4, Name = "Thay loa ngoài iPhone 11", Price = 400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 23) },
 
-                // Order 5
-                new OrderDetail { OrderDetailId = 8, OrderId = 5, ServiceId = 1, Name = "Thay kính lưng", Price = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 5) },
+            new OrderDetail { OrderDetailId = 9, OrderId = 5, Name = "Cài lại ROM gốc Xiaomi 12", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 24) },
+            new OrderDetail { OrderDetailId = 10, OrderId = 5, Name = "Sao lưu dữ liệu khách hàng", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 24) },
+            new OrderDetail { OrderDetailId = 11, OrderId = 5, Name = "Kiểm tra lỗi phần cứng sau cài đặt", Price = 50000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 24) },
 
-                // Order 6
-                new OrderDetail { OrderDetailId = 9, OrderId = 6, ServiceId = 2, Name = "Thay pin", Price = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 6) },
+            new OrderDetail { OrderDetailId = 12, OrderId = 6, Name = "Thay chân sạc Oppo A96", Price = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 25) },
 
-                // Order 7
-                new OrderDetail { OrderDetailId = 10, OrderId = 7, ServiceId = 3, Name = "Sửa sóng", Price = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 7) },
-                new OrderDetail { OrderDetailId = 11, OrderId = 7, ServiceId = 4, Name = "Vệ sinh máy", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 7) },
+            new OrderDetail { OrderDetailId = 13, OrderId = 7, Name = "Vệ sinh bụi bẩn bên trong máy", Price = 150000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 26) },
+            new OrderDetail { OrderDetailId = 14, OrderId = 7, Name = "Tra keo tản nhiệt mới cho CPU", Price = 50000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 26) },
+            new OrderDetail { OrderDetailId = 15, OrderId = 7, Name = "Reset máy và tối ưu hệ thống", Price = 50000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 26) },
 
-                // Order 8
-                new OrderDetail { OrderDetailId = 12, OrderId = 8, ServiceId = 2, Name = "Sửa chân sạc", Price = 400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 8) },
+            new OrderDetail { OrderDetailId = 16, OrderId = 8, Name = "Hiệu chỉnh màu màn hình iPhone XR", Price = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 27) },
 
-                // Order 9
-                new OrderDetail { OrderDetailId = 13, OrderId = 9, ServiceId = 3, Name = "Sửa FaceID", Price = 1200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 9) },
+            new OrderDetail { OrderDetailId = 17, OrderId = 9, Name = "Thay camera sau Samsung Galaxy A52", Price = 450000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 28) },
 
-                // Order 10
-                new OrderDetail { OrderDetailId = 14, OrderId = 10, ServiceId = 1, Name = "Thay màn hình", Price = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 10) },
+            new OrderDetail { OrderDetailId = 18, OrderId = 10, Name = "Thay kính lưng iPhone 14", Price = 1100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 29) },
+            new OrderDetail { OrderDetailId = 19, OrderId = 10, Name = "Vệ sinh khung viền và camera", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 29) },
+            new OrderDetail { OrderDetailId = 20, OrderId = 10, Name = "Test chống bụi và hoàn thiện", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 29) },
 
-                // Order 11
-                new OrderDetail { OrderDetailId = 15, OrderId = 11, ServiceId = 1, Name = "Thay màn hình", Price = 2100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 11) },
-                new OrderDetail { OrderDetailId = 16, OrderId = 11, ServiceId = 4, Name = "Vệ sinh máy", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 11) },
+            new OrderDetail { OrderDetailId = 21, OrderId = 11, Name = "Sửa Face ID iPhone XS", Price = 900000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 30) },
 
-                // Order 12
-                new OrderDetail { OrderDetailId = 17, OrderId = 12, ServiceId = 3, Name = "Xử lý nhiệt", Price = 1000000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 12) },
+            new OrderDetail { OrderDetailId = 22, OrderId = 12, Name = "Thay bản lề Samsung Z Flip", Price = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 31) },
+            new OrderDetail { OrderDetailId = 23, OrderId = 12, Name = "Bôi trơn bản lề và căn chỉnh", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 31) },
+            new OrderDetail { OrderDetailId = 24, OrderId = 12, Name = "Kiểm tra độ bền sau sửa chữa", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 31) },
 
-                // Order 13
-                new OrderDetail { OrderDetailId = 18, OrderId = 13, ServiceId = 3, Name = "Sửa SIM", Price = 750000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 13) },
+            new OrderDetail { OrderDetailId = 25, OrderId = 13, Name = "Vệ sinh và kiểm tra cảm ứng Realme C55", Price = 300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 1) },
 
-                // Order 14
-                new OrderDetail { OrderDetailId = 19, OrderId = 14, ServiceId = 2, Name = "Thay mic", Price = 550000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 14) },
+            new OrderDetail { OrderDetailId = 26, OrderId = 14, Name = "Thay pin iPhone 8 Plus", Price = 550000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 2) },
 
-                // Order 15
-                new OrderDetail { OrderDetailId = 20, OrderId = 15, ServiceId = 3, Name = "Xử lý nước", Price = 1300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 15) }
+            new OrderDetail { OrderDetailId = 27, OrderId = 15, Name = "Kiểm tra IC sạc Oppo Reno 8", Price = 300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 3) },
+            new OrderDetail { OrderDetailId = 28, OrderId = 15, Name = "Vệ sinh và thay keo tản nhiệt", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 3) },
+            new OrderDetail { OrderDetailId = 29, OrderId = 15, Name = "Test nhiệt độ và dòng sạc", Price = 250000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 3) },
+
+            new OrderDetail { OrderDetailId = 30, OrderId = 16, Name = "Thay nút Home iPhone SE 2022", Price = 480000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 4) },
+
+            new OrderDetail { OrderDetailId = 31, OrderId = 17, Name = "Sửa S-Pen Samsung Note 20", Price = 850000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 5) },
+
+            new OrderDetail { OrderDetailId = 32, OrderId = 18, Name = "Sửa IC sóng Xiaomi Redmi Note 12", Price = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 6) },
+            new OrderDetail { OrderDetailId = 33, OrderId = 18, Name = "Thay anten thu sóng", Price = 150000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 6) },
+            new OrderDetail { OrderDetailId = 34, OrderId = 18, Name = "Test SIM và sóng sau sửa", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 6) },
+
+            new OrderDetail { OrderDetailId = 35, OrderId = 19, Name = "Đánh bóng viền và kính iPhone 15 Pro", Price = 600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 7) },
+
+            new OrderDetail { OrderDetailId = 36, OrderId = 20, Name = "Kiểm tra pin và đo mức tiêu thụ Samsung S24", Price = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 8) }
             );
+
 
             // Seed OrderHistory
             modelBuilder.Entity<OrderHistory>().HasData(
-                new OrderHistory { OrderHistoryId = 1, OrderId = 1, CusName = "Nguyễn Văn A", CusPhone = "0900000001", CusAddress = "Q1 HCM", ProductModel = "iPhone 13", ProductIMEI = "IMEI001", ProductColor = "Đen", ProductPassword = "1111", OrderNote = "Vỡ màn hình", TotalAmount = 1500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 1), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 2 },
-                new OrderHistory { OrderHistoryId = 2, OrderId = 2, CusName = "Trần Văn B", CusPhone = "0900000002", CusAddress = "Q3 HCM", ProductModel = "Samsung S21", ProductIMEI = "IMEI002", ProductColor = "Trắng", ProductPassword = "2222", OrderNote = "Pin yếu", TotalAmount = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 2), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 1 },
-                new OrderHistory { OrderHistoryId = 3, OrderId = 3, CusName = "Lê Văn C", CusPhone = "0900000003", CusAddress = "Q5 HCM", ProductModel = "iPhone 12", ProductIMEI = "IMEI003", ProductColor = "Xanh", ProductPassword = "3333", OrderNote = "Không lên nguồn", TotalAmount = 2000000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 3), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 3 },
-                new OrderHistory { OrderHistoryId = 4, OrderId = 4, CusName = "Phạm Thị D", CusPhone = "0900000004", CusAddress = "Q7 HCM", ProductModel = "Xiaomi Mi 11", ProductIMEI = "IMEI004", ProductColor = "Đen", ProductPassword = "4444", OrderNote = "Loa rè", TotalAmount = 600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 4), EmployeeId = 1, WorkplaceId = 1, StatusId = 3, ServiceLevelId = 1 },
-                new OrderHistory { OrderHistoryId = 5, OrderId = 5, CusName = "Ngô Văn E", CusPhone = "0900000005", CusAddress = "Q10 HCM", ProductModel = "Oppo Reno 6", ProductIMEI = "IMEI005", ProductColor = "Bạc", ProductPassword = "5555", OrderNote = "Vỡ kính lưng", TotalAmount = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 5), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 2 },
-
-                new OrderHistory { OrderHistoryId = 6, OrderId = 6, CusName = "Đặng Văn F", CusPhone = "0900000006", CusAddress = "Q8 HCM", ProductModel = "iPhone X", ProductIMEI = "IMEI006", ProductColor = "Xám", ProductPassword = "6666", OrderNote = "Thay pin", TotalAmount = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 6), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 1 },
-                new OrderHistory { OrderHistoryId = 7, OrderId = 7, CusName = "Võ Thị G", CusPhone = "0900000007", CusAddress = "Q4 HCM", ProductModel = "Samsung A52", ProductIMEI = "IMEI007", ProductColor = "Xanh", ProductPassword = "7777", OrderNote = "Mất sóng", TotalAmount = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 7), EmployeeId = 1, WorkplaceId = 1, StatusId = 3, ServiceLevelId = 2 },
-                new OrderHistory { OrderHistoryId = 8, OrderId = 8, CusName = "Huỳnh Văn H", CusPhone = "0900000008", CusAddress = "Q6 HCM", ProductModel = "Realme 8", ProductIMEI = "IMEI008", ProductColor = "Đen", ProductPassword = "8888", OrderNote = "Sạc không vào", TotalAmount = 400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 8), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 1 },
-                new OrderHistory { OrderHistoryId = 9, OrderId = 9, CusName = "Phan Văn I", CusPhone = "0900000009", CusAddress = "Q11 HCM", ProductModel = "iPhone 11", ProductIMEI = "IMEI009", ProductColor = "Trắng", ProductPassword = "9999", OrderNote = "FaceID lỗi", TotalAmount = 1200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 9), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 3 },
-                new OrderHistory { OrderHistoryId = 10, OrderId = 10, CusName = "Mai Thị K", CusPhone = "0900000010", CusAddress = "Q12 HCM", ProductModel = "Vivo Y20", ProductIMEI = "IMEI010", ProductColor = "Xanh", ProductPassword = "1010", OrderNote = "Loạn cảm ứng", TotalAmount = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 10), EmployeeId = 1, WorkplaceId = 1, StatusId = 3, ServiceLevelId = 2 },
-
-                new OrderHistory { OrderHistoryId = 11, OrderId = 11, CusName = "Bùi Văn L", CusPhone = "0900000011", CusAddress = "Tân Bình", ProductModel = "iPhone 14", ProductIMEI = "IMEI011", ProductColor = "Tím", ProductPassword = "1110", OrderNote = "Vỡ màn hình", TotalAmount = 2200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 11), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 3 },
-                new OrderHistory { OrderHistoryId = 12, OrderId = 12, CusName = "Đỗ Thị M", CusPhone = "0900000012", CusAddress = "Bình Thạnh", ProductModel = "Samsung S23", ProductIMEI = "IMEI012", ProductColor = "Kem", ProductPassword = "1212", OrderNote = "Máy nóng", TotalAmount = 1000000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 12), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 2 },
-                new OrderHistory { OrderHistoryId = 13, OrderId = 13, CusName = "Tạ Văn N", CusPhone = "0900000013", CusAddress = "Gò Vấp", ProductModel = "Nokia 8.3", ProductIMEI = "IMEI013", ProductColor = "Xanh", ProductPassword = "1313", OrderNote = "Không nhận SIM", TotalAmount = 750000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 13), EmployeeId = 1, WorkplaceId = 1, StatusId = 3, ServiceLevelId = 1 },
-                new OrderHistory { OrderHistoryId = 14, OrderId = 14, CusName = "Hồ Văn O", CusPhone = "0900000014", CusAddress = "Thủ Đức", ProductModel = "iPhone XR", ProductIMEI = "IMEI014", ProductColor = "Đỏ", ProductPassword = "1414", OrderNote = "Mất mic", TotalAmount = 550000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 14), EmployeeId = 1, WorkplaceId = 1, StatusId = 1, ServiceLevelId = 1 },
-                new OrderHistory { OrderHistoryId = 15, OrderId = 15, CusName = "Lý Thị P", CusPhone = "0900000015", CusAddress = "Q9 HCM", ProductModel = "Oppo A95", ProductIMEI = "IMEI015", ProductColor = "Đen", ProductPassword = "1515", OrderNote = "Vào nước", TotalAmount = 1300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 15), EmployeeId = 1, WorkplaceId = 1, StatusId = 2, ServiceLevelId = 3 }
+            new OrderHistory { OrderHistoryId = 1, OrderId = 1, CusName = "Nguyễn Minh Quân", CusPhone = "0909000001", CusAddress = "12 Kim Mã, Ba Đình, Hà Nội", ProductModel = "iPhone 12 Pro", ProductIMEI = "IMEI0000000001", ProductColor = "Đen", ProductPassword = "1234", OrderNote = "Máy bị sập nguồn, không lên màn hình", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 20), EmployeeId = 1, WorkplaceId = 1, StatusId = 1 },
+            new OrderHistory { OrderHistoryId = 2, OrderId = 2, CusName = "Trần Thị Lan", CusPhone = "0909000002", CusAddress = "45 Dịch Vọng, Cầu Giấy, Hà Nội", ProductModel = "iPhone 13", ProductIMEI = "IMEI0000000002", ProductColor = "Trắng", ProductPassword = "5678", OrderNote = "Pin tụt nhanh, máy nóng bất thường", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 21), EmployeeId = 2, WorkplaceId = 1, StatusId = 2 },
+            new OrderHistory { OrderHistoryId = 3, OrderId = 3, CusName = "Lê Hoàng Nam", CusPhone = "0909000003", CusAddress = "89 Xuân Thủy, Cầu Giấy, Hà Nội", ProductModel = "Samsung Galaxy S22", ProductIMEI = "IMEI0000000003", ProductColor = "Đen", ProductPassword = "1111", OrderNote = "Màn hình bị sọc xanh, chớp tắt", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 1200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 22), EmployeeId = 3, WorkplaceId = 1, StatusId = 3 },
+            new OrderHistory { OrderHistoryId = 4, OrderId = 4, CusName = "Phạm Quốc Huy", CusPhone = "0909000004", CusAddress = "102 Trần Duy Hưng, Cầu Giấy, Hà Nội", ProductModel = "iPhone 11", ProductIMEI = "IMEI0000000004", ProductColor = "Xanh", ProductPassword = "0000", OrderNote = "Loa ngoài rè, nghe nhỏ", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 23), EmployeeId = 2, WorkplaceId = 1, StatusId = 4 },
+            new OrderHistory { OrderHistoryId = 5, OrderId = 5, CusName = "Vũ Thu Hà", CusPhone = "0909000005", CusAddress = "88 Nguyễn Phong Sắc, Cầu Giấy, Hà Nội", ProductModel = "Xiaomi 12", ProductIMEI = "IMEI0000000005", ProductColor = "Xanh dương", ProductPassword = "2222", OrderNote = "Máy treo logo, không vào được hệ điều hành", ServiceName = "Cài đặt", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 350000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 24), EmployeeId = 1, WorkplaceId = 1, StatusId = 7 },
+            new OrderHistory { OrderHistoryId = 6, OrderId = 6, CusName = "Đỗ Anh Tuấn", CusPhone = "0909000006", CusAddress = "17 Láng Hạ, Đống Đa, Hà Nội", ProductModel = "Oppo A96", ProductIMEI = "IMEI0000000006", ProductColor = "Đen", ProductPassword = "3333", OrderNote = "Không sạc được pin", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 25), EmployeeId = 2, WorkplaceId = 1, StatusId = 2 },
+            new OrderHistory { OrderHistoryId = 7, OrderId = 7, CusName = "Ngô Thị Mai", CusPhone = "0909000007", CusAddress = "56 Hoàng Quốc Việt, Cầu Giấy, Hà Nội", ProductModel = "Samsung A73", ProductIMEI = "IMEI0000000007", ProductColor = "Trắng", ProductPassword = "4444", OrderNote = "Máy nóng bất thường khi sử dụng", ServiceName = "Vệ sinh", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 250000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 26), EmployeeId = 3, WorkplaceId = 1, StatusId = 4 },
+            new OrderHistory { OrderHistoryId = 8, OrderId = 8, CusName = "Bùi Văn Long", CusPhone = "0909000008", CusAddress = "21 Nguyễn Văn Huyên, Cầu Giấy, Hà Nội", ProductModel = "iPhone XR", ProductIMEI = "IMEI0000000008", ProductColor = "Đỏ", ProductPassword = "5555", OrderNote = "Màn hình hiển thị sai màu", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 27), EmployeeId = 1, WorkplaceId = 1, StatusId = 5 },
+            new OrderHistory { OrderHistoryId = 9, OrderId = 9, CusName = "Hoàng Thị Vân", CusPhone = "0909000009", CusAddress = "99 Trung Kính, Cầu Giấy, Hà Nội", ProductModel = "Samsung Galaxy A52", ProductIMEI = "IMEI0000000009", ProductColor = "Xanh", ProductPassword = "6666", OrderNote = "Camera sau bị mờ, rung khi chụp", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 450000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 28), EmployeeId = 2, WorkplaceId = 1, StatusId = 6 },
+            new OrderHistory { OrderHistoryId = 10, OrderId = 10, CusName = "Trịnh Đức Mạnh", CusPhone = "0909000010", CusAddress = "11 Nguyễn Khánh Toàn, Cầu Giấy, Hà Nội", ProductModel = "iPhone 14", ProductIMEI = "IMEI0000000010", ProductColor = "Tím", ProductPassword = "7777", OrderNote = "Vỡ kính lưng do rơi", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 1500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 29), EmployeeId = 1, WorkplaceId = 1, StatusId = 7 },
+            new OrderHistory { OrderHistoryId = 11, OrderId = 11, CusName = "Lưu Quốc Thái", CusPhone = "0909000011", CusAddress = "5 Phạm Hùng, Nam Từ Liêm, Hà Nội", ProductModel = "iPhone XS", ProductIMEI = "IMEI0000000011", ProductColor = "Vàng", ProductPassword = "8888", OrderNote = "Face ID không hoạt động", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 900000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 30), EmployeeId = 3, WorkplaceId = 1, StatusId = 4 },
+            new OrderHistory { OrderHistoryId = 12, OrderId = 12, CusName = "Phan Thị Hồng", CusPhone = "0909000012", CusAddress = "28 Nguyễn Hoàng, Mỹ Đình, Hà Nội", ProductModel = "Samsung Z Flip", ProductIMEI = "IMEI0000000012", ProductColor = "Tím", ProductPassword = "9999", OrderNote = "Bản lề gập phát tiếng kêu", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 1100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 31), EmployeeId = 2, WorkplaceId = 1, StatusId = 2 },
+            new OrderHistory { OrderHistoryId = 13, OrderId = 13, CusName = "Nguyễn Văn Phúc", CusPhone = "0909000013", CusAddress = "67 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội", ProductModel = "Realme C55", ProductIMEI = "IMEI0000000013", ProductColor = "Đen", ProductPassword = "1010", OrderNote = "Cảm ứng lúc được lúc không", ServiceName = "Vệ sinh", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 1), EmployeeId = 1, WorkplaceId = 1, StatusId = 1 },
+            new OrderHistory { OrderHistoryId = 14, OrderId = 14, CusName = "Đặng Thị Thúy", CusPhone = "0909000014", CusAddress = "39 Hoàng Hoa Thám, Ba Đình, Hà Nội", ProductModel = "iPhone 8 Plus", ProductIMEI = "IMEI0000000014", ProductColor = "Vàng hồng", ProductPassword = "2020", OrderNote = "Pin chai, tắt nguồn đột ngột", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 550000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 2), EmployeeId = 3, WorkplaceId = 1, StatusId = 4 },
+            new OrderHistory { OrderHistoryId = 15, OrderId = 15, CusName = "Mai Quốc Đạt", CusPhone = "0909000015", CusAddress = "74 Trần Bình, Mỹ Đình, Hà Nội", ProductModel = "Oppo Reno 8", ProductIMEI = "IMEI0000000015", ProductColor = "Xanh lá", ProductPassword = "3030", OrderNote = "Máy sạc chập chờn, nóng khu vực chân sạc", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 750000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 3), EmployeeId = 2, WorkplaceId = 1, StatusId = 2 },
+            new OrderHistory { OrderHistoryId = 16, OrderId = 16, CusName = "Ngô Văn Khánh", CusPhone = "0909000016", CusAddress = "9 Trần Quốc Hoàn, Cầu Giấy, Hà Nội", ProductModel = "iPhone SE 2022", ProductIMEI = "IMEI0000000016", ProductColor = "Trắng", ProductPassword = "4040", OrderNote = "Nút Home bị liệt", ServiceName = "Sửa chữa", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 480000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 4), EmployeeId = 1, WorkplaceId = 1, StatusId = 4 },
+            new OrderHistory { OrderHistoryId = 17, OrderId = 17, CusName = "Phạm Thế Anh", CusPhone = "0909000017", CusAddress = "101 Nguyễn Trãi, Thanh Xuân, Hà Nội", ProductModel = "Samsung Note 20", ProductIMEI = "IMEI0000000017", ProductColor = "Đồng", ProductPassword = "5050", OrderNote = "S-Pen không nhận, lag khi viết", ServiceName = "Sửa chữa", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 850000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 5), EmployeeId = 2, WorkplaceId = 1, StatusId = 3 },
+            new OrderHistory { OrderHistoryId = 18, OrderId = 18, CusName = "Võ Thị Yến", CusPhone = "0909000018", CusAddress = "15 Lê Đức Thọ, Nam Từ Liêm, Hà Nội", ProductModel = "Xiaomi Redmi Note 12", ProductIMEI = "IMEI0000000018", ProductColor = "Xanh dương", ProductPassword = "6060", OrderNote = "Máy mất sóng, không nhận SIM", ServiceName = "Sửa chữa", ServiceLevel = "Hỏa tốc", Technician = "Nguyễn Văn A", TotalAmount = 900000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 6), EmployeeId = 3, WorkplaceId = 1, StatusId = 2 },
+            new OrderHistory { OrderHistoryId = 19, OrderId = 19, CusName = "Đinh Văn Toàn", CusPhone = "0909000019", CusAddress = "66 Võ Chí Công, Tây Hồ, Hà Nội", ProductModel = "iPhone 15 Pro", ProductIMEI = "IMEI0000000019", ProductColor = "Titan xám", ProductPassword = "7070", OrderNote = "Khung viền trầy xước nhiều", ServiceName = "Vệ sinh", ServiceLevel = "Tiêu chuẩn", Technician = "Nguyễn Văn A", TotalAmount = 600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 7), EmployeeId = 1, WorkplaceId = 1, StatusId = 7 },
+            new OrderHistory { OrderHistoryId = 20, OrderId = 20, CusName = "Lương Thị Hạnh", CusPhone = "0909000020", CusAddress = "120 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội", ProductModel = "Samsung Galaxy S24", ProductIMEI = "IMEI0000000020", ProductColor = "Đen", ProductPassword = "8080", OrderNote = "Pin tụt nhanh dù không sử dụng", ServiceName = "Kiểm tra", ServiceLevel = "Nhanh", Technician = "Nguyễn Văn A", TotalAmount = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 8), EmployeeId = 2, WorkplaceId = 1, StatusId = 1 }
             );
+
+
 
             // Seed OrderDetailHistory
             modelBuilder.Entity<OrderDetailHistory>().HasData(
-                new OrderDetailHistory { OrderDetailHistoryId = 1, OrderDetailId = 1, OrderId = 1, ServiceId = 1, Name = "Thay màn hình", Price = 1400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 1) },
-                new OrderDetailHistory { OrderDetailHistoryId = 2, OrderDetailId = 2, OrderId = 1, ServiceId = 4, Name = "Vệ sinh máy", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 1) },
+            new OrderDetailHistory { OrderDetailHistoryId = 1, OrderDetailId = 1, OrderId = 1, Name = "Thay pin iPhone 12 Pro chính hãng", Price = 350000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 20) },
+            new OrderDetailHistory { OrderDetailHistoryId = 2, OrderDetailId = 2, OrderId = 1, Name = "Vệ sinh mainboard và kiểm tra nguồn", Price = 150000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 20) },
+            new OrderDetailHistory { OrderDetailHistoryId = 3, OrderDetailId = 3, OrderId = 1, Name = "Công tháo lắp và test tổng thể", Price = 0, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 20) },
 
-                new OrderDetailHistory { OrderDetailHistoryId = 3, OrderDetailId = 3, OrderId = 2, ServiceId = 2, Name = "Thay pin", Price = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 2) },
+            new OrderDetailHistory { OrderDetailHistoryId = 4, OrderDetailId = 4, OrderId = 2, Name = "Thay pin iPhone 13 dung lượng cao", Price = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 21) },
 
-                new OrderDetailHistory { OrderDetailHistoryId = 4, OrderDetailId = 4, OrderId = 3, ServiceId = 3, Name = "Sửa main", Price = 1600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 3) },
-                new OrderDetailHistory { OrderDetailHistoryId = 5, OrderDetailId = 5, OrderId = 3, ServiceId = 2, Name = "Thay pin", Price = 300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 3) },
-                new OrderDetailHistory { OrderDetailHistoryId = 6, OrderDetailId = 6, OrderId = 3, ServiceId = 4, Name = "Vệ sinh máy", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 3) },
+            new OrderDetailHistory { OrderDetailHistoryId = 5, OrderDetailId = 5, OrderId = 3, Name = "Thay màn hình Samsung Galaxy S22 AMOLED", Price = 950000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 22) },
+            new OrderDetailHistory { OrderDetailHistoryId = 6, OrderDetailId = 6, OrderId = 3, Name = "Dán cường lực chống trầy", Price = 150000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 22) },
+            new OrderDetailHistory { OrderDetailHistoryId = 7, OrderDetailId = 7, OrderId = 3, Name = "Kiểm tra và hiệu chỉnh màu màn hình", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 22) },
 
-                new OrderDetailHistory { OrderDetailHistoryId = 7, OrderDetailId = 7, OrderId = 4, ServiceId = 2, Name = "Thay loa", Price = 600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 4) },
-                new OrderDetailHistory { OrderDetailHistoryId = 8, OrderDetailId = 8, OrderId = 5, ServiceId = 1, Name = "Thay kính lưng", Price = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 5) },
-                new OrderDetailHistory { OrderDetailHistoryId = 9, OrderDetailId = 9, OrderId = 6, ServiceId = 2, Name = "Thay pin", Price = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 6) },
+            new OrderDetailHistory { OrderDetailHistoryId = 8, OrderDetailId = 8, OrderId = 4, Name = "Thay loa ngoài iPhone 11", Price = 400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 23) },
 
-                new OrderDetailHistory { OrderDetailHistoryId = 10, OrderDetailId = 10, OrderId = 7, ServiceId = 3, Name = "Sửa sóng", Price = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 7) },
-                new OrderDetailHistory { OrderDetailHistoryId = 11, OrderDetailId = 11, OrderId = 7, ServiceId = 4, Name = "Vệ sinh máy", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 7) },
+            new OrderDetailHistory { OrderDetailHistoryId = 9, OrderDetailId = 9, OrderId = 5, Name = "Cài lại ROM gốc Xiaomi 12", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 24) },
+            new OrderDetailHistory { OrderDetailHistoryId = 10, OrderDetailId = 10, OrderId = 5, Name = "Sao lưu dữ liệu khách hàng", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 24) },
+            new OrderDetailHistory { OrderDetailHistoryId = 11, OrderDetailId = 11, OrderId = 5, Name = "Kiểm tra lỗi phần cứng sau cài đặt", Price = 50000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 24) },
 
-                new OrderDetailHistory { OrderDetailHistoryId = 12, OrderDetailId = 12, OrderId = 8, ServiceId = 2, Name = "Sửa chân sạc", Price = 400000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 8) },
-                new OrderDetailHistory { OrderDetailHistoryId = 13, OrderDetailId = 13, OrderId = 9, ServiceId = 3, Name = "Sửa FaceID", Price = 1200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 9) },
-                new OrderDetailHistory { OrderDetailHistoryId = 14, OrderDetailId = 14, OrderId = 10, ServiceId = 1, Name = "Thay màn hình", Price = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 10) },
+            new OrderDetailHistory { OrderDetailHistoryId = 12, OrderDetailId = 12, OrderId = 6, Name = "Thay chân sạc Oppo A96", Price = 700000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 25) },
 
-                new OrderDetailHistory { OrderDetailHistoryId = 15, OrderDetailId = 15, OrderId = 11, ServiceId = 1, Name = "Thay màn hình", Price = 2100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 11) },
-                new OrderDetailHistory { OrderDetailHistoryId = 16, OrderDetailId = 16, OrderId = 11, ServiceId = 4, Name = "Vệ sinh máy", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 11) },
+            new OrderDetailHistory { OrderDetailHistoryId = 13, OrderDetailId = 13, OrderId = 7, Name = "Vệ sinh bụi bẩn bên trong máy", Price = 150000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 26) },
+            new OrderDetailHistory { OrderDetailHistoryId = 14, OrderDetailId = 14, OrderId = 7, Name = "Tra keo tản nhiệt mới cho CPU", Price = 50000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 26) },
+            new OrderDetailHistory { OrderDetailHistoryId = 15, OrderDetailId = 15, OrderId = 7, Name = "Reset máy và tối ưu hệ thống", Price = 50000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 26) },
 
-                new OrderDetailHistory { OrderDetailHistoryId = 17, OrderDetailId = 17, OrderId = 12, ServiceId = 3, Name = "Xử lý nhiệt", Price = 1000000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 12) },
-                new OrderDetailHistory { OrderDetailHistoryId = 18, OrderDetailId = 18, OrderId = 13, ServiceId = 3, Name = "Sửa SIM", Price = 750000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 13) },
-                new OrderDetailHistory { OrderDetailHistoryId = 19, OrderDetailId = 19, OrderId = 14, ServiceId = 2, Name = "Thay mic", Price = 550000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 14) },
-                new OrderDetailHistory { OrderDetailHistoryId = 20, OrderDetailId = 20, OrderId = 15, ServiceId = 3, Name = "Xử lý nước", Price = 1300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2025, 1, 15) }
+            new OrderDetailHistory { OrderDetailHistoryId = 16, OrderDetailId = 16, OrderId = 8, Name = "Hiệu chỉnh màu màn hình iPhone XR", Price = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 27) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 17, OrderDetailId = 17, OrderId = 9, Name = "Thay camera sau Samsung Galaxy A52", Price = 450000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 28) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 18, OrderDetailId = 18, OrderId = 10, Name = "Thay kính lưng iPhone 14", Price = 1100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 29) },
+            new OrderDetailHistory { OrderDetailHistoryId = 19, OrderDetailId = 19, OrderId = 10, Name = "Vệ sinh khung viền và camera", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 29) },
+            new OrderDetailHistory { OrderDetailHistoryId = 20, OrderDetailId = 20, OrderId = 10, Name = "Test chống bụi và hoàn thiện", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 29) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 21, OrderDetailId = 21, OrderId = 11, Name = "Sửa Face ID iPhone XS", Price = 900000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 30) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 22, OrderDetailId = 22, OrderId = 12, Name = "Thay bản lề Samsung Z Flip", Price = 800000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 31) },
+            new OrderDetailHistory { OrderDetailHistoryId = 23, OrderDetailId = 23, OrderId = 12, Name = "Bôi trơn bản lề và căn chỉnh", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 31) },
+            new OrderDetailHistory { OrderDetailHistoryId = 24, OrderDetailId = 24, OrderId = 12, Name = "Kiểm tra độ bền sau sửa chữa", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 1, 31) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 25, OrderDetailId = 25, OrderId = 13, Name = "Vệ sinh và kiểm tra cảm ứng Realme C55", Price = 300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 1) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 26, OrderDetailId = 26, OrderId = 14, Name = "Thay pin iPhone 8 Plus", Price = 550000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 2) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 27, OrderDetailId = 27, OrderId = 15, Name = "Kiểm tra IC sạc Oppo Reno 8", Price = 300000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 3) },
+            new OrderDetailHistory { OrderDetailHistoryId = 28, OrderDetailId = 28, OrderId = 15, Name = "Vệ sinh và thay keo tản nhiệt", Price = 200000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 3) },
+            new OrderDetailHistory { OrderDetailHistoryId = 29, OrderDetailId = 29, OrderId = 15, Name = "Test nhiệt độ và dòng sạc", Price = 250000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 3) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 30, OrderDetailId = 30, OrderId = 16, Name = "Thay nút Home iPhone SE 2022", Price = 480000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 4) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 31, OrderDetailId = 31, OrderId = 17, Name = "Sửa S-Pen Samsung Note 20", Price = 850000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 5) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 32, OrderDetailId = 32, OrderId = 18, Name = "Sửa IC sóng Xiaomi Redmi Note 12", Price = 650000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 6) },
+            new OrderDetailHistory { OrderDetailHistoryId = 33, OrderDetailId = 33, OrderId = 18, Name = "Thay anten thu sóng", Price = 150000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 6) },
+            new OrderDetailHistory { OrderDetailHistoryId = 34, OrderDetailId = 34, OrderId = 18, Name = "Test SIM và sóng sau sửa", Price = 100000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 6) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 35, OrderDetailId = 35, OrderId = 19, Name = "Đánh bóng viền và kính iPhone 15 Pro", Price = 600000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 7) },
+
+            new OrderDetailHistory { OrderDetailHistoryId = 36, OrderDetailId = 36, OrderId = 20, Name = "Kiểm tra pin và đo mức tiêu thụ Samsung S24", Price = 500000, CreatedBy = "admin", ModifyBy = "admin", DateCreated = new DateTime(2026, 2, 8) }
             );
         }
     }

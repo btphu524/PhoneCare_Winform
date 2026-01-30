@@ -32,7 +32,7 @@ namespace PhoneCareApp.Services
                         CreatedBy = o.CreatedBy,
                         EmployeeName = o.Employee.FullName,
                         StatusName = o.Status.StatusName,
-                        ServiceLevelId = o.ServiceLevelId,
+                        //ServiceLevelId = o.ServiceLevelId,
                         DateCreated = o.DateCreated
                     })
                     .ToList();
@@ -122,7 +122,7 @@ namespace PhoneCareApp.Services
             // Filter
             // ComboBox
             if (serviceLevelId.HasValue && serviceLevelId > 0)
-                query = query.Where(o => o.ServiceLevelId == serviceLevelId);
+                //query = query.Where(o => o.ServiceLevelId == serviceLevelId);
 
             if (statusId.HasValue && statusId > 0)
                 query = query.Where(o => o.StatusId == statusId);
@@ -159,7 +159,7 @@ namespace PhoneCareApp.Services
                     CreatedBy = o.CreatedBy,
                     EmployeeName = o.Employee.FullName,
                     StatusName = o.Status.StatusName,
-                    ServiceLevelId = o.ServiceLevelId,
+                    //ServiceLevelId = o.ServiceLevelId,
                     DateCreated = o.DateCreated
                 })
                 .ToList();

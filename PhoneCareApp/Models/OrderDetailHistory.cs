@@ -11,7 +11,6 @@ namespace PhoneCareApp.Models
         public int OrderDetailHistoryId { get; set; }
         public int OrderDetailId { get; set; }
         public int OrderId { get; set; }
-        public int ServiceId { get; set; }
         public string Name { get; set; } = null!;
         public decimal Price { get; set; }
         public string CreatedBy { get; set; } = null!;

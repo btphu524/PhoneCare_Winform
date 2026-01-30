@@ -18,6 +18,9 @@ namespace PhoneCareApp.Models
         public string ProductColor { get; set; } = null!;
         public string ProductPassword { get; set; } = null!;
         public string OrderNote { get; set; } = null!;
+        public string ServiceName { get; set; } = null!;
+        public string ServiceLevel { get; set; } = null!;
+        public string Technician { get; set; } = null!;
         public decimal TotalAmount { get; set; }
         public string CreatedBy { get; set; } = null!;
         public string ModifyBy { get; set; } = null!;
@@ -26,6 +29,5 @@ namespace PhoneCareApp.Models
         public int EmployeeId { get; set; }
         public int WorkplaceId { get; set; }
         public int StatusId { get; set; }
-        public int ServiceLevelId { get; set; }
     }
 }
