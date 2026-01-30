@@ -16,6 +16,9 @@ namespace PhoneCareApp.Services
         {
             using var db = new PhoneCareDbContext();
             return db.Employees
+                    .AsNoTracking()
+                    .OrderBy(e => e.IsDeleted)
+                    .ThenBy(e => e.EmployeeId)
                     .Select(e => new EmployeeDTO
                     {
                         EmployeeId = e.EmployeeId,
@@ -28,7 +31,6 @@ namespace PhoneCareApp.Services
                         WorkplaceName = e.Workplace.Name,
                         IsDeleted = e.IsDeleted
                     })
-                    .AsNoTracking()
                     .ToList();
         }
 
@@ -63,6 +65,8 @@ namespace PhoneCareApp.Services
             keyword = keyword.Trim().ToLower();
             return db.Employees
                     .AsNoTracking()
+                    .OrderBy(e => e.IsDeleted)
+                    .ThenBy(e => e.EmployeeId)
                     .Where(e =>
                         e.FullName.ToLower().Contains(keyword) ||
                         e.Phone.ToLower().Contains(keyword) ||

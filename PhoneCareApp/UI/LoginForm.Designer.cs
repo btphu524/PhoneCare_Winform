@@ -40,7 +40,7 @@
             // 
             label1.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Red;
-            label1.Location = new Point(67, 42);
+            label1.Location = new Point(74, 56);
             label1.Name = "label1";
             label1.Size = new Size(372, 75);
             label1.TabIndex = 0;
@@ -67,14 +67,14 @@
             // 
             // txtUsername
             // 
-            txtUsername.Location = new Point(116, 197);
+            txtUsername.Location = new Point(123, 211);
             txtUsername.Name = "txtUsername";
             txtUsername.Size = new Size(264, 27);
             txtUsername.TabIndex = 3;
             // 
             // txtPassword
             // 
-            txtPassword.Location = new Point(116, 269);
+            txtPassword.Location = new Point(123, 283);
             txtPassword.Name = "txtPassword";
             txtPassword.Size = new Size(264, 27);
             txtPassword.TabIndex = 4;
@@ -82,7 +82,7 @@
             // 
             // btnLogin
             // 
-            btnLogin.Location = new Point(191, 352);
+            btnLogin.Location = new Point(198, 366);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(94, 29);
             btnLogin.TabIndex = 5;
@@ -92,6 +92,7 @@
             // 
             // LoginForm
             // 
+            AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(520, 450);

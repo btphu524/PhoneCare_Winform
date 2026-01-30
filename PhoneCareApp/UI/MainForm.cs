@@ -20,6 +20,7 @@ namespace PhoneCareApp
     {
         private Employee _currentEmployee;
         private Dictionary<ScreenType, UserControl> _screens = new();
+        private bool _isLoggibgOut = false;
         public MainForm(Employee employee)
         {
             InitializeComponent();
@@ -76,12 +77,16 @@ namespace PhoneCareApp
             LoadScreen(ScreenType.WorkplaceUC);
         }
 
-        private void mnuTaiKhoan_Click(object sender, EventArgs e)
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            LoadScreen(ScreenType.AccountUC);
+            if (!_isLoggibgOut)
+            {
+                e.Cancel = true;
+                Logout();
+            }
         }
 
-        private void mnuDangXuat_Click(object sender, EventArgs e)
+        private void Logout()
         {
             var confirm = MessageBox.Show(
                 "Bạn có chắc chắn muốn đăng xuất?",
@@ -91,7 +96,18 @@ namespace PhoneCareApp
 
             if (confirm != DialogResult.Yes) return;
 
+            _isLoggibgOut = true;
             this.Close();
+        }
+
+        private void mnuTaiKhoan_Click(object sender, EventArgs e)
+        {
+            LoadScreen(ScreenType.AccountUC);
+        }
+
+        private void mnuDangXuat_Click(object sender, EventArgs e)
+        {
+            Logout();
         }
     }
 }
