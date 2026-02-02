@@ -1,4 +1,6 @@
-﻿using PhoneCareApp.Models;
+﻿using PhoneCareApp.DTO;
+using PhoneCareApp.Models;
+using PhoneCareApp.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,6 +15,8 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 {
     public partial class OrderDetailForm : Form
     {
+        public OrderDetailDTO Detail { get; private set; }
+
         public OrderDetailForm()
         {
             InitializeComponent();
@@ -20,10 +24,18 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            var orderdetail = new OrderDetail
+            Detail = new OrderDetailDTO
             {
-
+                Name = txtNameService.Text,
+                Price = decimal.Parse(txtPrice.Text)
             };
+            this.DialogResult = DialogResult.OK;
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
     }
 }

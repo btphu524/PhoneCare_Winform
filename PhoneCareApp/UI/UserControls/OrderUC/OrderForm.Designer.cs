@@ -54,12 +54,13 @@
             label5 = new Label();
             label4 = new Label();
             groupBox5 = new GroupBox();
+            label13 = new Label();
             btnAddService = new Button();
             btnSave = new Button();
             btnHoaDon = new Button();
             btnPhieuNhan = new Button();
             btnCancel = new Button();
-            label13 = new Label();
+            lblTotalAmount = new Label();
             label12 = new Label();
             comboxStatus = new ComboBox();
             label11 = new Label();
@@ -67,6 +68,7 @@
             label10 = new Label();
             txtNote = new RichTextBox();
             label9 = new Label();
+            printDocument = new System.Drawing.Printing.PrintDocument();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -161,6 +163,7 @@
             comboxLevel.Name = "comboxLevel";
             comboxLevel.Size = new Size(198, 28);
             comboxLevel.TabIndex = 6;
+            comboxLevel.SelectedIndexChanged += comboxLevel_SelectedIndexChanged;
             // 
             // label8
             // 
@@ -223,12 +226,13 @@
             // 
             // dgvService
             // 
-            dgvService.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
+            dgvService.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvService.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvService.Dock = DockStyle.Fill;
             dgvService.Location = new Point(3, 23);
             dgvService.Name = "dgvService";
             dgvService.RowHeadersWidth = 51;
+            dgvService.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvService.Size = new Size(1029, 121);
             dgvService.TabIndex = 0;
             // 
@@ -315,12 +319,13 @@
             // 
             // groupBox5
             // 
+            groupBox5.Controls.Add(label13);
             groupBox5.Controls.Add(btnAddService);
             groupBox5.Controls.Add(btnSave);
             groupBox5.Controls.Add(btnHoaDon);
             groupBox5.Controls.Add(btnPhieuNhan);
             groupBox5.Controls.Add(btnCancel);
-            groupBox5.Controls.Add(label13);
+            groupBox5.Controls.Add(lblTotalAmount);
             groupBox5.Controls.Add(label12);
             groupBox5.Controls.Add(comboxStatus);
             groupBox5.Controls.Add(label11);
@@ -332,6 +337,17 @@
             groupBox5.TabIndex = 3;
             groupBox5.TabStop = false;
             groupBox5.Text = "Thao tác";
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label13.ForeColor = Color.Red;
+            label13.Location = new Point(303, 77);
+            label13.Name = "label13";
+            label13.Size = new Size(51, 25);
+            label13.TabIndex = 11;
+            label13.Text = "VNĐ";
             // 
             // btnAddService
             // 
@@ -351,6 +367,7 @@
             btnSave.TabIndex = 9;
             btnSave.Text = "Lưu";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // btnHoaDon
             // 
@@ -378,17 +395,18 @@
             btnCancel.TabIndex = 6;
             btnCancel.Text = "Đóng";
             btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
-            // label13
+            // lblTotalAmount
             // 
-            label13.AutoSize = true;
-            label13.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            label13.ForeColor = Color.Red;
-            label13.Location = new Point(181, 77);
-            label13.Name = "label13";
-            label13.Size = new Size(70, 25);
-            label13.TabIndex = 5;
-            label13.Text = "0 VNĐ";
+            lblTotalAmount.AutoSize = true;
+            lblTotalAmount.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblTotalAmount.ForeColor = Color.Red;
+            lblTotalAmount.Location = new Point(181, 77);
+            lblTotalAmount.Name = "lblTotalAmount";
+            lblTotalAmount.Size = new Size(50, 25);
+            lblTotalAmount.TabIndex = 5;
+            lblTotalAmount.Text = "0.00";
             // 
             // label12
             // 
@@ -517,12 +535,14 @@
         private Button btnHoaDon;
         private Button btnPhieuNhan;
         private Button btnCancel;
-        private Label label13;
+        private Label lblTotalAmount;
         private Label label12;
         private ComboBox comboxStatus;
         private Label label11;
         private ComboBox comboxTechician;
         private Label label10;
         private Button btnAddService;
+        private Label label13;
+        private System.Drawing.Printing.PrintDocument printDocument;
     }
 }

@@ -12,32 +12,6 @@ namespace PhoneCareApp.Services
 {
     public class OrderServices
     {
-        public List<OrderDTO> GetAll()
-        {
-            using var db = new PhoneCareDbContext();
-            return db.Orders
-                    .AsNoTracking()
-                    .Select(o => new OrderDTO
-                    {
-                        OrderId = o.OrderId,
-                        CusName = o.CusName,
-                        CusPhone = o.CusPhone,
-                        CusAddress = o.CusAddress,
-                        ProductModel = o.ProductModel,
-                        ProductIMEI = o.ProductIMEI,
-                        ProductColor = o.ProductColor,
-                        ProductPassword = o.ProductPassword,
-                        OrderNote = o.OrderNote,
-                        TotalAmount = o.TotalAmount,
-                        CreatedBy = o.CreatedBy,
-                        EmployeeName = o.Employee.FullName,
-                        StatusName = o.Status.StatusName,
-                        //ServiceLevelId = o.ServiceLevelId,
-                        DateCreated = o.DateCreated
-                    })
-                    .ToList();
-        }
-
         public List<ServiceLevel> GetServicesLevel()
         {
             using var db = new PhoneCareDbContext();
@@ -90,10 +64,18 @@ namespace PhoneCareApp.Services
             }
         }
 
+        public Order? GetById(int id)
+        {
+            using var db = new PhoneCareDbContext();
+            return db.Orders
+                .AsNoTracking()
+                .FirstOrDefault(o => o.OrderId == id);
+        }
+
         public PagedResult<OrderDTO> GetPaged(
                                     int pageIndex,
                                     int pageSize,
-                                    int? serviceLevelId,
+                                    string? serviceLevel,
                                     int? statusId,
                                     int? workplaceId,
                                     DateTime? fromDate,
@@ -121,8 +103,15 @@ namespace PhoneCareApp.Services
 
             // Filter
             // ComboBox
-            if (serviceLevelId.HasValue && serviceLevelId > 0)
-                //query = query.Where(o => o.ServiceLevelId == serviceLevelId);
+            if (!string.IsNullOrWhiteSpace(serviceLevel))
+            {
+                var level = serviceLevel.Trim().ToLower();
+
+                query = query.Where(o =>
+                    o.ServiceLevel != null &&
+                    o.ServiceLevel.Trim().ToLower() == level
+                );
+            }
 
             if (statusId.HasValue && statusId > 0)
                 query = query.Where(o => o.StatusId == statusId);
@@ -155,12 +144,15 @@ namespace PhoneCareApp.Services
                     ProductColor = o.ProductColor,
                     ProductPassword = o.ProductPassword,
                     OrderNote = o.OrderNote,
+                    ServiceName = o.ServiceName,
+                    ServiceLevel = o.ServiceLevel,
+                    Technician = o.Technician,
+                    StatusName = o.Status.StatusName,
                     TotalAmount = o.TotalAmount,
                     CreatedBy = o.CreatedBy,
-                    EmployeeName = o.Employee.FullName,
-                    StatusName = o.Status.StatusName,
-                    //ServiceLevelId = o.ServiceLevelId,
-                    DateCreated = o.DateCreated
+                    ModifyBy = o.ModifyBy,
+                    DateCreated = o.DateCreated,
+                    DateModify = o.DateModify
                 })
                 .ToList();
 
@@ -171,6 +163,25 @@ namespace PhoneCareApp.Services
                 PageIndex = pageIndex,
                 PageSize = pageSize
             };
+        }
+
+        public bool IsImeiInActiveOrder(string imei, int? excludeOrderId = null)
+        {
+            using var db = new PhoneCareDbContext();
+
+            var query = db.Orders
+                .Include(o => o.Status)
+                .Where(o =>
+                    o.ProductIMEI == imei &&
+                    o.Status.StatusId != 7
+                );
+
+            if (excludeOrderId.HasValue)
+            {
+                query = query.Where(o => o.OrderId != excludeOrderId.Value);
+            }
+
+            return query.Any();
         }
     }
 }

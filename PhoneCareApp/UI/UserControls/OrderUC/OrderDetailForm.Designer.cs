@@ -87,6 +87,7 @@
             btnCancel.TabIndex = 5;
             btnCancel.Text = "Hủy";
             btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
             // label3
             // 
@@ -111,6 +112,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "OrderDetailForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Thêm dịch vụ";
             ResumeLayout(false);
             PerformLayout();

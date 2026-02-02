@@ -1,4 +1,6 @@
-﻿using PhoneCareApp.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using PhoneCareApp.Data;
+using PhoneCareApp.DTO;
 using PhoneCareApp.Models;
 using System;
 using System.Collections.Generic;
@@ -14,6 +16,28 @@ namespace PhoneCareApp.Services
         {
             using var db = new PhoneCareDbContext();
             db.OrderDetails.Add(od);
+            db.SaveChanges();
+        }
+
+        public List<OrderDetailDTO> GetByOrderId(int orderId)
+        {
+            using var db = new PhoneCareDbContext();
+            return db.OrderDetails
+                    .AsNoTracking()
+                    .Where(od => od.OrderId == orderId)
+                    .Select(od => new OrderDetailDTO
+                    {
+                        OrderDetailId = od.OrderDetailId,
+                        Name = od.Name,
+                        Price = od.Price,
+                    })
+                    .ToList();
+        }
+
+        public void Update(OrderDetail od)
+        {
+            using var db = new PhoneCareDbContext();
+            db.OrderDetails.Update(od);
             db.SaveChanges();
         }
     }

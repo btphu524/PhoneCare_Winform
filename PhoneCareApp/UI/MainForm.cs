@@ -22,6 +22,7 @@ namespace PhoneCareApp
         private Employee _currentEmployee;
         private Dictionary<ScreenType, UserControl> _screens = new();
         private bool _isLoggibgOut = false;
+
         public MainForm(Employee employee)
         {
             InitializeComponent();
@@ -45,7 +46,7 @@ namespace PhoneCareApp
                 ScreenType.EmployeeUC => new EmployeeUC(),
                 ScreenType.WorkplaceUC => new WorkplaceUC(),
                 ScreenType.AccountUC => new AccountUC(_currentEmployee),
-                ScreenType.OrderUC => new OrderUC(),
+                ScreenType.OrderUC => new OrderUC(_currentEmployee),
                 _ => throw new NotImplementedException()
             };
         }

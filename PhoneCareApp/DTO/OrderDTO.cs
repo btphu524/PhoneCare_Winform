@@ -18,11 +18,14 @@ namespace PhoneCareApp.DTO
         public string ProductColor { get; set; } = null!;
         public string ProductPassword { get; set; } = null!;
         public string OrderNote { get; set; } = null!;
+        public string ServiceName { get; set; } = null!;
+        public string ServiceLevel { get; set; } = null!;
+        public string Technician { get; set; } = null!;
+        public string StatusName{ get; set; } = null!;
         public decimal TotalAmount { get; set; }
         public string CreatedBy { get; set; } = null!;
+        public string ModifyBy { get; set; } = null!;
         public DateTime DateCreated { get; set; }
-        public string EmployeeName { get; set; } = null!;
-        public string StatusName{ get; set; } = null!;
-        public int ServiceLevelId { get; set; }
+        public DateTime? DateModify { get; set; }
     }
 }

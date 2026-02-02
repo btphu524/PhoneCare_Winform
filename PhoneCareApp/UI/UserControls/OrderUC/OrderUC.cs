@@ -20,13 +20,16 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         OrderServices _serviceOrder = new OrderServices();
         WorkplaceServices _serviceWorkplace = new WorkplaceServices();
         private int _selectedId = -1;
+        private Employee _currentEmployee;
+
         int _pageIndex = 1;
         int _pageSize = 10;
         int _totalPages = 1;
 
-        public OrderUC()
+        public OrderUC(Employee currentEmployee)
         {
             InitializeComponent();
+            _currentEmployee = currentEmployee;
         }
 
         private void OrderUC_Load(object sender, EventArgs e)
@@ -40,16 +43,19 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void LoadOrders()
         {
-            int? serviceLevelId = null;
+            string? serviceLevel = null;
             int? statusId = null;
             int? workplaceId = null;
 
             // ServiceLevel
-            if (comboxStandard.SelectedValue != null &&
-                int.TryParse(comboxStandard.SelectedValue.ToString(), out int slId) &&
-                slId > 0)
+            if (comboxStandard.SelectedValue != null)
             {
-                serviceLevelId = slId;
+                var sl = comboxStandard.SelectedValue.ToString();
+
+                if (!string.IsNullOrWhiteSpace(sl) && sl != "-")
+                {
+                    serviceLevel = sl;
+                }
             }
 
             // Status
@@ -80,7 +86,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             var result = _serviceOrder.GetPaged(
                 _pageIndex,
                 _pageSize,
-                serviceLevelId,
+                serviceLevel,
                 statusId,
                 workplaceId,
                 fromDate,
@@ -117,7 +123,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
             comboxStandard.DataSource = serviceLevels;
             comboxStandard.DisplayMember = "LevelName";
-            comboxStandard.ValueMember = "ServiceLevelId";
+            comboxStandard.ValueMember = "LevelName";
             comboxStandard.SelectedIndex = 0;
         }
 
@@ -209,11 +215,47 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            using (var form = new OrderForm())
+            using (var form = new OrderForm(_currentEmployee))
             {
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                     LoadOrders();
+                }
+            }
+        }
+
+        private void dgvOrder_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvOrder.CurrentRow == null)
+            {
+                _selectedId = -1;
+                return;
+            }
+
+            var order = dgvOrder.CurrentRow.DataBoundItem as OrderDTO;
+            if (order == null)
+            {
+                _selectedId = -1;
+                return;
+            }
+
+            _selectedId = order.OrderId;
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (_selectedId <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn đơn hàng cần chỉnh sửa");
+                return;
+            }
+
+            var _order = _serviceOrder.GetById(_selectedId);
+
+            using (var form = new OrderForm(_order!, _currentEmployee))
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
                 }
             }
         }

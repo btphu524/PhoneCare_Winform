@@ -82,6 +82,7 @@
             btnEdit.TabIndex = 8;
             btnEdit.Text = "Chỉnh sửa";
             btnEdit.UseVisualStyleBackColor = true;
+            btnEdit.Click += btnEdit_Click;
             // 
             // lblCurPage
             // 
@@ -305,6 +306,7 @@
             dgvOrder.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvOrder.Size = new Size(1282, 574);
             dgvOrder.TabIndex = 2;
+            dgvOrder.SelectionChanged += dgvOrder_SelectionChanged;
             // 
             // OrderUC
             // 
