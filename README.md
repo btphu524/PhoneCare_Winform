@@ -39,8 +39,6 @@ Một số tài khoản đã tạo sẵn:
 
 ## Đăng nhập / Đăng xuất tài khoản
 
-## Thông tin hỗ trợ
-
 ---
 
 # Cài đặt & chạy dự án
