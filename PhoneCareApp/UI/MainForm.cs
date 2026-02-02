@@ -117,5 +117,11 @@ namespace PhoneCareApp
         {
             LoadScreen(ScreenType.OrderUC);
         }
+
+        private void mnuHoTro_Click(object sender, EventArgs e)
+        {
+            HelpForm frm = new HelpForm();
+            frm.Show();
+        }
     }
 }

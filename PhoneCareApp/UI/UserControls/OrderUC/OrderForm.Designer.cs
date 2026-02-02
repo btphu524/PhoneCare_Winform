@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OrderForm));
             groupBox1 = new GroupBox();
             txtCusAddress = new TextBox();
             txtCusPhone = new TextBox();
@@ -68,7 +69,10 @@
             label10 = new Label();
             txtNote = new RichTextBox();
             label9 = new Label();
-            printDocument = new System.Drawing.Printing.PrintDocument();
+            printDocumentInvoice = new System.Drawing.Printing.PrintDocument();
+            printPreviewDialogInvoice = new PrintPreviewDialog();
+            printDocumentReceipt = new System.Drawing.Printing.PrintDocument();
+            printPreviewDialogReceipt = new PrintPreviewDialog();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -377,6 +381,7 @@
             btnHoaDon.TabIndex = 8;
             btnHoaDon.Text = "In hóa đơn";
             btnHoaDon.UseVisualStyleBackColor = true;
+            btnHoaDon.Click += btnHoaDon_Click;
             // 
             // btnPhieuNhan
             // 
@@ -386,6 +391,7 @@
             btnPhieuNhan.TabIndex = 7;
             btnPhieuNhan.Text = "In phiếu nhận";
             btnPhieuNhan.UseVisualStyleBackColor = true;
+            btnPhieuNhan.Click += btnPhieuNhan_Click;
             // 
             // btnCancel
             // 
@@ -471,6 +477,38 @@
             label9.TabIndex = 5;
             label9.Text = "Tình trạng máy:";
             // 
+            // printDocumentInvoice
+            // 
+            printDocumentInvoice.PrintPage += printDocumentInvoice_PrintPage;
+            // 
+            // printPreviewDialogInvoice
+            // 
+            printPreviewDialogInvoice.AutoScrollMargin = new Size(0, 0);
+            printPreviewDialogInvoice.AutoScrollMinSize = new Size(0, 0);
+            printPreviewDialogInvoice.ClientSize = new Size(400, 300);
+            printPreviewDialogInvoice.Document = printDocumentInvoice;
+            printPreviewDialogInvoice.Enabled = true;
+            printPreviewDialogInvoice.Icon = (Icon)resources.GetObject("printPreviewDialogInvoice.Icon");
+            printPreviewDialogInvoice.Name = "printPreviewDialogInvoice";
+            printPreviewDialogInvoice.UseAntiAlias = true;
+            printPreviewDialogInvoice.Visible = false;
+            // 
+            // printDocumentReceipt
+            // 
+            printDocumentReceipt.PrintPage += printDocumentReceipt_PrintPage;
+            // 
+            // printPreviewDialogReceipt
+            // 
+            printPreviewDialogReceipt.AutoScrollMargin = new Size(0, 0);
+            printPreviewDialogReceipt.AutoScrollMinSize = new Size(0, 0);
+            printPreviewDialogReceipt.ClientSize = new Size(400, 300);
+            printPreviewDialogReceipt.Document = printDocumentReceipt;
+            printPreviewDialogReceipt.Enabled = true;
+            printPreviewDialogReceipt.Icon = (Icon)resources.GetObject("printPreviewDialogReceipt.Icon");
+            printPreviewDialogReceipt.Name = "printPreviewDialogReceipt";
+            printPreviewDialogReceipt.UseAntiAlias = true;
+            printPreviewDialogReceipt.Visible = false;
+            // 
             // OrderForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -543,6 +581,9 @@
         private Label label10;
         private Button btnAddService;
         private Label label13;
-        private System.Drawing.Printing.PrintDocument printDocument;
+        private System.Drawing.Printing.PrintDocument printDocumentInvoice;
+        private PrintPreviewDialog printPreviewDialogInvoice;
+        private System.Drawing.Printing.PrintDocument printDocumentReceipt;
+        private PrintPreviewDialog printPreviewDialogReceipt;
     }
 }

@@ -38,13 +38,14 @@
             mnuTaiKhoan = new ToolStripMenuItem();
             mnuDangXuat = new ToolStripMenuItem();
             pnlContent = new Panel();
+            mnuHoTro = new ToolStripMenuItem();
             menu.SuspendLayout();
             SuspendLayout();
             // 
             // menu
             // 
             menu.ImageScalingSize = new Size(20, 20);
-            menu.Items.AddRange(new ToolStripItem[] { mnuTrangChu, mnuQuanTri, mnuDonHang, mnuCaiDat });
+            menu.Items.AddRange(new ToolStripItem[] { mnuTrangChu, mnuQuanTri, mnuDonHang, mnuCaiDat, mnuHoTro });
             menu.Location = new Point(0, 0);
             menu.Name = "menu";
             menu.Size = new Size(1282, 28);
@@ -96,14 +97,14 @@
             // mnuTaiKhoan
             // 
             mnuTaiKhoan.Name = "mnuTaiKhoan";
-            mnuTaiKhoan.Size = new Size(160, 26);
+            mnuTaiKhoan.Size = new Size(224, 26);
             mnuTaiKhoan.Text = "Tài khoản";
             mnuTaiKhoan.Click += mnuTaiKhoan_Click;
             // 
             // mnuDangXuat
             // 
             mnuDangXuat.Name = "mnuDangXuat";
-            mnuDangXuat.Size = new Size(160, 26);
+            mnuDangXuat.Size = new Size(224, 26);
             mnuDangXuat.Text = "Đăng xuất";
             mnuDangXuat.Click += mnuDangXuat_Click;
             // 
@@ -114,6 +115,13 @@
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1282, 725);
             pnlContent.TabIndex = 1;
+            // 
+            // mnuHoTro
+            // 
+            mnuHoTro.Name = "mnuHoTro";
+            mnuHoTro.Size = new Size(66, 24);
+            mnuHoTro.Text = "Hỗ trợ";
+            mnuHoTro.Click += mnuHoTro_Click;
             // 
             // MainForm
             // 
@@ -146,5 +154,6 @@
         private ToolStripMenuItem mnuTrangChu;
         private ToolStripMenuItem mnuTaiKhoan;
         private ToolStripMenuItem mnuDangXuat;
+        private ToolStripMenuItem mnuHoTro;
     }
 }

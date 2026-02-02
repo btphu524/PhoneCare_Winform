@@ -12,8 +12,8 @@ using PhoneCareApp.Data;
 namespace PhoneCareApp.Migrations
 {
     [DbContext(typeof(PhoneCareDbContext))]
-    [Migration("20260130103248_InitDB")]
-    partial class InitDB
+    [Migration("20260202093313_CreateDB")]
+    partial class CreateDB
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -90,7 +90,7 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 1,
-                            CreatedAt = new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2400),
+                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(800),
                             Email = "admin@phonecare.com",
                             FullName = "Admin System",
                             IsDeleted = false,
@@ -103,7 +103,7 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 2,
-                            CreatedAt = new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2403),
+                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(803),
                             Email = "staff01@phonecare.com",
                             FullName = "Nguyễn Văn A",
                             IsDeleted = false,
@@ -116,7 +116,7 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 3,
-                            CreatedAt = new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2405),
+                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(805),
                             Email = "staff02@phonecare.com",
                             FullName = "Trần Thị B",
                             IsDeleted = false,
@@ -550,7 +550,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "61 Nguyễn Xiển, Thanh Xuân, Hà Nội",
                             CusName = "Mai Quốc Khánh",
                             CusPhone = "0909000015",
-                            DateCreated = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 3,
                             ModifyBy = "admin",
                             OrderNote = "Máy bị nóng bất thường khi sạc pin",
@@ -572,7 +572,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "120 Hồ Tùng Mậu, Bắc Từ Liêm, Hà Nội",
                             CusName = "Nguyễn Thị Thu",
                             CusPhone = "0909000016",
-                            DateCreated = new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 1,
                             ModifyBy = "admin",
                             OrderNote = "Nút home bấm không ăn",
@@ -594,7 +594,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "7 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội",
                             CusName = "Tạ Văn Phúc",
                             CusPhone = "0909000017",
-                            DateCreated = new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 2,
                             ModifyBy = "admin",
                             OrderNote = "Bút S-Pen không nhận thao tác",
@@ -616,7 +616,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "42 Minh Khai, Hai Bà Trưng, Hà Nội",
                             CusName = "Lê Thị Phương",
                             CusPhone = "0909000018",
-                            DateCreated = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 3,
                             ModifyBy = "admin",
                             OrderNote = "Máy bị mất sóng, không nhận SIM",
@@ -638,7 +638,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "15 Đại Cồ Việt, Hai Bà Trưng, Hà Nội",
                             CusName = "Nguyễn Văn Dũng",
                             CusPhone = "0909000019",
-                            DateCreated = new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 1,
                             ModifyBy = "admin",
                             OrderNote = "Máy bị trầy viền và xước kính màn hình",
@@ -660,7 +660,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "73 Nguyễn Văn Cừ, Long Biên, Hà Nội",
                             CusName = "Phạm Hải Yến",
                             CusPhone = "0909000020",
-                            DateCreated = new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 2,
                             ModifyBy = "admin",
                             OrderNote = "Máy mới mua nhưng pin hao nhanh bất thường",
@@ -986,7 +986,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 27,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Kiểm tra IC sạc Oppo Reno 8",
                             OrderId = 15,
@@ -996,7 +996,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 28,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Vệ sinh và thay keo tản nhiệt",
                             OrderId = 15,
@@ -1006,7 +1006,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 29,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Test nhiệt độ và dòng sạc",
                             OrderId = 15,
@@ -1016,7 +1016,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 30,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Thay nút Home iPhone SE 2022",
                             OrderId = 16,
@@ -1026,7 +1026,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 31,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Sửa S-Pen Samsung Note 20",
                             OrderId = 17,
@@ -1036,7 +1036,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 32,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Sửa IC sóng Xiaomi Redmi Note 12",
                             OrderId = 18,
@@ -1046,7 +1046,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 33,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Thay anten thu sóng",
                             OrderId = 18,
@@ -1056,7 +1056,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 34,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Test SIM và sóng sau sửa",
                             OrderId = 18,
@@ -1066,7 +1066,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 35,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Đánh bóng viền và kính iPhone 15 Pro",
                             OrderId = 19,
@@ -1076,7 +1076,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailId = 36,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Kiểm tra pin và đo mức tiêu thụ Samsung S24",
                             OrderId = 20,
@@ -1419,7 +1419,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 27,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Kiểm tra IC sạc Oppo Reno 8",
                             OrderDetailId = 27,
@@ -1430,7 +1430,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 28,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Vệ sinh và thay keo tản nhiệt",
                             OrderDetailId = 28,
@@ -1441,7 +1441,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 29,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Test nhiệt độ và dòng sạc",
                             OrderDetailId = 29,
@@ -1452,7 +1452,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 30,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Thay nút Home iPhone SE 2022",
                             OrderDetailId = 30,
@@ -1463,7 +1463,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 31,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Sửa S-Pen Samsung Note 20",
                             OrderDetailId = 31,
@@ -1474,7 +1474,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 32,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Sửa IC sóng Xiaomi Redmi Note 12",
                             OrderDetailId = 32,
@@ -1485,7 +1485,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 33,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Thay anten thu sóng",
                             OrderDetailId = 33,
@@ -1496,7 +1496,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 34,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Test SIM và sóng sau sửa",
                             OrderDetailId = 34,
@@ -1507,7 +1507,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 35,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Đánh bóng viền và kính iPhone 15 Pro",
                             OrderDetailId = 35,
@@ -1518,7 +1518,7 @@ namespace PhoneCareApp.Migrations
                         {
                             OrderDetailHistoryId = 36,
                             CreatedBy = "admin",
-                            DateCreated = new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ModifyBy = "admin",
                             Name = "Kiểm tra pin và đo mức tiêu thụ Samsung S24",
                             OrderDetailId = 36,
@@ -1947,7 +1947,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "74 Trần Bình, Mỹ Đình, Hà Nội",
                             CusName = "Mai Quốc Đạt",
                             CusPhone = "0909000015",
-                            DateCreated = new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 2,
                             ModifyBy = "admin",
                             OrderId = 15,
@@ -1970,7 +1970,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "9 Trần Quốc Hoàn, Cầu Giấy, Hà Nội",
                             CusName = "Ngô Văn Khánh",
                             CusPhone = "0909000016",
-                            DateCreated = new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 1,
                             ModifyBy = "admin",
                             OrderId = 16,
@@ -1993,7 +1993,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "101 Nguyễn Trãi, Thanh Xuân, Hà Nội",
                             CusName = "Phạm Thế Anh",
                             CusPhone = "0909000017",
-                            DateCreated = new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 2,
                             ModifyBy = "admin",
                             OrderId = 17,
@@ -2016,7 +2016,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "15 Lê Đức Thọ, Nam Từ Liêm, Hà Nội",
                             CusName = "Võ Thị Yến",
                             CusPhone = "0909000018",
-                            DateCreated = new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 3,
                             ModifyBy = "admin",
                             OrderId = 18,
@@ -2039,7 +2039,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "66 Võ Chí Công, Tây Hồ, Hà Nội",
                             CusName = "Đinh Văn Toàn",
                             CusPhone = "0909000019",
-                            DateCreated = new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 1,
                             ModifyBy = "admin",
                             OrderId = 19,
@@ -2062,7 +2062,7 @@ namespace PhoneCareApp.Migrations
                             CusAddress = "120 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội",
                             CusName = "Lương Thị Hạnh",
                             CusPhone = "0909000020",
-                            DateCreated = new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DateCreated = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             EmployeeId = 2,
                             ModifyBy = "admin",
                             OrderId = 20,
@@ -2302,7 +2302,7 @@ namespace PhoneCareApp.Migrations
                             WorkplaceId = 1,
                             Address = "123 Kim Mã, Ba Đình",
                             Code = "BĐ",
-                            CreatedAt = new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2258),
+                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(682),
                             HomePhone = "0281111111",
                             Hotline = "0909000001",
                             IsDeleted = false,
@@ -2313,7 +2313,7 @@ namespace PhoneCareApp.Migrations
                             WorkplaceId = 2,
                             Address = "456 Dịch Vọng, Cầu Giấy",
                             Code = "CG",
-                            CreatedAt = new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2269),
+                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(694),
                             HomePhone = "0282222222",
                             Hotline = "0909000002",
                             IsDeleted = false,

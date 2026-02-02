@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            btnExcel = new Button();
             btnEdit = new Button();
             lblCurPage = new Label();
             btnAdd = new Button();
@@ -59,6 +60,7 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(btnExcel);
             panel1.Controls.Add(btnEdit);
             panel1.Controls.Add(lblCurPage);
             panel1.Controls.Add(btnAdd);
@@ -74,9 +76,19 @@
             panel1.Size = new Size(1282, 40);
             panel1.TabIndex = 0;
             // 
+            // btnExcel
+            // 
+            btnExcel.Location = new Point(1182, 5);
+            btnExcel.Name = "btnExcel";
+            btnExcel.Size = new Size(94, 29);
+            btnExcel.TabIndex = 9;
+            btnExcel.Text = "Xuất Excel";
+            btnExcel.UseVisualStyleBackColor = true;
+            btnExcel.Click += btnExcel_Click;
+            // 
             // btnEdit
             // 
-            btnEdit.Location = new Point(1165, 5);
+            btnEdit.Location = new Point(1064, 5);
             btnEdit.Name = "btnEdit";
             btnEdit.Size = new Size(94, 29);
             btnEdit.TabIndex = 8;
@@ -97,7 +109,7 @@
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(1046, 5);
+            btnAdd.Location = new Point(945, 5);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(94, 29);
             btnAdd.TabIndex = 6;
@@ -352,5 +364,6 @@
         private Label label4;
         private Label label3;
         private Button btnEdit;
+        private Button btnExcel;
     }
 }

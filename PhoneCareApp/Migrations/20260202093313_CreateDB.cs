@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace PhoneCareApp.Migrations
 {
     /// <inheritdoc />
-    public partial class InitDB : Migration
+    public partial class CreateDB : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -261,16 +261,16 @@ namespace PhoneCareApp.Migrations
                     { 24, "admin", new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra độ bền sau sửa chữa", 24, 12, 100000m },
                     { 25, "admin", new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Vệ sinh và kiểm tra cảm ứng Realme C55", 25, 13, 300000m },
                     { 26, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay pin iPhone 8 Plus", 26, 14, 550000m },
-                    { 27, "admin", new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra IC sạc Oppo Reno 8", 27, 15, 300000m },
-                    { 28, "admin", new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Vệ sinh và thay keo tản nhiệt", 28, 15, 200000m },
-                    { 29, "admin", new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Test nhiệt độ và dòng sạc", 29, 15, 250000m },
-                    { 30, "admin", new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay nút Home iPhone SE 2022", 30, 16, 480000m },
-                    { 31, "admin", new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Sửa S-Pen Samsung Note 20", 31, 17, 850000m },
-                    { 32, "admin", new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Sửa IC sóng Xiaomi Redmi Note 12", 32, 18, 650000m },
-                    { 33, "admin", new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay anten thu sóng", 33, 18, 150000m },
-                    { 34, "admin", new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Test SIM và sóng sau sửa", 34, 18, 100000m },
-                    { 35, "admin", new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Đánh bóng viền và kính iPhone 15 Pro", 35, 19, 600000m },
-                    { 36, "admin", new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra pin và đo mức tiêu thụ Samsung S24", 36, 20, 500000m }
+                    { 27, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra IC sạc Oppo Reno 8", 27, 15, 300000m },
+                    { 28, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Vệ sinh và thay keo tản nhiệt", 28, 15, 200000m },
+                    { 29, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Test nhiệt độ và dòng sạc", 29, 15, 250000m },
+                    { 30, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay nút Home iPhone SE 2022", 30, 16, 480000m },
+                    { 31, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Sửa S-Pen Samsung Note 20", 31, 17, 850000m },
+                    { 32, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Sửa IC sóng Xiaomi Redmi Note 12", 32, 18, 650000m },
+                    { 33, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay anten thu sóng", 33, 18, 150000m },
+                    { 34, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Test SIM và sóng sau sửa", 34, 18, 100000m },
+                    { 35, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Đánh bóng viền và kính iPhone 15 Pro", 35, 19, 600000m },
+                    { 36, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra pin và đo mức tiêu thụ Samsung S24", 36, 20, 500000m }
                 });
 
             migrationBuilder.InsertData(
@@ -292,12 +292,12 @@ namespace PhoneCareApp.Migrations
                     { 12, "admin", "28 Nguyễn Hoàng, Mỹ Đình, Hà Nội", "Phan Thị Hồng", "0909000012", new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", 12, "Bản lề gập phát tiếng kêu", "Tím", "IMEI0000000012", "Samsung Z Flip", "9999", "Hỏa tốc", "Sửa chữa", 2, "Nguyễn Văn A", 1100000m, 1 },
                     { 13, "admin", "67 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội", "Nguyễn Văn Phúc", "0909000013", new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", 13, "Cảm ứng lúc được lúc không", "Đen", "IMEI0000000013", "Realme C55", "1010", "Tiêu chuẩn", "Vệ sinh", 1, "Nguyễn Văn A", 300000m, 1 },
                     { 14, "admin", "39 Hoàng Hoa Thám, Ba Đình, Hà Nội", "Đặng Thị Thúy", "0909000014", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, "admin", 14, "Pin chai, tắt nguồn đột ngột", "Vàng hồng", "IMEI0000000014", "iPhone 8 Plus", "2020", "Nhanh", "Sửa chữa", 4, "Nguyễn Văn A", 550000m, 1 },
-                    { 15, "admin", "74 Trần Bình, Mỹ Đình, Hà Nội", "Mai Quốc Đạt", "0909000015", new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", 15, "Máy sạc chập chờn, nóng khu vực chân sạc", "Xanh lá", "IMEI0000000015", "Oppo Reno 8", "3030", "Hỏa tốc", "Sửa chữa", 2, "Nguyễn Văn A", 750000m, 1 },
-                    { 16, "admin", "9 Trần Quốc Hoàn, Cầu Giấy, Hà Nội", "Ngô Văn Khánh", "0909000016", new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", 16, "Nút Home bị liệt", "Trắng", "IMEI0000000016", "iPhone SE 2022", "4040", "Tiêu chuẩn", "Sửa chữa", 4, "Nguyễn Văn A", 480000m, 1 },
-                    { 17, "admin", "101 Nguyễn Trãi, Thanh Xuân, Hà Nội", "Phạm Thế Anh", "0909000017", new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", 17, "S-Pen không nhận, lag khi viết", "Đồng", "IMEI0000000017", "Samsung Note 20", "5050", "Nhanh", "Sửa chữa", 3, "Nguyễn Văn A", 850000m, 1 },
-                    { 18, "admin", "15 Lê Đức Thọ, Nam Từ Liêm, Hà Nội", "Võ Thị Yến", "0909000018", new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, "admin", 18, "Máy mất sóng, không nhận SIM", "Xanh dương", "IMEI0000000018", "Xiaomi Redmi Note 12", "6060", "Hỏa tốc", "Sửa chữa", 2, "Nguyễn Văn A", 900000m, 1 },
-                    { 19, "admin", "66 Võ Chí Công, Tây Hồ, Hà Nội", "Đinh Văn Toàn", "0909000019", new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", 19, "Khung viền trầy xước nhiều", "Titan xám", "IMEI0000000019", "iPhone 15 Pro", "7070", "Tiêu chuẩn", "Vệ sinh", 7, "Nguyễn Văn A", 600000m, 1 },
-                    { 20, "admin", "120 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội", "Lương Thị Hạnh", "0909000020", new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", 20, "Pin tụt nhanh dù không sử dụng", "Đen", "IMEI0000000020", "Samsung Galaxy S24", "8080", "Nhanh", "Kiểm tra", 1, "Nguyễn Văn A", 500000m, 1 }
+                    { 15, "admin", "74 Trần Bình, Mỹ Đình, Hà Nội", "Mai Quốc Đạt", "0909000015", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", 15, "Máy sạc chập chờn, nóng khu vực chân sạc", "Xanh lá", "IMEI0000000015", "Oppo Reno 8", "3030", "Hỏa tốc", "Sửa chữa", 2, "Nguyễn Văn A", 750000m, 1 },
+                    { 16, "admin", "9 Trần Quốc Hoàn, Cầu Giấy, Hà Nội", "Ngô Văn Khánh", "0909000016", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", 16, "Nút Home bị liệt", "Trắng", "IMEI0000000016", "iPhone SE 2022", "4040", "Tiêu chuẩn", "Sửa chữa", 4, "Nguyễn Văn A", 480000m, 1 },
+                    { 17, "admin", "101 Nguyễn Trãi, Thanh Xuân, Hà Nội", "Phạm Thế Anh", "0909000017", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", 17, "S-Pen không nhận, lag khi viết", "Đồng", "IMEI0000000017", "Samsung Note 20", "5050", "Nhanh", "Sửa chữa", 3, "Nguyễn Văn A", 850000m, 1 },
+                    { 18, "admin", "15 Lê Đức Thọ, Nam Từ Liêm, Hà Nội", "Võ Thị Yến", "0909000018", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, "admin", 18, "Máy mất sóng, không nhận SIM", "Xanh dương", "IMEI0000000018", "Xiaomi Redmi Note 12", "6060", "Hỏa tốc", "Sửa chữa", 2, "Nguyễn Văn A", 900000m, 1 },
+                    { 19, "admin", "66 Võ Chí Công, Tây Hồ, Hà Nội", "Đinh Văn Toàn", "0909000019", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", 19, "Khung viền trầy xước nhiều", "Titan xám", "IMEI0000000019", "iPhone 15 Pro", "7070", "Tiêu chuẩn", "Vệ sinh", 7, "Nguyễn Văn A", 600000m, 1 },
+                    { 20, "admin", "120 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội", "Lương Thị Hạnh", "0909000020", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", 20, "Pin tụt nhanh dù không sử dụng", "Đen", "IMEI0000000020", "Samsung Galaxy S24", "8080", "Nhanh", "Kiểm tra", 1, "Nguyễn Văn A", 500000m, 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -340,8 +340,8 @@ namespace PhoneCareApp.Migrations
                 columns: new[] { "WorkplaceId", "Address", "Code", "CreatedAt", "HomePhone", "Hotline", "Name", "UpdatedAt" },
                 values: new object[,]
                 {
-                    { 1, "123 Kim Mã, Ba Đình", "BĐ", new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2258), "0281111111", "0909000001", "Chi nhánh Ba Đình", null },
-                    { 2, "456 Dịch Vọng, Cầu Giấy", "CG", new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2269), "0282222222", "0909000002", "Chi nhánh Cầu Giấy", null }
+                    { 1, "123 Kim Mã, Ba Đình", "BĐ", new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(682), "0281111111", "0909000001", "Chi nhánh Ba Đình", null },
+                    { 2, "456 Dịch Vọng, Cầu Giấy", "CG", new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(694), "0282222222", "0909000002", "Chi nhánh Cầu Giấy", null }
                 });
 
             migrationBuilder.InsertData(
@@ -349,9 +349,9 @@ namespace PhoneCareApp.Migrations
                 columns: new[] { "EmployeeId", "CreatedAt", "Email", "FullName", "Password", "Phone", "Role", "UpdatedAt", "Username", "WorkplaceId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2400), "admin@phonecare.com", "Admin System", "123456", "0909123456", "Admin", null, "admin", 1 },
-                    { 2, new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2403), "staff01@phonecare.com", "Nguyễn Văn A", "123456", "0909234567", "Technician", null, "staff01", 1 },
-                    { 3, new DateTime(2026, 1, 30, 17, 32, 46, 564, DateTimeKind.Local).AddTicks(2405), "staff02@phonecare.com", "Trần Thị B", "123456", "0909345678", "Cashier", null, "staff02", 1 }
+                    { 1, new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(800), "admin@phonecare.com", "Admin System", "123456", "0909123456", "Admin", null, "admin", 1 },
+                    { 2, new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(803), "staff01@phonecare.com", "Nguyễn Văn A", "123456", "0909234567", "Technician", null, "staff01", 1 },
+                    { 3, new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(805), "staff02@phonecare.com", "Trần Thị B", "123456", "0909345678", "Cashier", null, "staff02", 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -373,12 +373,12 @@ namespace PhoneCareApp.Migrations
                     { 12, "admin", "33 Lê Văn Lương, Thanh Xuân, Hà Nội", "Ngô Thị Hạnh", "0909000012", new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, "admin", "Bản lề phát ra tiếng kêu khi gập mở máy", "Tím", "IMEI0000000012", "Samsung Galaxy Z Flip", "1212", "Nhanh", "Sửa chữa", 5, "Nguyễn Văn A", 1100000m, 2 },
                     { 13, "admin", "90 Trường Chinh, Thanh Xuân, Hà Nội", "Đặng Văn Sơn", "0909000013", new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", "Máy bị đơ cảm ứng khi chơi game", "Vàng", "IMEI0000000013", "Realme C55", "1313", "Tiêu chuẩn", "Vệ sinh", 6, "Nguyễn Văn A", 300000m, 1 },
                     { 14, "admin", "5 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội", "Bùi Ngọc Linh", "0909000014", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", "Pin chai nặng, phần trăm pin nhảy liên tục", "Vàng", "IMEI0000000014", "iPhone 8 Plus", "1414", "Nhanh", "Sửa chữa", 7, "Nguyễn Văn A", 550000m, 2 },
-                    { 15, "admin", "61 Nguyễn Xiển, Thanh Xuân, Hà Nội", "Mai Quốc Khánh", "0909000015", new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, "admin", "Máy bị nóng bất thường khi sạc pin", "Xanh", "IMEI0000000015", "Oppo Reno 8", "1515", "Hỏa tốc", "Sửa chữa", 1, "Nguyễn Văn A", 750000m, 1 },
-                    { 16, "admin", "120 Hồ Tùng Mậu, Bắc Từ Liêm, Hà Nội", "Nguyễn Thị Thu", "0909000016", new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", "Nút home bấm không ăn", "Đen", "IMEI0000000016", "iPhone SE 2022", "1616", "Tiêu chuẩn", "Sửa chữa", 2, "Nguyễn Văn A", 480000m, 2 },
-                    { 17, "admin", "7 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội", "Tạ Văn Phúc", "0909000017", new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", "Bút S-Pen không nhận thao tác", "Đồng", "IMEI0000000017", "Samsung Galaxy Note 20", "1717", "Nhanh", "Sửa chữa", 3, "Nguyễn Văn A", 850000m, 1 },
-                    { 18, "admin", "42 Minh Khai, Hai Bà Trưng, Hà Nội", "Lê Thị Phương", "0909000018", new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, "admin", "Máy bị mất sóng, không nhận SIM", "Xanh", "IMEI0000000018", "Xiaomi Redmi Note 12", "1818", "Hỏa tốc", "Sửa chữa", 4, "Nguyễn Văn A", 900000m, 2 },
-                    { 19, "admin", "15 Đại Cồ Việt, Hai Bà Trưng, Hà Nội", "Nguyễn Văn Dũng", "0909000019", new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", "Máy bị trầy viền và xước kính màn hình", "Titan", "IMEI0000000019", "iPhone 15 Pro", "1919", "Tiêu chuẩn", "Bảo dưỡng", 5, "Nguyễn Văn A", 600000m, 1 },
-                    { 20, "admin", "73 Nguyễn Văn Cừ, Long Biên, Hà Nội", "Phạm Hải Yến", "0909000020", new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", "Máy mới mua nhưng pin hao nhanh bất thường", "Bạc", "IMEI0000000020", "Samsung Galaxy S24", "2020", "Nhanh", "Kiểm tra", 6, "Nguyễn Văn A", 500000m, 2 }
+                    { 15, "admin", "61 Nguyễn Xiển, Thanh Xuân, Hà Nội", "Mai Quốc Khánh", "0909000015", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, "admin", "Máy bị nóng bất thường khi sạc pin", "Xanh", "IMEI0000000015", "Oppo Reno 8", "1515", "Hỏa tốc", "Sửa chữa", 1, "Nguyễn Văn A", 750000m, 1 },
+                    { 16, "admin", "120 Hồ Tùng Mậu, Bắc Từ Liêm, Hà Nội", "Nguyễn Thị Thu", "0909000016", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", "Nút home bấm không ăn", "Đen", "IMEI0000000016", "iPhone SE 2022", "1616", "Tiêu chuẩn", "Sửa chữa", 2, "Nguyễn Văn A", 480000m, 2 },
+                    { 17, "admin", "7 Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội", "Tạ Văn Phúc", "0909000017", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", "Bút S-Pen không nhận thao tác", "Đồng", "IMEI0000000017", "Samsung Galaxy Note 20", "1717", "Nhanh", "Sửa chữa", 3, "Nguyễn Văn A", 850000m, 1 },
+                    { 18, "admin", "42 Minh Khai, Hai Bà Trưng, Hà Nội", "Lê Thị Phương", "0909000018", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 3, "admin", "Máy bị mất sóng, không nhận SIM", "Xanh", "IMEI0000000018", "Xiaomi Redmi Note 12", "1818", "Hỏa tốc", "Sửa chữa", 4, "Nguyễn Văn A", 900000m, 2 },
+                    { 19, "admin", "15 Đại Cồ Việt, Hai Bà Trưng, Hà Nội", "Nguyễn Văn Dũng", "0909000019", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 1, "admin", "Máy bị trầy viền và xước kính màn hình", "Titan", "IMEI0000000019", "iPhone 15 Pro", "1919", "Tiêu chuẩn", "Bảo dưỡng", 5, "Nguyễn Văn A", 600000m, 1 },
+                    { 20, "admin", "73 Nguyễn Văn Cừ, Long Biên, Hà Nội", "Phạm Hải Yến", "0909000020", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, 2, "admin", "Máy mới mua nhưng pin hao nhanh bất thường", "Bạc", "IMEI0000000020", "Samsung Galaxy S24", "2020", "Nhanh", "Kiểm tra", 6, "Nguyễn Văn A", 500000m, 2 }
                 });
 
             migrationBuilder.InsertData(
@@ -412,16 +412,16 @@ namespace PhoneCareApp.Migrations
                     { 24, "admin", new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra độ bền sau sửa chữa", 12, 100000m },
                     { 25, "admin", new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Vệ sinh và kiểm tra cảm ứng Realme C55", 13, 300000m },
                     { 26, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay pin iPhone 8 Plus", 14, 550000m },
-                    { 27, "admin", new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra IC sạc Oppo Reno 8", 15, 300000m },
-                    { 28, "admin", new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Vệ sinh và thay keo tản nhiệt", 15, 200000m },
-                    { 29, "admin", new DateTime(2026, 2, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Test nhiệt độ và dòng sạc", 15, 250000m },
-                    { 30, "admin", new DateTime(2026, 2, 4, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay nút Home iPhone SE 2022", 16, 480000m },
-                    { 31, "admin", new DateTime(2026, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Sửa S-Pen Samsung Note 20", 17, 850000m },
-                    { 32, "admin", new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Sửa IC sóng Xiaomi Redmi Note 12", 18, 650000m },
-                    { 33, "admin", new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay anten thu sóng", 18, 150000m },
-                    { 34, "admin", new DateTime(2026, 2, 6, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Test SIM và sóng sau sửa", 18, 100000m },
-                    { 35, "admin", new DateTime(2026, 2, 7, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Đánh bóng viền và kính iPhone 15 Pro", 19, 600000m },
-                    { 36, "admin", new DateTime(2026, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra pin và đo mức tiêu thụ Samsung S24", 20, 500000m }
+                    { 27, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra IC sạc Oppo Reno 8", 15, 300000m },
+                    { 28, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Vệ sinh và thay keo tản nhiệt", 15, 200000m },
+                    { 29, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Test nhiệt độ và dòng sạc", 15, 250000m },
+                    { 30, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay nút Home iPhone SE 2022", 16, 480000m },
+                    { 31, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Sửa S-Pen Samsung Note 20", 17, 850000m },
+                    { 32, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Sửa IC sóng Xiaomi Redmi Note 12", 18, 650000m },
+                    { 33, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Thay anten thu sóng", 18, 150000m },
+                    { 34, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Test SIM và sóng sau sửa", 18, 100000m },
+                    { 35, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Đánh bóng viền và kính iPhone 15 Pro", 19, 600000m },
+                    { 36, "admin", new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified), null, "admin", "Kiểm tra pin và đo mức tiêu thụ Samsung S24", 20, 500000m }
                 });
 
             migrationBuilder.CreateIndex(

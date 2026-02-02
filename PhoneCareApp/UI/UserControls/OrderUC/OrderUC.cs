@@ -1,6 +1,7 @@
 ﻿using PhoneCareApp.DTO;
 using PhoneCareApp.Models;
 using PhoneCareApp.Services;
+using ClosedXML.Excel;
 using PhoneCareApp.UI.UserControls.EmployeeUC;
 using System;
 using System.Collections.Generic;
@@ -257,6 +258,51 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                 }
+            }
+        }
+
+        private void btnExcel_Click(object sender, EventArgs e)
+        {
+            ExportToExcel(dgvOrder);
+        }
+
+        private void ExportToExcel(DataGridView dgv)
+        {
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Excel Files|*.xlsx";
+                sfd.FileName = "DanhSachDonHang.xlsx";
+
+                if (sfd.ShowDialog() != DialogResult.OK) return;
+
+                using (var wb = new XLWorkbook())
+                {
+                    var ws = wb.Worksheets.Add("Orders");
+
+                    for (int i = 0; i < dgv.Columns.Count; i++)
+                    {
+                        ws.Cell(1, i + 1).Value = dgv.Columns[i].HeaderText;
+                        ws.Cell(1, i + 1).Style.Font.Bold = true;
+                    }
+
+                    int row = 2;
+                    foreach (DataGridViewRow dgvr in dgv.Rows)
+                    {
+                        if (dgvr.IsNewRow) continue;
+
+                        for (int col = 0; col < dgv.Columns.Count; col++)
+                        {
+                            ws.Cell(row, col + 1).SetValue(dgvr.Cells[col].Value?.ToString());
+                        }
+                        row++;
+                    }
+
+                    ws.Columns().AdjustToContents();
+
+                    wb.SaveAs(sfd.FileName);
+                }
+
+                MessageBox.Show("Xuất Excel thành công!");
             }
         }
     }

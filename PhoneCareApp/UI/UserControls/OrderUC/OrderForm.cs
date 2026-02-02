@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,11 +25,14 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private List<OrderDetailDTO> _details = new();
         private decimal _levelPrice = 0;
         private decimal _detailPrice = 0;
+        int y;
+        int orderId;
 
         public OrderForm(Employee currentEmployee)
         {
             InitializeComponent();
             _currentEmployee = currentEmployee;
+            configDocument();
         }
 
         public OrderForm(Order currentorder, Employee currentEmployee)
@@ -36,6 +40,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             InitializeComponent();
             _currentEmployee = currentEmployee;
             _currentOrder = currentorder;
+            configDocument();
         }
 
         private void OrderForm_Load(object sender, EventArgs e)
@@ -61,26 +66,26 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             txtProPassword.Text = _currentOrder.ProductPassword;
             txtNote.Text = _currentOrder.OrderNote;
             comboxLevel.Text = _currentOrder.ServiceLevel;
-            
+
             var services = _currentOrder.ServiceName.Split(", ");
             chkBaoHanh.Checked = services.Contains("Bảo hành");
             chkCaiDat.Checked = services.Contains("Cài đặt");
             chkSuaChua.Checked = services.Contains("Sửa chữa");
             chkVeSinh.Checked = services.Contains("Vệ sinh");
-            
+
             comboxTechician.Text = _currentOrder.Technician;
             comboxStatus.SelectedValue = _currentOrder.StatusId;
-            
+
             _details = _serviceOrderDetail.GetByOrderId(_currentOrder.OrderId);
             LoadDetailGrid();
-            
+
             _detailPrice = _details.Sum(d => d.Price);
             if (comboxLevel.SelectedItem is ServiceLevel level)
             {
                 _levelPrice = level.ExtraPrice;
             }
             UpdateTotalAmount();
-            
+
             this.Text = "Chỉnh sửa đơn hàng";
             btnSave.Text = "Cập nhật";
         }
@@ -168,7 +173,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (!Valid()) return;
-            
+
             if (_currentOrder != null)
             {
                 _currentOrder.CusName = txtCusName.Text;
@@ -266,7 +271,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
                     WorkplaceId = _currentEmployee.WorkplaceId,
                 };
                 _serviceOrder.Add(od);
-                int orderId = od.OrderId;
+                orderId = od.OrderId;
 
                 var oderHistory = MapToOrderHistory(od);
                 _serviceHistory.AddOrderHistory(oderHistory);
@@ -441,6 +446,213 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
                 DateCreated = detail.DateCreated,
                 DateModify = DateTime.Now
             };
+        }
+
+        public string GenerateOrderCodeSimple()
+        {
+            string datePart = DateTime.Now.ToString("yyyyMMdd");
+
+            var db = new PhoneCareDbContext();
+
+            int countToday = db.Orders
+                .Count(o => o.DateCreated == DateTime.Today);
+
+            int nextNumber = countToday + 1;
+
+            return $"#PC{datePart}-{nextNumber:000}";
+        }
+
+
+        private void printDocumentInvoice_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+        {
+            Graphics g = e.Graphics;
+
+            Font normal = new Font("Arial", 10);
+            Font italic = new Font("Arial", 10, FontStyle.Italic);
+            Font bold = new Font("Arial", 12, FontStyle.Bold);
+            Font title = new Font("Arial", 15, FontStyle.Bold);
+
+            y = 10;
+
+            DrawCenter(g, "PHONECARE", title);
+            DrawCenter(g, "www.phonecare.com.vn", normal);
+            DrawCenter(g, $"Địa chỉ: {_currentOrder.Workplace}", normal);
+            DrawCenter(g, $"Điện thoại: {_currentEmployee.Phone}", normal);
+
+            y += 20;
+
+            DrawCenter(g, "HÓA ĐƠN THANH TOÁN", bold);
+            y += 20;
+
+            DrawLeft(g, $"Mã phiếu: {GenerateOrderCodeSimple()}", normal);
+            DrawLeft(g, $"Ngày: {DateTime.Now:dd/MM/yyyy HH:mm}", normal);
+            DrawLeft(g, $"Người lập: {_currentEmployee.FullName}", normal);
+            DrawLeft(g, $"Người thu: {_currentEmployee.FullName}", normal);
+            DrawLeft(g, $"Loại dịch vụ: {GetSelectedServiceNames()}", normal);
+            y += 20;
+
+            DrawLeft(g, $"Khách hàng: {txtCusName.Text}", normal);
+            DrawLeft(g, $"Điện thoại: {txtCusPhone.Text}", normal);
+            DrawLeft(g, $"Địa chỉ: {txtCusAddress.Text}", normal);
+            y += 20;
+
+            DrawLeft(g, $"Model: {txtProModel.Text}", normal);
+            DrawLeft(g, $"IMEI: {txtProIMEI.Text}", normal);
+            DrawLeft(g, $"Màu sắc: {txtProColor.Text}", normal);
+            DrawLeft(g, $"Mật khẩu: {txtProPassword.Text}", normal);
+            y += 20;
+
+            DrawLine(g);
+
+            decimal total = 0;
+
+            foreach (DataGridViewRow row in dgvService.Rows)
+            {
+                if (row.IsNewRow) continue;
+
+                string service = row.Cells["Name"].Value.ToString();
+                decimal price = Convert.ToDecimal(row.Cells["Price"].Value);
+
+                DrawLeft(g, service, normal);
+                DrawRight(g, price.ToString("#,##0"), normal);
+
+                total += price;
+                y += 18;
+            }
+
+            DrawLine(g);
+
+            DrawRight(g, $"Tổng tiền: {total:#,##0} VNĐ", bold);
+            y += 30;
+
+            DrawLeft(g, "Lưu ý: Quý khách vui lòng kiểm tra máy\ntrước khi rời khỏi cửa hàng.", italic);
+            y += 30;
+            DrawCenter(g, "Cảm ơn quý khách!", normal);
+
+            e.HasMorePages = false;
+        }
+
+        void DrawLeft(Graphics g, string text, Font font)
+        {
+            g.DrawString(text, font, Brushes.Black, 5, y);
+            y += 18;
+        }
+
+        void DrawRight(Graphics g, string text, Font font)
+        {
+            int width = printDocumentInvoice.DefaultPageSettings.PaperSize.Width - 10;
+            SizeF size = g.MeasureString(text, font);
+            g.DrawString(text, font, Brushes.Black, width - size.Width, y);
+        }
+
+        void DrawCenter(Graphics g, string text, Font font)
+        {
+            int width = printDocumentInvoice.DefaultPageSettings.PaperSize.Width;
+            SizeF size = g.MeasureString(text, font);
+            g.DrawString(text, font, Brushes.Black, (width - size.Width) / 2, y);
+            y += 18;
+        }
+
+        void DrawLine(Graphics g)
+        {
+            g.DrawLine(Pens.Black, 5, y,
+                printDocumentInvoice.DefaultPageSettings.PaperSize.Width - 5, y);
+            y += 10;
+        }
+
+        private void configDocument()
+        {
+            printDocumentInvoice.DefaultPageSettings.PaperSize =
+                new PaperSize("Receipt80mm", 315, 1000);
+
+            printDocumentInvoice.DefaultPageSettings.Margins =
+                new Margins(5, 5, 5, 5);
+
+            printDocumentReceipt.DefaultPageSettings.PaperSize =
+                new PaperSize("Receipt80mm", 315, 1000);
+            printDocumentReceipt.DefaultPageSettings.Margins =
+                new Margins(5, 5, 5, 5);
+        }
+
+        private void btnHoaDon_Click(object sender, EventArgs e)
+        {
+            printPreviewDialogInvoice.ShowDialog();
+        }
+
+        private void printDocumentReceipt_PrintPage(object sender, PrintPageEventArgs e)
+        {
+            Graphics g = e.Graphics;
+
+            Font normal = new Font("Arial", 10);
+            Font italic = new Font("Arial", 10, FontStyle.Italic);
+            Font bold = new Font("Arial", 12, FontStyle.Bold);
+            Font title = new Font("Arial", 15, FontStyle.Bold);
+
+            y = 10;
+
+            DrawCenter(g, "PHONECARE", title);
+            DrawCenter(g, "www.phonecare.com.vn", normal);
+            DrawCenter(g, $"Địa chỉ: {_currentOrder.Workplace}", normal);
+            DrawCenter(g, $"Điện thoại: {_currentEmployee.Phone}", normal);
+
+            y += 20;
+
+            DrawCenter(g, "PHIẾU NHẬN MÁY", bold);
+            y += 20;
+
+            DrawLeft(g, $"Mã phiếu: {GenerateOrderCodeSimple()}", normal);
+            DrawLeft(g, $"Ngày: {DateTime.Now:dd/MM/yyyy HH:mm}", normal);
+            DrawLeft(g, $"Người lập: {_currentEmployee.FullName}", normal);
+            DrawLeft(g, $"Loại dịch vụ: {GetSelectedServiceNames()}", normal);
+            y += 20;
+
+            DrawLeft(g, $"Khách hàng: {txtCusName.Text}", normal);
+            DrawLeft(g, $"Điện thoại: {txtCusPhone.Text}", normal);
+            DrawLeft(g, $"Địa chỉ: {txtCusAddress.Text}", normal);
+            y += 20;
+
+            DrawLeft(g, $"Model: {txtProModel.Text}", normal);
+            DrawLeft(g, $"IMEI: {txtProIMEI.Text}", normal);
+            DrawLeft(g, $"Màu sắc: {txtProColor.Text}", normal);
+            DrawLeft(g, $"Mật khẩu: {txtProPassword.Text}", normal);
+            y += 20;
+
+            DrawLeft(g, $"Lỗi gặp phải: {txtNote.Text}", normal);
+            y += 20;
+
+            DrawLine(g);
+
+            decimal total = 0;
+
+            foreach (DataGridViewRow row in dgvService.Rows)
+            {
+                if (row.IsNewRow) continue;
+
+                string service = row.Cells["Name"].Value.ToString();
+                decimal price = Convert.ToDecimal(row.Cells["Price"].Value);
+
+                DrawLeft(g, service, normal);
+                DrawRight(g, price.ToString("#,##0"), normal);
+
+                total += price;
+                y += 18;
+            }
+
+            DrawLine(g);
+
+            DrawRight(g, $"Tổng tiền: {total:#,##0} VNĐ", bold);
+            y += 30;
+
+            DrawLeft(g, "Lưu ý: Cửa hàng chỉ bảo quản máy trong\n3 tháng. Máy để quá 3 tháng thất lạc\ncửa hàng không chịu trách nhiệm.", italic);
+            y += 30;
+            DrawCenter(g, "Cảm ơn quý khách!", normal);
+
+            e.HasMorePages = false;
+        }
+
+        private void btnPhieuNhan_Click(object sender, EventArgs e)
+        {
+            printPreviewDialogReceipt.ShowDialog();
         }
     }
 }
