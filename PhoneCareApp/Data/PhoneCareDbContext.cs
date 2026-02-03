@@ -14,9 +14,8 @@ namespace PhoneCareApp.Data
         {
             if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseSqlServer(
-                    "Server=.;Database=PhoneCareDB;Trusted_Connection=True;TrustServerCertificate=True"
-                );
+                optionsBuilder.UseSqlServer(AppConfig.GetConnectionString());
+                //optionsBuilder.UseSqlServer("Server=.;Database=PhoneCareDB;Trusted_Connection=True;TrustServerCertificate=True");
             }
         }
 
@@ -288,9 +287,9 @@ namespace PhoneCareApp.Data
                 new Workplace
                 {
                     WorkplaceId = 1,
-                    Code = "BĐ",
-                    Name = "Chi nhánh Ba Đình",
-                    Address = "123 Kim Mã, Ba Đình",
+                    Code = "PV",
+                    Name = "Chi nhánh Phố Vọng",
+                    Address = "314 Phố Vọng",
                     HomePhone = "0281111111",
                     Hotline = "0909000001",
                     CreatedAt = DateTime.Now,
@@ -300,11 +299,23 @@ namespace PhoneCareApp.Data
                 new Workplace
                 {
                     WorkplaceId = 2,
-                    Code = "CG",
-                    Name = "Chi nhánh Cầu Giấy",
-                    Address = "456 Dịch Vọng, Cầu Giấy",
+                    Code = "NX",
+                    Name = "Chi nhánh Nguyễn Xiển",
+                    Address = "154 Nguyễn Xiển",
                     HomePhone = "0282222222",
                     Hotline = "0909000002",
+                    CreatedAt = DateTime.Now,
+                    UpdatedAt = null,
+                    IsDeleted = false
+                },
+                new Workplace
+                {
+                    WorkplaceId = 3,
+                    Code = "HN",
+                    Name = "Chi nhánh Hào Nam",
+                    Address = "33 Hào Nam",
+                    HomePhone = "0283333333",
+                    Hotline = "0909000003",
                     CreatedAt = DateTime.Now,
                     UpdatedAt = null,
                     IsDeleted = false
@@ -344,11 +355,25 @@ namespace PhoneCareApp.Data
                 new Employee
                 {
                     EmployeeId = 3,
-                    FullName = "Trần Thị B",
+                    FullName = "Phạm Trung B",
                     Username = "staff02",
                     Password = "123456",
                     Email = "staff02@phonecare.com",
                     Phone = "0909345678",
+                    Role = "Technician",
+                    WorkplaceId = 1,
+                    CreatedAt = DateTime.Now,
+                    UpdatedAt = null,
+                    IsDeleted = false
+                },
+                new Employee
+                {
+                    EmployeeId = 4,
+                    FullName = "Trần Thị C",
+                    Username = "staff03",
+                    Password = "123456",
+                    Email = "staff03@phonecare.com",
+                    Phone = "0909456789",
                     Role = "Cashier",
                     WorkplaceId = 1,
                     CreatedAt = DateTime.Now,

@@ -1,0 +1,13 @@
+{
+  "exclude": [
+    "**/bin",
+    "**/bower_components",
+    "**/jspm_packages",
+    "**/node_modules",
+    "**/obj",
+    "**/platforms"
+  ],
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=192.168.18.86;Database=phubt_phonecare;User Id=phubt_phonecare;Password=phubt_phonecare@2026sql;TrustServerCertificate=True"
+  }
+}

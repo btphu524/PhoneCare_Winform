@@ -453,16 +453,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         public string GenerateOrderCodeSimple()
         {
-            string datePart = DateTime.Now.ToString("yyyyMMdd");
-
-            var db = new PhoneCareDbContext();
-
-            int countToday = db.Orders
-                .Count(o => o.DateCreated.Date == DateTime.Today);
-
-            int nextNumber = countToday + 1;
-
-            return $"#PC{datePart}-{nextNumber:000}";
+            return $"#PC{_currentOrder.DateCreated:yyyyMMdd}-{_currentOrder.OrderId:000000}";
         }
 
 

@@ -340,8 +340,9 @@ namespace PhoneCareApp.Migrations
                 columns: new[] { "WorkplaceId", "Address", "Code", "CreatedAt", "HomePhone", "Hotline", "Name", "UpdatedAt" },
                 values: new object[,]
                 {
-                    { 1, "123 Kim Mã, Ba Đình", "BĐ", new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(682), "0281111111", "0909000001", "Chi nhánh Ba Đình", null },
-                    { 2, "456 Dịch Vọng, Cầu Giấy", "CG", new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(694), "0282222222", "0909000002", "Chi nhánh Cầu Giấy", null }
+                    { 1, "314 Phố Vọng", "PV", new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7657), "0281111111", "0909000001", "Chi nhánh Phố Vọng", null },
+                    { 2, "154 Nguyễn Xiển", "NX", new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7668), "0282222222", "0909000002", "Chi nhánh Nguyễn Xiển", null },
+                    { 3, "33 Hào Nam", "HN", new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7670), "0283333333", "0909000003", "Chi nhánh Hào Nam", null }
                 });
 
             migrationBuilder.InsertData(
@@ -349,9 +350,10 @@ namespace PhoneCareApp.Migrations
                 columns: new[] { "EmployeeId", "CreatedAt", "Email", "FullName", "Password", "Phone", "Role", "UpdatedAt", "Username", "WorkplaceId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(800), "admin@phonecare.com", "Admin System", "123456", "0909123456", "Admin", null, "admin", 1 },
-                    { 2, new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(803), "staff01@phonecare.com", "Nguyễn Văn A", "123456", "0909234567", "Technician", null, "staff01", 1 },
-                    { 3, new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(805), "staff02@phonecare.com", "Trần Thị B", "123456", "0909345678", "Cashier", null, "staff02", 1 }
+                    { 1, new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7797), "admin@phonecare.com", "Admin System", "123456", "0909123456", "Admin", null, "admin", 1 },
+                    { 2, new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7800), "staff01@phonecare.com", "Nguyễn Văn A", "123456", "0909234567", "Technician", null, "staff01", 1 },
+                    { 3, new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7803), "staff02@phonecare.com", "Phạm Trung B", "123456", "0909345678", "Technician", null, "staff02", 1 },
+                    { 4, new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7805), "staff03@phonecare.com", "Trần Thị C", "123456", "0909456789", "Cashier", null, "staff03", 1 }
                 });
 
             migrationBuilder.InsertData(

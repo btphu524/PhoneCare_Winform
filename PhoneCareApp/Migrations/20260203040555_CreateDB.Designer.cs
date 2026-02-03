@@ -12,7 +12,7 @@ using PhoneCareApp.Data;
 namespace PhoneCareApp.Migrations
 {
     [DbContext(typeof(PhoneCareDbContext))]
-    [Migration("20260202093313_CreateDB")]
+    [Migration("20260203040555_CreateDB")]
     partial class CreateDB
     {
         /// <inheritdoc />
@@ -90,7 +90,7 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 1,
-                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(800),
+                            CreatedAt = new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7797),
                             Email = "admin@phonecare.com",
                             FullName = "Admin System",
                             IsDeleted = false,
@@ -103,7 +103,7 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 2,
-                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(803),
+                            CreatedAt = new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7800),
                             Email = "staff01@phonecare.com",
                             FullName = "Nguyễn Văn A",
                             IsDeleted = false,
@@ -116,14 +116,27 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             EmployeeId = 3,
-                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(805),
+                            CreatedAt = new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7803),
                             Email = "staff02@phonecare.com",
-                            FullName = "Trần Thị B",
+                            FullName = "Phạm Trung B",
                             IsDeleted = false,
                             Password = "123456",
                             Phone = "0909345678",
-                            Role = "Cashier",
+                            Role = "Technician",
                             Username = "staff02",
+                            WorkplaceId = 1
+                        },
+                        new
+                        {
+                            EmployeeId = 4,
+                            CreatedAt = new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7805),
+                            Email = "staff03@phonecare.com",
+                            FullName = "Trần Thị C",
+                            IsDeleted = false,
+                            Password = "123456",
+                            Phone = "0909456789",
+                            Role = "Cashier",
+                            Username = "staff03",
                             WorkplaceId = 1
                         });
                 });
@@ -2300,24 +2313,35 @@ namespace PhoneCareApp.Migrations
                         new
                         {
                             WorkplaceId = 1,
-                            Address = "123 Kim Mã, Ba Đình",
-                            Code = "BĐ",
-                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(682),
+                            Address = "314 Phố Vọng",
+                            Code = "PV",
+                            CreatedAt = new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7657),
                             HomePhone = "0281111111",
                             Hotline = "0909000001",
                             IsDeleted = false,
-                            Name = "Chi nhánh Ba Đình"
+                            Name = "Chi nhánh Phố Vọng"
                         },
                         new
                         {
                             WorkplaceId = 2,
-                            Address = "456 Dịch Vọng, Cầu Giấy",
-                            Code = "CG",
-                            CreatedAt = new DateTime(2026, 2, 2, 16, 33, 11, 275, DateTimeKind.Local).AddTicks(694),
+                            Address = "154 Nguyễn Xiển",
+                            Code = "NX",
+                            CreatedAt = new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7668),
                             HomePhone = "0282222222",
                             Hotline = "0909000002",
                             IsDeleted = false,
-                            Name = "Chi nhánh Cầu Giấy"
+                            Name = "Chi nhánh Nguyễn Xiển"
+                        },
+                        new
+                        {
+                            WorkplaceId = 3,
+                            Address = "33 Hào Nam",
+                            Code = "HN",
+                            CreatedAt = new DateTime(2026, 2, 3, 11, 5, 53, 568, DateTimeKind.Local).AddTicks(7670),
+                            HomePhone = "0283333333",
+                            Hotline = "0909000003",
+                            IsDeleted = false,
+                            Name = "Chi nhánh Hào Nam"
                         });
                 });
 

@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using PhoneCareApp.Data;
 
 namespace PhoneCareApp.UI.UserControls.OrderUC
 {
@@ -265,7 +266,6 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         {
             ExportToExcel(dgvOrder);
         }
-
         private void ExportToExcel(DataGridView dgv)
         {
             using (SaveFileDialog sfd = new SaveFileDialog())
@@ -275,16 +275,41 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
                 if (sfd.ShowDialog() != DialogResult.OK) return;
 
+                // Lấy danh sách OrderId đang hiển thị
+                var orderIds = dgv.Rows
+                    .Cast<DataGridViewRow>()
+                    .Where(r => !r.IsNewRow)
+                    .Select(r => Convert.ToInt32(r.Cells["OrderId"].Value))
+                    .ToList();
+
+                using var _context = new PhoneCareDbContext();
+                
+                // OrderDetail gộp thành chuỗi
+                var orderDetailDict = _context.OrderDetails
+                .Where(x => orderIds.Contains(x.OrderId))
+                .GroupBy(x => x.OrderId)
+                .ToDictionary(
+                    g => g.Key,
+                    g => string.Join(", ",
+                        g.Select(d => $"{d.Name} ({d.Price:N0})"))
+                );
+
                 using (var wb = new XLWorkbook())
                 {
                     var ws = wb.Worksheets.Add("Orders");
 
+                    // 3. Header
                     for (int i = 0; i < dgv.Columns.Count; i++)
                     {
                         ws.Cell(1, i + 1).Value = dgv.Columns[i].HeaderText;
                         ws.Cell(1, i + 1).Style.Font.Bold = true;
                     }
 
+                    int detailColIndex = dgv.Columns.Count + 1;
+                    ws.Cell(1, detailColIndex).Value = "OrderDetails";
+                    ws.Cell(1, detailColIndex).Style.Font.Bold = true;
+
+                    // 4. Data
                     int row = 2;
                     foreach (DataGridViewRow dgvr in dgv.Rows)
                     {
@@ -292,13 +317,21 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
                         for (int col = 0; col < dgv.Columns.Count; col++)
                         {
-                            ws.Cell(row, col + 1).SetValue(dgvr.Cells[col].Value?.ToString());
+                            ws.Cell(row, col + 1)
+                                .SetValue(dgvr.Cells[col].Value?.ToString());
                         }
+
+                        int orderId = Convert.ToInt32(dgvr.Cells["OrderId"].Value);
+
+                        if (orderDetailDict.TryGetValue(orderId, out string detailText))
+                            ws.Cell(row, detailColIndex).Value = detailText;
+                        else
+                            ws.Cell(row, detailColIndex).Value = "";
+
                         row++;
                     }
 
                     ws.Columns().AdjustToContents();
-
                     wb.SaveAs(sfd.FileName);
                 }
 

@@ -50,7 +50,7 @@ Visual Studio 2022+
 SQL Server
 
 ## 3. Cấu hình database
-- Kiểm tra chuỗi kết nối trong PhoneCareDbContext
+- Kiểm tra chuỗi kết nối trong dbconfig.json
 
 optionsBuilder.UseSqlServer(
     "Server=.;Database=PhoneCareDB;Trusted_Connection=True;"
