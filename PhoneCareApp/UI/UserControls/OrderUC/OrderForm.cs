@@ -23,6 +23,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private Employee _currentEmployee;
         private Order _currentOrder;
         private List<OrderDetailDTO> _details = new();
+        private List<OrderDetailDTO> _deletedDetails = new();
         private decimal _levelPrice = 0;
         private decimal _detailPrice = 0;
         int y;
@@ -144,16 +145,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void btnAddService_Click(object sender, EventArgs e)
         {
-            using (var form = new OrderDetailForm())
-            {
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                    _details.Add(form.Detail);
-                    LoadDetailGrid();
-                    _detailPrice = _details.Sum(d => d.Price);
-                }
-                UpdateTotalAmount();
-            }
+
         }
 
         private void LoadDetailGrid()
@@ -179,6 +171,11 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
             if (_currentOrder != null)
             {
+                foreach (var d in _deletedDetails)
+                {
+                    _serviceOrderDetail.Delete(d.OrderDetailId);
+                }
+
                 _currentOrder.CusName = txtCusName.Text;
                 _currentOrder.CusPhone = txtCusPhone.Text;
                 _currentOrder.CusAddress = txtCusAddress.Text;
@@ -312,7 +309,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void UpdateTotalAmount()
         {
-            lblTotalAmount.Text = $"{_detailPrice + _levelPrice}";
+            lblTotalAmount.Text = $"{_detailPrice + _levelPrice:#,##0}";
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -709,6 +706,46 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
                     MessageBox.Show("Đã hủy in phiếu nhận.");
                 }
             }
+        }
+
+        private void cmtAddDetail_Click(object sender, EventArgs e)
+        {
+            using (var form = new OrderDetailForm())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    _details.Add(form.Detail);
+                    LoadDetailGrid();
+                    _detailPrice = _details.Sum(d => d.Price);
+                }
+                UpdateTotalAmount();
+            }
+        }
+
+        private void cmtDeleteDetail_Click(object sender, EventArgs e)
+        {
+            if (dgvService.SelectedRows.Count == 0) return;
+
+            var item = dgvService.SelectedRows[0].DataBoundItem as OrderDetailDTO;
+            if (item == null) return;
+
+            if (MessageBox.Show(
+                "Bạn có chắc muốn xóa dịch vụ này?",
+                "Xác nhận",
+                MessageBoxButtons.YesNo) != DialogResult.Yes)
+                return;
+
+            // Nếu detail đã tồn tại DB đưa vào danh sách chờ xóa
+            if (item.OrderDetailId > 0)
+            {
+                _deletedDetails.Add(item);
+            }
+
+            _details.Remove(item);
+            LoadDetailGrid();
+
+            _detailPrice = _details.Sum(d => d.Price);
+            UpdateTotalAmount();
         }
     }
 }

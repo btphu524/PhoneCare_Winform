@@ -35,17 +35,6 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
             dgvNV.DataSource = _service.GetAll();
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-            using (var form = new EmployeeForm())
-            {
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                    LoadEmployees();
-                }
-            }
-        }
-
         private void dgvNV_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvNV.CurrentRow == null)
@@ -64,7 +53,83 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
             _selectedId = employee.EmployeeId;
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            timer.Stop();
+            timer.Start();
+        }
+
+        private void timer_Tick(object sender, EventArgs e)
+        {
+            timer.Stop();
+
+            var keyword = txtSearch.Text.Trim();
+
+            var list = string.IsNullOrEmpty(keyword)
+                ? _service.GetAll()
+                : _service.Search(keyword);
+
+            dgvNV.DataSource = list;
+
+            lblMessage.Visible = list.Count == 0;
+        }
+
+        private void dgvNV_DoubleClick(object sender, EventArgs e)
+        {
+            if (_selectedId <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên cần chỉnh sửa");
+                return;
+            }
+
+            using (var form = new EmployeeForm(_selectedId))
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEmployees();
+                }
+            }
+        }
+
+        private void AddEmployee()
+        {
+            using (var form = new EmployeeForm())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEmployees();
+                }
+            }
+        }
+
+        private void cmtAdd_Click(object sender, EventArgs e)
+        {
+            AddEmployee();
+        }
+
+        private void EditEmployee()
+        {
+            if (_selectedId <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên cần chỉnh sửa");
+                return;
+            }
+
+            using (var form = new EmployeeForm(_selectedId))
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    LoadEmployees();
+                }
+            }
+        }
+
+        private void cmtEdit_Click(object sender, EventArgs e)
+        {
+            EditEmployee();
+        }
+
+        private void DeleteEmployee()
         {
             if (_selectedId <= 0)
             {
@@ -87,42 +152,9 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
             _selectedId = -1;
         }
 
-        private void btnUpdate_Click(object sender, EventArgs e)
+        private void cmtDelete_Click(object sender, EventArgs e)
         {
-            if (_selectedId <= 0)
-            {
-                MessageBox.Show("Vui lòng chọn nhân viên cần chỉnh sửa");
-                return;
-            }
-
-            using (var form = new EmployeeForm(_selectedId))
-            {
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                    LoadEmployees();
-                }
-            }
-        }
-
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-            timer.Stop();
-            timer.Start();
-        }
-
-        private void timer_Tick(object sender, EventArgs e)
-        {
-            timer.Stop();
-
-            var keyword = txtSearch.Text.Trim();
-
-            var list = string.IsNullOrEmpty(keyword)
-                ? _service.GetAll()
-                : _service.Search(keyword);
-
-            dgvNV.DataSource = list;
-
-            lblMessage.Visible = list.Count == 0;
+            DeleteEmployee();
         }
     }
 }

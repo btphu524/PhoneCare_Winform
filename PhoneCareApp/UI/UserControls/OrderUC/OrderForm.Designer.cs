@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OrderForm));
             groupBox1 = new GroupBox();
             txtCusAddress = new TextBox();
@@ -45,6 +46,9 @@
             chkBaoHanh = new CheckBox();
             groupBox4 = new GroupBox();
             dgvService = new DataGridView();
+            contextMenuStrip = new ContextMenuStrip(components);
+            cmtAddDetail = new ToolStripMenuItem();
+            cmtDeleteDetail = new ToolStripMenuItem();
             groupBox3 = new GroupBox();
             txtProPassword = new TextBox();
             txtProColor = new TextBox();
@@ -56,7 +60,6 @@
             label4 = new Label();
             groupBox5 = new GroupBox();
             label13 = new Label();
-            btnAddService = new Button();
             btnSave = new Button();
             btnHoaDon = new Button();
             btnPhieuNhan = new Button();
@@ -77,6 +80,7 @@
             groupBox2.SuspendLayout();
             groupBox4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvService).BeginInit();
+            contextMenuStrip.SuspendLayout();
             groupBox3.SuspendLayout();
             groupBox5.SuspendLayout();
             SuspendLayout();
@@ -232,6 +236,7 @@
             // 
             dgvService.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvService.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvService.ContextMenuStrip = contextMenuStrip;
             dgvService.Dock = DockStyle.Fill;
             dgvService.Location = new Point(3, 23);
             dgvService.Name = "dgvService";
@@ -239,6 +244,27 @@
             dgvService.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvService.Size = new Size(1029, 121);
             dgvService.TabIndex = 0;
+            // 
+            // contextMenuStrip
+            // 
+            contextMenuStrip.ImageScalingSize = new Size(20, 20);
+            contextMenuStrip.Items.AddRange(new ToolStripItem[] { cmtAddDetail, cmtDeleteDetail });
+            contextMenuStrip.Name = "contextMenuStrip";
+            contextMenuStrip.Size = new Size(211, 80);
+            // 
+            // cmtAddDetail
+            // 
+            cmtAddDetail.Name = "cmtAddDetail";
+            cmtAddDetail.Size = new Size(196, 24);
+            cmtAddDetail.Text = "Thêm dịch vụ mới";
+            cmtAddDetail.Click += cmtAddDetail_Click;
+            // 
+            // cmtDeleteDetail
+            // 
+            cmtDeleteDetail.Name = "cmtDeleteDetail";
+            cmtDeleteDetail.Size = new Size(210, 24);
+            cmtDeleteDetail.Text = "Xóa dịch vụ";
+            cmtDeleteDetail.Click += cmtDeleteDetail_Click;
             // 
             // groupBox3
             // 
@@ -324,7 +350,6 @@
             // groupBox5
             // 
             groupBox5.Controls.Add(label13);
-            groupBox5.Controls.Add(btnAddService);
             groupBox5.Controls.Add(btnSave);
             groupBox5.Controls.Add(btnHoaDon);
             groupBox5.Controls.Add(btnPhieuNhan);
@@ -352,16 +377,6 @@
             label13.Size = new Size(51, 25);
             label13.TabIndex = 11;
             label13.Text = "VNĐ";
-            // 
-            // btnAddService
-            // 
-            btnAddService.Location = new Point(891, 19);
-            btnAddService.Name = "btnAddService";
-            btnAddService.Size = new Size(122, 29);
-            btnAddService.TabIndex = 10;
-            btnAddService.Text = "Thêm dịch vụ";
-            btnAddService.UseVisualStyleBackColor = true;
-            btnAddService.Click += btnAddService_Click;
             // 
             // btnSave
             // 
@@ -428,15 +443,15 @@
             // 
             comboxStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             comboxStatus.FormattingEnabled = true;
-            comboxStatus.Location = new Point(673, 20);
+            comboxStatus.Location = new Point(700, 20);
             comboxStatus.Name = "comboxStatus";
-            comboxStatus.Size = new Size(202, 28);
+            comboxStatus.Size = new Size(313, 28);
             comboxStatus.TabIndex = 3;
             // 
             // label11
             // 
             label11.AutoSize = true;
-            label11.Location = new Point(586, 28);
+            label11.Location = new Point(615, 28);
             label11.Name = "label11";
             label11.Size = new Size(79, 20);
             label11.TabIndex = 2;
@@ -448,7 +463,7 @@
             comboxTechician.FormattingEnabled = true;
             comboxTechician.Location = new Point(181, 20);
             comboxTechician.Name = "comboxTechician";
-            comboxTechician.Size = new Size(394, 28);
+            comboxTechician.Size = new Size(418, 28);
             comboxTechician.TabIndex = 1;
             // 
             // label10
@@ -531,6 +546,7 @@
             groupBox2.PerformLayout();
             groupBox4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvService).EndInit();
+            contextMenuStrip.ResumeLayout(false);
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
             groupBox5.ResumeLayout(false);
@@ -579,11 +595,13 @@
         private Label label11;
         private ComboBox comboxTechician;
         private Label label10;
-        private Button btnAddService;
         private Label label13;
         private System.Drawing.Printing.PrintDocument printDocumentInvoice;
         private PrintPreviewDialog printPreviewDialogInvoice;
         private System.Drawing.Printing.PrintDocument printDocumentReceipt;
         private PrintPreviewDialog printPreviewDialogReceipt;
+        private ContextMenuStrip contextMenuStrip;
+        private ToolStripMenuItem cmtAddDetail;
+        private ToolStripMenuItem cmtDeleteDetail;
     }
 }

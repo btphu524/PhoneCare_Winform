@@ -30,15 +30,17 @@
         {
             components = new System.ComponentModel.Container();
             dgvNV = new DataGridView();
+            contextMenuStrip = new ContextMenuStrip(components);
+            cmtAdd = new ToolStripMenuItem();
+            cmtEdit = new ToolStripMenuItem();
+            cmtDelete = new ToolStripMenuItem();
             panel1 = new Panel();
             lblMessage = new Label();
             txtSearch = new TextBox();
             label1 = new Label();
-            btnDelete = new Button();
-            btnUpdate = new Button();
-            btnAdd = new Button();
             timer = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)dgvNV).BeginInit();
+            contextMenuStrip.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -46,6 +48,7 @@
             // 
             dgvNV.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvNV.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvNV.ContextMenuStrip = contextMenuStrip;
             dgvNV.Dock = DockStyle.Bottom;
             dgvNV.Location = new Point(0, 90);
             dgvNV.MultiSelect = false;
@@ -56,15 +59,41 @@
             dgvNV.Size = new Size(1282, 635);
             dgvNV.TabIndex = 0;
             dgvNV.SelectionChanged += dgvNV_SelectionChanged;
+            dgvNV.DoubleClick += dgvNV_DoubleClick;
+            // 
+            // contextMenuStrip
+            // 
+            contextMenuStrip.ImageScalingSize = new Size(20, 20);
+            contextMenuStrip.Items.AddRange(new ToolStripItem[] { cmtAdd, cmtEdit, cmtDelete });
+            contextMenuStrip.Name = "contextMenuStrip";
+            contextMenuStrip.Size = new Size(146, 76);
+            // 
+            // cmtAdd
+            // 
+            cmtAdd.Name = "cmtAdd";
+            cmtAdd.Size = new Size(145, 24);
+            cmtAdd.Text = "Thêm mới";
+            cmtAdd.Click += cmtAdd_Click;
+            // 
+            // cmtEdit
+            // 
+            cmtEdit.Name = "cmtEdit";
+            cmtEdit.Size = new Size(145, 24);
+            cmtEdit.Text = "Chỉnh sửa";
+            cmtEdit.Click += cmtEdit_Click;
+            // 
+            // cmtDelete
+            // 
+            cmtDelete.Name = "cmtDelete";
+            cmtDelete.Size = new Size(145, 24);
+            cmtDelete.Text = "Xóa";
+            cmtDelete.Click += cmtDelete_Click;
             // 
             // panel1
             // 
             panel1.Controls.Add(lblMessage);
             panel1.Controls.Add(txtSearch);
             panel1.Controls.Add(label1);
-            panel1.Controls.Add(btnDelete);
-            panel1.Controls.Add(btnUpdate);
-            panel1.Controls.Add(btnAdd);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
@@ -76,7 +105,7 @@
             lblMessage.AutoSize = true;
             lblMessage.Font = new Font("Segoe UI", 8F);
             lblMessage.ForeColor = Color.Red;
-            lblMessage.Location = new Point(119, 57);
+            lblMessage.Location = new Point(1061, 35);
             lblMessage.Name = "lblMessage";
             lblMessage.Size = new Size(177, 19);
             lblMessage.TabIndex = 5;
@@ -87,7 +116,7 @@
             // 
             txtSearch.Location = new Point(119, 27);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(788, 27);
+            txtSearch.Size = new Size(936, 27);
             txtSearch.TabIndex = 4;
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 
@@ -100,36 +129,6 @@
             label1.Size = new Size(83, 23);
             label1.TabIndex = 3;
             label1.Text = "Tìm kiếm:";
-            // 
-            // btnDelete
-            // 
-            btnDelete.Location = new Point(1173, 25);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(94, 29);
-            btnDelete.TabIndex = 2;
-            btnDelete.Text = "Xóa";
-            btnDelete.UseVisualStyleBackColor = true;
-            btnDelete.Click += btnDelete_Click;
-            // 
-            // btnUpdate
-            // 
-            btnUpdate.Location = new Point(1057, 25);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(94, 29);
-            btnUpdate.TabIndex = 1;
-            btnUpdate.Text = "Chỉnh sửa";
-            btnUpdate.UseVisualStyleBackColor = true;
-            btnUpdate.Click += btnUpdate_Click;
-            // 
-            // btnAdd
-            // 
-            btnAdd.Location = new Point(938, 25);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(94, 29);
-            btnAdd.TabIndex = 0;
-            btnAdd.Text = "Thêm mới";
-            btnAdd.UseVisualStyleBackColor = true;
-            btnAdd.Click += btnAdd_Click;
             // 
             // timer
             // 
@@ -146,6 +145,7 @@
             Size = new Size(1282, 725);
             Load += EmployeeUC_Load;
             ((System.ComponentModel.ISupportInitialize)dgvNV).EndInit();
+            contextMenuStrip.ResumeLayout(false);
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);
@@ -158,9 +158,10 @@
         private Label lblMessage;
         private TextBox txtSearch;
         private Label label1;
-        private Button btnDelete;
-        private Button btnUpdate;
-        private Button btnAdd;
         private System.Windows.Forms.Timer timer;
+        private ContextMenuStrip contextMenuStrip;
+        private ToolStripMenuItem cmtAdd;
+        private ToolStripMenuItem cmtEdit;
+        private ToolStripMenuItem cmtDelete;
     }
 }

@@ -28,11 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             panel1 = new Panel();
             btnExcel = new Button();
-            btnEdit = new Button();
             lblCurPage = new Label();
-            btnAdd = new Button();
             btnLastPage = new Button();
             btnNextPage = new Button();
             btnPreviousPage = new Button();
@@ -53,17 +52,24 @@
             label4 = new Label();
             label3 = new Label();
             dgvOrder = new DataGridView();
+            contextMenuStrip = new ContextMenuStrip(components);
+            cmtAdd = new ToolStripMenuItem();
+            cmtEdit = new ToolStripMenuItem();
+            backgroundWorker = new System.ComponentModel.BackgroundWorker();
+            statusStrip = new StatusStrip();
+            toolStripStatusLabel = new ToolStripStatusLabel();
+            toolStripProgressBar = new ToolStripProgressBar();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOrder).BeginInit();
+            contextMenuStrip.SuspendLayout();
+            statusStrip.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
             // 
             panel1.Controls.Add(btnExcel);
-            panel1.Controls.Add(btnEdit);
             panel1.Controls.Add(lblCurPage);
-            panel1.Controls.Add(btnAdd);
             panel1.Controls.Add(btnLastPage);
             panel1.Controls.Add(btnNextPage);
             panel1.Controls.Add(btnPreviousPage);
@@ -86,16 +92,6 @@
             btnExcel.UseVisualStyleBackColor = true;
             btnExcel.Click += btnExcel_Click;
             // 
-            // btnEdit
-            // 
-            btnEdit.Location = new Point(1064, 5);
-            btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(94, 29);
-            btnEdit.TabIndex = 8;
-            btnEdit.Text = "Chỉnh sửa";
-            btnEdit.UseVisualStyleBackColor = true;
-            btnEdit.Click += btnEdit_Click;
-            // 
             // lblCurPage
             // 
             lblCurPage.AutoSize = true;
@@ -106,16 +102,6 @@
             lblCurPage.Size = new Size(54, 23);
             lblCurPage.TabIndex = 7;
             lblCurPage.Text = "1 / 50";
-            // 
-            // btnAdd
-            // 
-            btnAdd.Location = new Point(945, 5);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(94, 29);
-            btnAdd.TabIndex = 6;
-            btnAdd.Text = "Tạo mới";
-            btnAdd.UseVisualStyleBackColor = true;
-            btnAdd.Click += btnAdd_Click;
             // 
             // btnLastPage
             // 
@@ -310,20 +296,72 @@
             // 
             dgvOrder.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvOrder.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvOrder.Dock = DockStyle.Bottom;
-            dgvOrder.Location = new Point(0, 151);
+            dgvOrder.ContextMenuStrip = contextMenuStrip;
+            dgvOrder.Dock = DockStyle.Top;
+            dgvOrder.Location = new Point(0, 145);
             dgvOrder.Name = "dgvOrder";
             dgvOrder.ReadOnly = true;
             dgvOrder.RowHeadersWidth = 51;
             dgvOrder.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvOrder.Size = new Size(1282, 574);
+            dgvOrder.Size = new Size(1282, 551);
             dgvOrder.TabIndex = 2;
             dgvOrder.SelectionChanged += dgvOrder_SelectionChanged;
+            dgvOrder.DoubleClick += dgvOrder_DoubleClick;
+            // 
+            // contextMenuStrip
+            // 
+            contextMenuStrip.ImageScalingSize = new Size(20, 20);
+            contextMenuStrip.Items.AddRange(new ToolStripItem[] { cmtAdd, cmtEdit });
+            contextMenuStrip.Name = "contextMenuStrip";
+            contextMenuStrip.Size = new Size(146, 52);
+            // 
+            // cmtAdd
+            // 
+            cmtAdd.Name = "cmtAdd";
+            cmtAdd.Size = new Size(145, 24);
+            cmtAdd.Text = "Thêm mới";
+            cmtAdd.Click += cmtAdd_Click;
+            // 
+            // cmtEdit
+            // 
+            cmtEdit.Name = "cmtEdit";
+            cmtEdit.Size = new Size(145, 24);
+            cmtEdit.Text = "Chỉnh sửa";
+            cmtEdit.Click += cmtEdit_Click;
+            // 
+            // backgroundWorker
+            // 
+            backgroundWorker.WorkerReportsProgress = true;
+            backgroundWorker.DoWork += backgroundWorker_DoWork;
+            backgroundWorker.ProgressChanged += backgroundWorker_ProgressChanged;
+            backgroundWorker.RunWorkerCompleted += backgroundWorker_RunWorkerCompleted;
+            // 
+            // statusStrip
+            // 
+            statusStrip.ImageScalingSize = new Size(20, 20);
+            statusStrip.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel, toolStripProgressBar });
+            statusStrip.Location = new Point(0, 699);
+            statusStrip.Name = "statusStrip";
+            statusStrip.Size = new Size(1282, 26);
+            statusStrip.TabIndex = 3;
+            statusStrip.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabel
+            // 
+            toolStripStatusLabel.Name = "toolStripStatusLabel";
+            toolStripStatusLabel.Size = new Size(143, 20);
+            toolStripStatusLabel.Text = "toolStripStatusLabel";
+            // 
+            // toolStripProgressBar
+            // 
+            toolStripProgressBar.Name = "toolStripProgressBar";
+            toolStripProgressBar.Size = new Size(100, 18);
             // 
             // OrderUC
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(statusStrip);
             Controls.Add(dgvOrder);
             Controls.Add(groupBox1);
             Controls.Add(panel1);
@@ -335,7 +373,11 @@
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOrder).EndInit();
+            contextMenuStrip.ResumeLayout(false);
+            statusStrip.ResumeLayout(false);
+            statusStrip.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -344,7 +386,6 @@
         private GroupBox groupBox1;
         private DataGridView dgvOrder;
         private Label lblCurPage;
-        private Button btnAdd;
         private Button btnLastPage;
         private Button btnNextPage;
         private Button btnPreviousPage;
@@ -363,7 +404,13 @@
         private Label label5;
         private Label label4;
         private Label label3;
-        private Button btnEdit;
         private Button btnExcel;
+        private ContextMenuStrip contextMenuStrip;
+        private ToolStripMenuItem cmtAdd;
+        private ToolStripMenuItem cmtEdit;
+        private System.ComponentModel.BackgroundWorker backgroundWorker;
+        private StatusStrip statusStrip;
+        private ToolStripStatusLabel toolStripStatusLabel;
+        private ToolStripProgressBar toolStripProgressBar;
     }
 }

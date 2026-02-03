@@ -34,17 +34,6 @@ namespace PhoneCareApp.UI.UserControls.WorkplaceUC
             dgvWP.DataSource = _service.GetAll();
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-            using (var form = new WorkplaceForm())
-            {
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                    LoadWorkplaces();
-                }
-            }
-        }
-
         private void dgvWP_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvWP.CurrentRow == null)
@@ -63,7 +52,66 @@ namespace PhoneCareApp.UI.UserControls.WorkplaceUC
             _selectedId = workplace.WorkplaceId;
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            timer.Stop();
+            timer.Start();
+        }
+
+        private void timer_Tick(object sender, EventArgs e)
+        {
+            timer.Stop();
+
+            var keyword = txtSearch.Text.Trim();
+
+            var list = string.IsNullOrEmpty(keyword)
+                ? _service.GetAll()
+                : _service.Search(keyword);
+
+            dgvWP.DataSource = list;
+
+            lblMessage.Visible = list.Count == 0;
+        }
+
+        private void AddWorkplace()
+        {
+            using (var form = new WorkplaceForm())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    LoadWorkplaces();
+                }
+            }
+        }
+
+        private void cmtAdd_Click(object sender, EventArgs e)
+        {
+            AddWorkplace();
+        }
+
+        private void EditWorkplace()
+        {
+            if (_selectedId <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn cơ sở cần chỉnh sửa");
+                return;
+            }
+
+            using (var form = new WorkplaceForm(_selectedId))
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    LoadWorkplaces();
+                }
+            }
+        }
+
+        private void cmtEdit_Click(object sender, EventArgs e)
+        {
+            EditWorkplace();
+        }
+
+        private void DeleteWorkplace()
         {
             if (_selectedId <= 0)
             {
@@ -86,42 +134,14 @@ namespace PhoneCareApp.UI.UserControls.WorkplaceUC
             _selectedId = -1;
         }
 
-        private void btnEdit_Click(object sender, EventArgs e)
+        private void cmtDelete_Click(object sender, EventArgs e)
         {
-            if (_selectedId <= 0)
-            {
-                MessageBox.Show("Vui lòng chọn cơ sở cần chỉnh sửa");
-                return;
-            }
-
-            using (var form = new WorkplaceForm(_selectedId))
-            {
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                    LoadWorkplaces();
-                }
-            }
+            DeleteWorkplace();
         }
 
-        private void txtSearch_TextChanged(object sender, EventArgs e)
+        private void dgvWP_DoubleClick(object sender, EventArgs e)
         {
-            timer.Stop();
-            timer.Start();
-        }
-
-        private void timer_Tick(object sender, EventArgs e)
-        {
-            timer.Stop();
-
-            var keyword = txtSearch.Text.Trim();
-
-            var list = string.IsNullOrEmpty(keyword)
-                ? _service.GetAll()
-                : _service.Search(keyword);
-
-            dgvWP.DataSource = list;
-
-            lblMessage.Visible = list.Count == 0;
+            EditWorkplace();
         }
     }
 }

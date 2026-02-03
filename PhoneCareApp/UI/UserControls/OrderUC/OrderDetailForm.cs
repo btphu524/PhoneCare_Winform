@@ -37,5 +37,31 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             this.DialogResult = DialogResult.Cancel;
             this.Close();
         }
+
+        private void txtPrice_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void txtPrice_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtPrice.Text))
+            {
+                lblPrice.Text = "0 VNĐ";
+                return;
+            }
+
+            if (decimal.TryParse(txtPrice.Text, out decimal price))
+            {
+                lblPrice.Text = $"{price:#,##0} VNĐ";
+            }
+            else
+            {
+                lblPrice.Text = "0 VNĐ";
+            }
+        }
     }
 }

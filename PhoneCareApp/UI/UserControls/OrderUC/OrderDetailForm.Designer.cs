@@ -34,7 +34,7 @@
             txtPrice = new TextBox();
             btnSave = new Button();
             btnCancel = new Button();
-            label3 = new Label();
+            lblPrice = new Label();
             SuspendLayout();
             // 
             // label1
@@ -68,6 +68,8 @@
             txtPrice.Name = "txtPrice";
             txtPrice.Size = new Size(282, 27);
             txtPrice.TabIndex = 3;
+            txtPrice.TextChanged += txtPrice_TextChanged;
+            txtPrice.KeyPress += txtPrice_KeyPress;
             // 
             // btnSave
             // 
@@ -89,22 +91,23 @@
             btnCancel.UseVisualStyleBackColor = true;
             btnCancel.Click += btnCancel_Click;
             // 
-            // label3
+            // lblPrice
             // 
-            label3.AutoSize = true;
-            label3.ForeColor = Color.Red;
-            label3.Location = new Point(459, 90);
-            label3.Name = "label3";
-            label3.Size = new Size(40, 20);
-            label3.TabIndex = 6;
-            label3.Text = "VNĐ";
+            lblPrice.AutoSize = true;
+            lblPrice.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPrice.ForeColor = Color.Red;
+            lblPrice.Location = new Point(459, 87);
+            lblPrice.Name = "lblPrice";
+            lblPrice.Size = new Size(47, 23);
+            lblPrice.TabIndex = 6;
+            lblPrice.Text = "VNĐ";
             // 
             // OrderDetailForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(699, 211);
-            Controls.Add(label3);
+            Controls.Add(lblPrice);
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
             Controls.Add(txtPrice);
@@ -126,6 +129,6 @@
         private TextBox txtPrice;
         private Button btnSave;
         private Button btnCancel;
-        private Label label3;
+        private Label lblPrice;
     }
 }

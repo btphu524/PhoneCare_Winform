@@ -23,6 +23,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         WorkplaceServices _serviceWorkplace = new WorkplaceServices();
         private int _selectedId = -1;
         private Employee _currentEmployee;
+        private PagedResult<OrderDTO>? _pageResult;
 
         int _pageIndex = 1;
         int _pageSize = 10;
@@ -104,6 +105,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
             UpdatePagerButtons();
         }
+
         private void UpdatePagerButtons()
         {
             btnFirstPage.Enabled = _pageIndex > 1;
@@ -215,17 +217,6 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             LoadOrders();
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-            using (var form = new OrderForm(_currentEmployee))
-            {
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                    LoadOrders();
-                }
-            }
-        }
-
         private void dgvOrder_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvOrder.CurrentRow == null)
@@ -242,24 +233,6 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             }
 
             _selectedId = order.OrderId;
-        }
-
-        private void btnEdit_Click(object sender, EventArgs e)
-        {
-            if (_selectedId <= 0)
-            {
-                MessageBox.Show("Vui lòng chọn đơn hàng cần chỉnh sửa");
-                return;
-            }
-
-            var _order = _serviceOrder.GetById(_selectedId);
-
-            using (var form = new OrderForm(_order!, _currentEmployee))
-            {
-                if (form.ShowDialog() == DialogResult.OK)
-                {
-                }
-            }
         }
 
         private void btnExcel_Click(object sender, EventArgs e)
@@ -283,7 +256,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
                     .ToList();
 
                 using var _context = new PhoneCareDbContext();
-                
+
                 // OrderDetail gộp thành chuỗi
                 var orderDetailDict = _context.OrderDetails
                 .Where(x => orderIds.Contains(x.OrderId))
@@ -337,6 +310,65 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
                 MessageBox.Show("Xuất Excel thành công!");
             }
+        }
+
+        private void AddOrder()
+        {
+            using (var form = new OrderForm(_currentEmployee))
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    LoadOrders();
+                }
+            }
+        }
+
+        private void cmtAdd_Click(object sender, EventArgs e)
+        {
+            AddOrder();
+        }
+
+        private void EditOrder()
+        {
+            if (_selectedId <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn đơn hàng cần chỉnh sửa");
+                return;
+            }
+
+            var _order = _serviceOrder.GetById(_selectedId);
+
+            using (var form = new OrderForm(_order!, _currentEmployee))
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                }
+            }
+        }
+
+        private void cmtEdit_Click(object sender, EventArgs e)
+        {
+            EditOrder();
+        }
+
+        private void dgvOrder_DoubleClick(object sender, EventArgs e)
+        {
+            EditOrder();
+        }
+
+        private void backgroundWorker_DoWork(object sender, DoWorkEventArgs e)
+        {
+
+        }
+
+        private void backgroundWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+
+        }
+
+        private void backgroundWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+
         }
     }
 }

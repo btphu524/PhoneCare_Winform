@@ -40,5 +40,13 @@ namespace PhoneCareApp.Services
             db.OrderDetails.Update(od);
             db.SaveChanges();
         }
+
+        public void Delete(int orderDetailId)
+        {
+            using var db = new PhoneCareDbContext();
+            var od = new OrderDetail { OrderDetailId = orderDetailId };
+            db.OrderDetails.Remove(od);
+            db.SaveChanges();
+        }
     }
 }
