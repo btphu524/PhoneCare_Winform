@@ -37,7 +37,7 @@ namespace PhoneCareApp.UI.UserControls.AccountUC
                 return;
             }
 
-            var service = new EmployeeServices();
+            var service = new EmployeeServices(_employee);
 
             bool result = service.ChangePassword(
                 _employee.EmployeeId,

@@ -15,7 +15,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
 {
     public partial class EmployeeForm : Form
     {
-        EmployeeServices _serviceEmp = new EmployeeServices();
+        EmployeeServices _serviceEmp;
         WorkplaceServices _serviceWorkp = new WorkplaceServices();
         private int _employeeId = -1;
         private Employee _employee;
@@ -24,10 +24,12 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
         {
             InitializeComponent();
         }
+
         public EmployeeForm(int employeeId)
         {
             InitializeComponent();
             _employeeId = employeeId;
+            _serviceEmp = new EmployeeServices(_employee);
         }
 
         private void EmployeeForm_Load(object sender, EventArgs e)

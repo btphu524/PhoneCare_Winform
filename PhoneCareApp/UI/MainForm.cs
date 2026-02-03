@@ -35,6 +35,12 @@ namespace PhoneCareApp
             {
                 mnuQuanTri.Visible = false;
             }
+
+            if (_currentEmployee.Role == "Manager")
+            {
+                mnuQLCN.Visible = false;
+            }
+
             LoadScreen(ScreenType.HomeUC);
         }
 
@@ -43,7 +49,7 @@ namespace PhoneCareApp
             return screen switch
             {
                 ScreenType.HomeUC => new HomeUC(),
-                ScreenType.EmployeeUC => new EmployeeUC(),
+                ScreenType.EmployeeUC => new EmployeeUC(_currentEmployee),
                 ScreenType.WorkplaceUC => new WorkplaceUC(),
                 ScreenType.AccountUC => new AccountUC(_currentEmployee),
                 ScreenType.OrderUC => new OrderUC(_currentEmployee),

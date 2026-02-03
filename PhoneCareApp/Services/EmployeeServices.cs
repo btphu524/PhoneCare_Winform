@@ -14,11 +14,25 @@ namespace PhoneCareApp.Services
     {
         private readonly Employee _currentUser;
 
+        public EmployeeServices(Employee currentUser)
+        {
+            _currentUser = currentUser;
+        }
+
         public List<EmployeeDTO> GetAll()
         {
             using var db = new PhoneCareDbContext();
-            return db.Employees
-                    .AsNoTracking()
+
+            IQueryable<Employee> query = db.Employees
+                                           .AsNoTracking()
+                                           .Include(e => e.Workplace);
+
+            if (_currentUser.Role == "Manager")
+                query = query.Where(e => e.WorkplaceId == _currentUser.WorkplaceId &&
+                                         e.EmployeeId != _currentUser.EmployeeId &&
+                                         e.Role != "Admin");
+
+            return query
                     .OrderBy(e => e.IsDeleted)
                     .ThenBy(e => e.EmployeeId)
                     .Select(e => new EmployeeDTO

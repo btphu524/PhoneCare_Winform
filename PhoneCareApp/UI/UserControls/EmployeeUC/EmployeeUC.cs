@@ -16,12 +16,15 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
 {
     public partial class EmployeeUC : UserControl
     {
-        EmployeeServices _service = new EmployeeServices();
+        private Employee _employee;
+        EmployeeServices _service;
         private int _selectedId = -1;
 
-        public EmployeeUC()
+        public EmployeeUC(Employee employee)
         {
             InitializeComponent();
+            _employee = employee;
+            _service = new EmployeeServices(_employee);
         }
 
         private void EmployeeUC_Load(object sender, EventArgs e)
