@@ -1,4 +1,5 @@
-﻿using PhoneCareApp.Models;
+﻿using PhoneCareApp.Helpers;
+using PhoneCareApp.Models;
 using PhoneCareApp.Services;
 using System;
 using System.Collections.Generic;
@@ -54,7 +55,8 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
 
             txtName.Text = _employee.FullName;
             txtUsername.Text = _employee.Username;
-            txtPassword.Text = _employee.Password;
+            txtPassword.Text = "";
+            txtPassword.PlaceholderText = "Nhập mật khẩu mới nếu muốn đổi";
             txtEmail.Text = _employee.Email;
             txtPhone.Text = _employee.Phone;
             txtRole.Text = _employee.Role;
@@ -85,7 +87,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(txtPassword.Text))
+            if (_employeeId == -1 && string.IsNullOrWhiteSpace(txtPassword.Text))
             {
                 MessageBox.Show("Vui lòng nhập mật khẩu");
                 txtPassword.Focus();
@@ -162,7 +164,10 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
             {
                 _employee.FullName = txtName.Text;
                 _employee.Username = txtUsername.Text;
-                _employee.Password = txtPassword.Text;
+                if (!string.IsNullOrWhiteSpace(txtPassword.Text))
+                {
+                    _employee.Password = PasswordHelper.HashPassword(txtPassword.Text);
+                }
                 _employee.Email = txtEmail.Text;
                 _employee.Phone = txtPhone.Text;
                 _employee.Role = txtRole.Text;
@@ -179,7 +184,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
                 {
                     FullName = txtName.Text,
                     Username = txtUsername.Text,
-                    Password = txtPassword.Text,
+                    Password = PasswordHelper.HashPassword(txtPassword.Text),
                     Email = txtEmail.Text,
                     Phone = txtPhone.Text,
                     Role = txtRole.Text,

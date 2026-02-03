@@ -84,6 +84,7 @@
             // 
             // btnExcel
             // 
+            btnExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnExcel.Location = new Point(1182, 5);
             btnExcel.Name = "btnExcel";
             btnExcel.Size = new Size(94, 29);
@@ -190,6 +191,7 @@
             // 
             // btnSearch
             // 
+            btnSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSearch.Font = new Font("Segoe UI", 10F);
             btnSearch.Location = new Point(1123, 29);
             btnSearch.Name = "btnSearch";
@@ -201,6 +203,7 @@
             // 
             // txtSearch
             // 
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSearch.Location = new Point(245, 29);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(872, 27);
@@ -222,6 +225,7 @@
             // 
             // comboxWorkplace
             // 
+            comboxWorkplace.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             comboxWorkplace.DropDownStyle = ComboBoxStyle.DropDownList;
             comboxWorkplace.FormattingEnabled = true;
             comboxWorkplace.Location = new Point(966, 66);
@@ -294,10 +298,10 @@
             // 
             // dgvOrder
             // 
+            dgvOrder.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvOrder.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvOrder.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvOrder.ContextMenuStrip = contextMenuStrip;
-            dgvOrder.Dock = DockStyle.Top;
             dgvOrder.Location = new Point(0, 145);
             dgvOrder.Name = "dgvOrder";
             dgvOrder.ReadOnly = true;
@@ -355,7 +359,7 @@
             // toolStripProgressBar
             // 
             toolStripProgressBar.Name = "toolStripProgressBar";
-            toolStripProgressBar.Size = new Size(100, 18);
+            toolStripProgressBar.Size = new Size(200, 18);
             // 
             // OrderUC
             // 

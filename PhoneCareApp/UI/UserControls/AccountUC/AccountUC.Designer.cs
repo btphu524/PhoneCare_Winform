@@ -47,6 +47,7 @@
             // 
             // label1
             // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F);
             label1.Location = new Point(312, 126);
@@ -57,6 +58,7 @@
             // 
             // label2
             // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F);
             label2.Location = new Point(312, 426);
@@ -67,6 +69,7 @@
             // 
             // label3
             // 
+            label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 12F);
             label3.Location = new Point(312, 186);
@@ -77,6 +80,7 @@
             // 
             // label4
             // 
+            label4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 12F);
             label4.Location = new Point(312, 246);
@@ -87,6 +91,7 @@
             // 
             // label5
             // 
+            label5.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 12F);
             label5.Location = new Point(312, 306);
@@ -97,6 +102,7 @@
             // 
             // label6
             // 
+            label6.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 12F);
             label6.Location = new Point(312, 366);
@@ -107,6 +113,7 @@
             // 
             // txtFullName
             // 
+            txtFullName.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtFullName.BackColor = Color.White;
             txtFullName.Font = new Font("Segoe UI", 12F);
             txtFullName.Location = new Point(480, 124);
@@ -118,6 +125,7 @@
             // 
             // txtUsername
             // 
+            txtUsername.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtUsername.BackColor = Color.White;
             txtUsername.Font = new Font("Segoe UI", 12F);
             txtUsername.Location = new Point(480, 184);
@@ -129,6 +137,7 @@
             // 
             // txtPassword
             // 
+            txtPassword.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtPassword.BackColor = Color.White;
             txtPassword.Font = new Font("Segoe UI", 12F);
             txtPassword.Location = new Point(480, 244);
@@ -141,6 +150,7 @@
             // 
             // txtEmail
             // 
+            txtEmail.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtEmail.BackColor = Color.White;
             txtEmail.Font = new Font("Segoe UI", 12F);
             txtEmail.Location = new Point(480, 304);
@@ -152,6 +162,7 @@
             // 
             // txtPhone
             // 
+            txtPhone.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtPhone.BackColor = Color.White;
             txtPhone.Font = new Font("Segoe UI", 12F);
             txtPhone.Location = new Point(480, 364);
@@ -163,6 +174,7 @@
             // 
             // txtRole
             // 
+            txtRole.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtRole.BackColor = Color.White;
             txtRole.Font = new Font("Segoe UI", 12F);
             txtRole.Location = new Point(480, 424);
@@ -174,6 +186,7 @@
             // 
             // btnEditPass
             // 
+            btnEditPass.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             btnEditPass.Font = new Font("Segoe UI", 12F);
             btnEditPass.Location = new Point(568, 561);
             btnEditPass.Name = "btnEditPass";
@@ -185,6 +198,7 @@
             // 
             // label7
             // 
+            label7.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 12F);
             label7.Location = new Point(312, 488);
@@ -195,6 +209,7 @@
             // 
             // txtWorkplace
             // 
+            txtWorkplace.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtWorkplace.BackColor = Color.White;
             txtWorkplace.Font = new Font("Segoe UI", 12F);
             txtWorkplace.Location = new Point(480, 486);

@@ -28,17 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             menu = new MenuStrip();
             mnuTrangChu = new ToolStripMenuItem();
             mnuQuanTri = new ToolStripMenuItem();
             mnuQLNV = new ToolStripMenuItem();
             mnuQLCN = new ToolStripMenuItem();
             mnuDonHang = new ToolStripMenuItem();
+            mnuHoTro = new ToolStripMenuItem();
             mnuCaiDat = new ToolStripMenuItem();
             mnuTaiKhoan = new ToolStripMenuItem();
             mnuDangXuat = new ToolStripMenuItem();
-            mnuHoTro = new ToolStripMenuItem();
             pnlContent = new Panel();
+            notifyIcon = new NotifyIcon(components);
             menu.SuspendLayout();
             SuspendLayout();
             // 
@@ -87,6 +90,13 @@
             mnuDonHang.Text = "Đơn hàng";
             mnuDonHang.Click += mnuDonHang_Click;
             // 
+            // mnuHoTro
+            // 
+            mnuHoTro.Name = "mnuHoTro";
+            mnuHoTro.Size = new Size(66, 24);
+            mnuHoTro.Text = "Hỗ trợ";
+            mnuHoTro.Click += mnuHoTro_Click;
+            // 
             // mnuCaiDat
             // 
             mnuCaiDat.DropDownItems.AddRange(new ToolStripItem[] { mnuTaiKhoan, mnuDangXuat });
@@ -97,23 +107,16 @@
             // mnuTaiKhoan
             // 
             mnuTaiKhoan.Name = "mnuTaiKhoan";
-            mnuTaiKhoan.Size = new Size(224, 26);
+            mnuTaiKhoan.Size = new Size(160, 26);
             mnuTaiKhoan.Text = "Tài khoản";
             mnuTaiKhoan.Click += mnuTaiKhoan_Click;
             // 
             // mnuDangXuat
             // 
             mnuDangXuat.Name = "mnuDangXuat";
-            mnuDangXuat.Size = new Size(224, 26);
+            mnuDangXuat.Size = new Size(160, 26);
             mnuDangXuat.Text = "Đăng xuất";
             mnuDangXuat.Click += mnuDangXuat_Click;
-            // 
-            // mnuHoTro
-            // 
-            mnuHoTro.Name = "mnuHoTro";
-            mnuHoTro.Size = new Size(66, 24);
-            mnuHoTro.Text = "Hỗ trợ";
-            mnuHoTro.Click += mnuHoTro_Click;
             // 
             // pnlContent
             // 
@@ -123,6 +126,12 @@
             pnlContent.Size = new Size(1282, 725);
             pnlContent.TabIndex = 1;
             // 
+            // notifyIcon
+            // 
+            notifyIcon.Icon = (Icon)resources.GetObject("notifyIcon.Icon");
+            notifyIcon.Text = "PhoneCare";
+            notifyIcon.DoubleClick += notifyIcon_DoubleClick;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -130,12 +139,14 @@
             ClientSize = new Size(1282, 753);
             Controls.Add(pnlContent);
             Controls.Add(menu);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MainMenuStrip = menu;
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản trị hệ thống PhoneCare";
             FormClosing += MainForm_FormClosing;
             Load += MainForm_Load;
+            Resize += MainForm_Resize;
             menu.ResumeLayout(false);
             menu.PerformLayout();
             ResumeLayout(false);
@@ -155,5 +166,6 @@
         private ToolStripMenuItem mnuTaiKhoan;
         private ToolStripMenuItem mnuDangXuat;
         private ToolStripMenuItem mnuHoTro;
+        private NotifyIcon notifyIcon;
     }
 }

@@ -46,10 +46,10 @@
             // 
             // dgvNV
             // 
+            dgvNV.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvNV.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvNV.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvNV.ContextMenuStrip = contextMenuStrip;
-            dgvNV.Dock = DockStyle.Bottom;
             dgvNV.Location = new Point(0, 90);
             dgvNV.MultiSelect = false;
             dgvNV.Name = "dgvNV";
@@ -91,10 +91,10 @@
             // 
             // panel1
             // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.Controls.Add(lblMessage);
             panel1.Controls.Add(txtSearch);
             panel1.Controls.Add(label1);
-            panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(1282, 84);

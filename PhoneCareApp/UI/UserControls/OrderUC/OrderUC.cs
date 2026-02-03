@@ -46,64 +46,14 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void LoadOrders()
         {
-            string? serviceLevel = null;
-            int? statusId = null;
-            int? workplaceId = null;
+            if (backgroundWorker.IsBusy)
+                return;
 
-            // ServiceLevel
-            if (comboxStandard.SelectedValue != null)
-            {
-                var sl = comboxStandard.SelectedValue.ToString();
-
-                if (!string.IsNullOrWhiteSpace(sl) && sl != "-")
-                {
-                    serviceLevel = sl;
-                }
-            }
-
-            // Status
-            if (comboxStatus.SelectedValue != null &&
-                int.TryParse(comboxStatus.SelectedValue.ToString(), out int stId) &&
-                stId > 0)
-            {
-                statusId = stId;
-            }
-
-            // Workplace
-            if (comboxWorkplace.SelectedValue != null &&
-                int.TryParse(comboxWorkplace.SelectedValue.ToString(), out int wpId) &&
-                wpId > 0)
-            {
-                workplaceId = wpId;
-            }
-
-            // Date
-            DateTime? fromDate = dtFirstDate.Checked
-                ? dtFirstDate.Value.Date
-                : null;
-
-            DateTime? toDate = dtSecondDate.Checked
-                ? dtSecondDate.Value.Date
-                : null;
-
-            var result = _serviceOrder.GetPaged(
-                _pageIndex,
-                _pageSize,
-                serviceLevel,
-                statusId,
-                workplaceId,
-                fromDate,
-                toDate,
-                txtSearch.Text
-            );
-
-            dgvOrder.DataSource = result.Items;
-
-            _totalPages = result.TotalPages;
-
-            lblCurPage.Text = $"{result.PageIndex} / {result.TotalPages}";
-
-            UpdatePagerButtons();
+            toolStripStatusLabel.Text = "Đang tải đơn hàng...";
+            toolStripProgressBar.Visible = true;
+            toolStripProgressBar.Style = ProgressBarStyle.Marquee;
+            
+            backgroundWorker.RunWorkerAsync();
         }
 
         private void UpdatePagerButtons()
@@ -358,17 +308,76 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void backgroundWorker_DoWork(object sender, DoWorkEventArgs e)
         {
+            string? serviceLevel = null;
+            int? statusId = null;
+            int? workplaceId = null;
 
+            // ServiceLevel
+            if (comboxStandard.SelectedValue != null)
+            {
+                var sl = comboxStandard.SelectedValue.ToString();
+
+                if (!string.IsNullOrWhiteSpace(sl) && sl != "-")
+                {
+                    serviceLevel = sl;
+                }
+            }
+
+            // Status
+            if (comboxStatus.SelectedValue != null &&
+                int.TryParse(comboxStatus.SelectedValue.ToString(), out int stId) &&
+                stId > 0)
+            {
+                statusId = stId;
+            }
+
+            // Workplace
+            if (comboxWorkplace.SelectedValue != null &&
+                int.TryParse(comboxWorkplace.SelectedValue.ToString(), out int wpId) &&
+                wpId > 0)
+            {
+                workplaceId = wpId;
+            }
+
+            // Date
+            DateTime? fromDate = dtFirstDate.Checked
+                ? dtFirstDate.Value.Date
+                : null;
+
+            DateTime? toDate = dtSecondDate.Checked
+                ? dtSecondDate.Value.Date
+                : null;
+
+            _pageResult = _serviceOrder.GetPaged(
+                _pageIndex,
+                _pageSize,
+                serviceLevel,
+                statusId,
+                workplaceId,
+                fromDate,
+                toDate,
+                txtSearch.Text
+            );
         }
 
         private void backgroundWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
-
+            toolStripProgressBar.Value = e.ProgressPercentage;
         }
 
         private void backgroundWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
+            dgvOrder.DataSource = null;
+            dgvOrder.DataSource = _pageResult!.Items;
 
+            _totalPages = _pageResult.TotalPages;
+
+            lblCurPage.Text = $"{_pageResult.PageIndex} / {_pageResult.TotalPages}";
+
+            UpdatePagerButtons();
+
+            toolStripProgressBar.Visible = false;
+            toolStripStatusLabel.Text = $"Đã tải {_pageResult.Items.Count} đơn hàng";
         }
     }
 }

@@ -250,7 +250,7 @@
             contextMenuStrip.ImageScalingSize = new Size(20, 20);
             contextMenuStrip.Items.AddRange(new ToolStripItem[] { cmtAddDetail, cmtDeleteDetail });
             contextMenuStrip.Name = "contextMenuStrip";
-            contextMenuStrip.Size = new Size(211, 80);
+            contextMenuStrip.Size = new Size(197, 52);
             // 
             // cmtAddDetail
             // 
@@ -262,7 +262,7 @@
             // cmtDeleteDetail
             // 
             cmtDeleteDetail.Name = "cmtDeleteDetail";
-            cmtDeleteDetail.Size = new Size(210, 24);
+            cmtDeleteDetail.Size = new Size(196, 24);
             cmtDeleteDetail.Text = "Xóa dịch vụ";
             cmtDeleteDetail.Click += cmtDeleteDetail_Click;
             // 
@@ -536,6 +536,7 @@
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "OrderForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Tạo mới đơn hàng";

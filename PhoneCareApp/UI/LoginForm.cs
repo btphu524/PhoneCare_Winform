@@ -1,6 +1,7 @@
-﻿using PhoneCareApp.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using PhoneCareApp.Data;
+using PhoneCareApp.Helpers;
 using PhoneCareApp.Models;
-using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -43,10 +44,16 @@ namespace PhoneCareApp
                     .Include(e => e.Workplace)
                     .FirstOrDefault(e =>
                         e.Username == username &&
-                        e.Password == password &&
                         !e.IsDeleted);
 
                 if (employee == null)
+                {
+                    MessageBox.Show("Sai tài khoản hoặc mật khẩu");
+                    return;
+                }
+
+                bool isPasswordValid = PasswordHelper.VerifyPassword(password, employee.Password);
+                if (!isPasswordValid)
                 {
                     MessageBox.Show("Sai tài khoản hoặc mật khẩu");
                     return;
@@ -57,7 +64,6 @@ namespace PhoneCareApp
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
-
         }
     }
 }
