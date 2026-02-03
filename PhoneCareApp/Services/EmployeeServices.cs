@@ -12,6 +12,8 @@ namespace PhoneCareApp.Services
 {
     public class EmployeeServices
     {
+        private readonly Employee _currentUser;
+
         public List<EmployeeDTO> GetAll()
         {
             using var db = new PhoneCareDbContext();

@@ -31,7 +31,7 @@ namespace PhoneCareApp
 
         private void MainForm_Load(object sender, EventArgs e)
         {
-            if (_currentEmployee.Role != "Admin")
+            if (_currentEmployee.Role != "Admin" && _currentEmployee.Role != "Manager")
             {
                 mnuQuanTri.Visible = false;
             }
