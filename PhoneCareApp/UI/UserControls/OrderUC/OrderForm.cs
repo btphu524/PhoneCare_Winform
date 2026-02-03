@@ -26,6 +26,9 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private decimal _levelPrice = 0;
         private decimal _detailPrice = 0;
         int y;
+        int pageWidth = 315;   // K80
+        int leftMargin = 5;
+        int rightMargin = 5;
         int orderId;
 
         public OrderForm(Employee currentEmployee)
@@ -455,7 +458,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             var db = new PhoneCareDbContext();
 
             int countToday = db.Orders
-                .Count(o => o.DateCreated == DateTime.Today);
+                .Count(o => o.DateCreated.Date == DateTime.Today);
 
             int nextNumber = countToday + 1;
 
@@ -504,6 +507,8 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
             DrawLine(g);
 
+            y -= 20;
+
             decimal total = 0;
 
             foreach (DataGridViewRow row in dgvService.Rows)
@@ -525,8 +530,9 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             DrawRight(g, $"Tổng tiền: {total:#,##0} VNĐ", bold);
             y += 30;
 
-            DrawLeft(g, "Lưu ý: Quý khách vui lòng kiểm tra máy\ntrước khi rời khỏi cửa hàng.", italic);
+            DrawParagraph(g, "Lưu ý: Quý khách vui lòng kiểm tra máy trước khi rời khỏi cửa hàng.", italic);
             y += 30;
+
             DrawCenter(g, "Cảm ơn quý khách!", normal);
 
             e.HasMorePages = false;
@@ -540,6 +546,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         void DrawRight(Graphics g, string text, Font font)
         {
+            y -= 18;
             int width = printDocumentInvoice.DefaultPageSettings.PaperSize.Width - 10;
             SizeF size = g.MeasureString(text, font);
             g.DrawString(text, font, Brushes.Black, width - size.Width, y);
@@ -557,7 +564,29 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         {
             g.DrawLine(Pens.Black, 5, y,
                 printDocumentInvoice.DefaultPageSettings.PaperSize.Width - 5, y);
-            y += 10;
+            y += 30;
+        }
+
+        void DrawParagraph(Graphics g, string text, Font font)
+        {
+            float width = pageWidth - leftMargin - rightMargin;
+
+            RectangleF rect = new RectangleF(
+                leftMargin,
+                y,
+                width,
+                1000
+            );
+
+            g.DrawString(text, font, Brushes.Black, rect);
+
+            SizeF size = g.MeasureString(
+                text,
+                font,
+                (int)width
+            );
+
+            y += (int)size.Height + 5;
         }
 
         private void configDocument()
@@ -577,6 +606,23 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private void btnHoaDon_Click(object sender, EventArgs e)
         {
             printPreviewDialogInvoice.ShowDialog();
+            using (PrintDialog dlg = new PrintDialog())
+            {
+                dlg.Document = printDocumentInvoice;
+
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    y = 10;
+                    printDocumentInvoice.Print();
+
+                    MessageBox.Show("In hóa đơn thành công!");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Đã hủy in hóa đơn.");
+                }
+            }
         }
 
         private void printDocumentReceipt_PrintPage(object sender, PrintPageEventArgs e)
@@ -617,10 +663,11 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             DrawLeft(g, $"Mật khẩu: {txtProPassword.Text}", normal);
             y += 20;
 
-            DrawLeft(g, $"Lỗi gặp phải: {txtNote.Text}", normal);
-            y += 20;
+            DrawParagraph(g, $"Lỗi gặp phải: {txtNote.Text}", normal); y += 20;
 
             DrawLine(g);
+
+            y -= 20;
 
             decimal total = 0;
 
@@ -643,8 +690,9 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             DrawRight(g, $"Tổng tiền: {total:#,##0} VNĐ", bold);
             y += 30;
 
-            DrawLeft(g, "Lưu ý: Cửa hàng chỉ bảo quản máy trong\n3 tháng. Máy để quá 3 tháng thất lạc\ncửa hàng không chịu trách nhiệm.", italic);
+            DrawParagraph(g, "Lưu ý: Cửa hàng chỉ bảo quản máy trong 3 tháng. Máy để quá 3 tháng thất lạc cửa hàng không chịu trách nhiệm.", italic);
             y += 30;
+
             DrawCenter(g, "Cảm ơn quý khách!", normal);
 
             e.HasMorePages = false;
@@ -653,6 +701,23 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private void btnPhieuNhan_Click(object sender, EventArgs e)
         {
             printPreviewDialogReceipt.ShowDialog();
+            using (PrintDialog dlg = new PrintDialog())
+            {
+                dlg.Document = printDocumentReceipt;
+
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    y = 10;
+                    printDocumentReceipt.Print();
+
+                    MessageBox.Show("In phiếu nhận thành công!");
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Đã hủy in phiếu nhận.");
+                }
+            }
         }
     }
 }

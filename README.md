@@ -39,8 +39,6 @@ Một số tài khoản đã tạo sẵn:
 
 ## Đăng nhập / Đăng xuất tài khoản
 
----
-
 # Cài đặt & chạy dự án
 
 ## 1. Clone repository
@@ -58,7 +56,7 @@ optionsBuilder.UseSqlServer(
     "Server=.;Database=PhoneCareDB;Trusted_Connection=True;"
 );
 
-## 4. Tạo 
+## 4. Tạo DB bằng code first
 - Sử dụng Nuget để tạo db và seed data
 
 Add-Migration InitDB
