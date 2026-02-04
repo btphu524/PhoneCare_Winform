@@ -105,15 +105,16 @@ namespace PhoneCareApp.Services
             {
                 keyword = keyword.Trim().ToLower();
                 query = query.Where(o =>
-                    o.CusName.ToLower().Contains(keyword) ||
-                    o.CusPhone.Contains(keyword) ||
-                    o.ProductModel.ToLower().Contains(keyword) ||
-                    o.ProductIMEI.Contains(keyword));
+                    (o.CusName != null && o.CusName.ToLower().Contains(keyword)) ||
+                    (o.CusPhone != null && o.CusPhone.Contains(keyword)) ||
+                    (o.ProductModel != null && o.ProductModel.ToLower().Contains(keyword)) ||
+                    (o.ProductIMEI != null && o.ProductIMEI.Contains(keyword))
+                );
             }
 
             // Filter
             // ComboBox
-            if (!string.IsNullOrWhiteSpace(serviceLevel))
+            if (!string.IsNullOrWhiteSpace(serviceLevel) && serviceLevel != "-")
             {
                 var level = serviceLevel.Trim().ToLower();
 
@@ -123,11 +124,11 @@ namespace PhoneCareApp.Services
                 );
             }
 
-            if (statusId.HasValue && statusId > 0)
-                query = query.Where(o => o.StatusId == statusId);
+            if (statusId.HasValue && statusId.Value > 0)
+                query = query.Where(o => o.StatusId == statusId.Value);
 
-            if (workplaceId.HasValue && workplaceId > 0)
-                query = query.Where(o => o.WorkplaceId == workplaceId);
+            if (workplaceId.HasValue && workplaceId.Value > 0)
+                query = query.Where(o => o.WorkplaceId == workplaceId.Value);
 
             // Date
             if (fromDate.HasValue)

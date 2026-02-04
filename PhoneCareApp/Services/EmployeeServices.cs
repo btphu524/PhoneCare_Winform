@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PhoneCareApp.Data;
 using PhoneCareApp.DTO;
+using PhoneCareApp.Helpers;
 using PhoneCareApp.Models;
 using System;
 using System.Collections.Generic;
@@ -167,9 +168,9 @@ namespace PhoneCareApp.Services
             var emp = db.Employees
                         .FirstOrDefault(e => e.EmployeeId == employeeId && !e.IsDeleted);
 
-            if (emp.Password != oldPassword) return false;
+            if (!PasswordHelper.VerifyPassword(oldPassword, emp.Password)) return false;
 
-            emp.Password = newPassword;
+            emp.Password = PasswordHelper.HashPassword(newPassword);
             emp.UpdatedAt = DateTime.Now;
 
             db.SaveChanges();

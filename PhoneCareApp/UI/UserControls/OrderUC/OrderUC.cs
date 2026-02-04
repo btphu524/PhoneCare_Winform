@@ -39,10 +39,10 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private void OrderUC_Load(object sender, EventArgs e)
         {
             LoadPageSize();
-            LoadOrders();
             LoadServicesLevel();
             LoadStatuses();
             LoadWorkplaces();
+            LoadOrders();
         }
 
         private void LoadOrders()
@@ -50,11 +50,35 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             if (backgroundWorker.IsBusy)
                 return;
 
+            var filter = new OrderFilterDTO();
+
+            // ServiceLevel
+            filter.ServiceLevel =
+                comboxStandard.SelectedValue?.ToString() != "-"
+                    ? comboxStandard.SelectedValue?.ToString()
+                    : null;
+
+            // Status
+            filter.StatusId =
+                int.TryParse(comboxStatus.SelectedValue?.ToString(), out int st) && st > 0
+                    ? st
+                    : null;
+
+            // Workplace
+            filter.WorkplaceId =
+                int.TryParse(comboxWorkplace.SelectedValue?.ToString(), out int wp) && wp > 0
+                    ? wp
+                    : null;
+
+            filter.FromDate = dtFirstDate.Checked ? dtFirstDate.Value.Date : null;
+            filter.ToDate = dtSecondDate.Checked ? dtSecondDate.Value.Date : null;
+            filter.Keyword = txtSearch.Text;
+
             toolStripStatusLabel.Text = "Đang tải đơn hàng...";
             toolStripProgressBar.Visible = true;
             toolStripProgressBar.Style = ProgressBarStyle.Marquee;
-            
-            backgroundWorker.RunWorkerAsync();
+
+            backgroundWorker.RunWorkerAsync(filter);
         }
 
         private void UpdatePagerButtons()
@@ -311,6 +335,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             {
                 if (form.ShowDialog() == DialogResult.OK)
                 {
+                    LoadOrders();
                 }
             }
         }
@@ -327,55 +352,17 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void backgroundWorker_DoWork(object sender, DoWorkEventArgs e)
         {
-            string? serviceLevel = null;
-            int? statusId = null;
-            int? workplaceId = null;
-
-            // ServiceLevel
-            if (comboxStandard.SelectedValue != null)
-            {
-                var sl = comboxStandard.SelectedValue.ToString();
-
-                if (!string.IsNullOrWhiteSpace(sl) && sl != "-")
-                {
-                    serviceLevel = sl;
-                }
-            }
-
-            // Status
-            if (comboxStatus.SelectedValue != null &&
-                int.TryParse(comboxStatus.SelectedValue.ToString(), out int stId) &&
-                stId > 0)
-            {
-                statusId = stId;
-            }
-
-            // Workplace
-            if (comboxWorkplace.SelectedValue != null &&
-                int.TryParse(comboxWorkplace.SelectedValue.ToString(), out int wpId) &&
-                wpId > 0)
-            {
-                workplaceId = wpId;
-            }
-
-            // Date
-            DateTime? fromDate = dtFirstDate.Checked
-                ? dtFirstDate.Value.Date
-                : null;
-
-            DateTime? toDate = dtSecondDate.Checked
-                ? dtSecondDate.Value.Date
-                : null;
+            var filter = (OrderFilterDTO)e.Argument;
 
             _pageResult = _serviceOrder.GetPaged(
                 _pageIndex,
                 _pageSize,
-                serviceLevel,
-                statusId,
-                workplaceId,
-                fromDate,
-                toDate,
-                txtSearch.Text
+                filter.ServiceLevel,
+                filter.StatusId,
+                filter.WorkplaceId,
+                filter.FromDate,
+                filter.ToDate,
+                filter.Keyword
             );
         }
 

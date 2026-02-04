@@ -8,7 +8,7 @@ namespace PhoneCareApp.DTO
 {
     public class OrderFilterDTO
     {
-        public int? ServiceLevelId { get; set; }
+        public string? ServiceLevel { get; set; }
         public int? StatusId { get; set; }
         public int? WorkplaceId { get; set; }
 

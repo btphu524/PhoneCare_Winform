@@ -34,6 +34,8 @@ namespace PhoneCareApp.UI.UserControls.AccountUC
             if (txtNewPass.Text != txtReNewPass.Text)
             {
                 MessageBox.Show("Mật khẩu xác nhận không khớp");
+                txtReNewPass.Clear();
+                txtReNewPass.Focus();
                 return;
             }
 
@@ -48,14 +50,15 @@ namespace PhoneCareApp.UI.UserControls.AccountUC
             if (result)
             {
                 MessageBox.Show("Đổi mật khẩu thành công");
+                this.DialogResult = DialogResult.OK;
                 this.Close();
             }
             else
             {
                 MessageBox.Show("Mật khẩu cũ không đúng");
+                txtOldPass.Clear();
+                txtOldPass.Focus();
             }
-            this.DialogResult = DialogResult.OK;
-            this.Close();
         }
 
         private void btnBack_Click(object sender, EventArgs e)

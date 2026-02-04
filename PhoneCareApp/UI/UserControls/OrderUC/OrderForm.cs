@@ -469,7 +469,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
             DrawCenter(g, "PHONECARE", title);
             DrawCenter(g, "www.phonecare.com.vn", normal);
-            DrawCenter(g, $"Địa chỉ: {_currentOrder.Workplace}", normal);
+            DrawCenter(g, $"Địa chỉ: {_currentEmployee.Workplace.Address}", normal);
             DrawCenter(g, $"Điện thoại: {_currentEmployee.Phone}", normal);
 
             y += 10;
@@ -644,7 +644,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
             DrawCenter(g, "PHONECARE", title);
             DrawCenter(g, "www.phonecare.com.vn", normal);
-            DrawCenter(g, $"Địa chỉ: {_currentOrder.Workplace}", normal);
+            DrawCenter(g, $"Địa chỉ: {_currentEmployee.Workplace.Address}", normal);
             DrawCenter(g, $"Điện thoại: {_currentEmployee.Phone}", normal);
 
             y += 10;
