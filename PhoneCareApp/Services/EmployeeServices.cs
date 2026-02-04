@@ -78,17 +78,34 @@ namespace PhoneCareApp.Services
         public List<EmployeeDTO> Search(string keyword)
         {
             using var db = new PhoneCareDbContext();
+
             keyword = keyword.Trim().ToLower();
-            return db.Employees
-                    .AsNoTracking()
+
+            IQueryable<Employee> query = db.Employees
+                                           .AsNoTracking()
+                                           .Include(e => e.Workplace);
+
+            // Phân quyền giống GetAll
+            if (_currentUser.Role == "Manager")
+            {
+                query = query.Where(e =>
+                    e.WorkplaceId == _currentUser.WorkplaceId &&
+                    e.EmployeeId != _currentUser.EmployeeId &&
+                    e.Role != "Admin"
+                );
+            }
+
+            // Search
+            query = query.Where(e =>
+                e.FullName.ToLower().Contains(keyword) ||
+                e.Phone.ToLower().Contains(keyword) ||
+                e.Role.ToLower().Contains(keyword) ||
+                e.Workplace.Name.ToLower().Contains(keyword)
+            );
+
+            return query
                     .OrderBy(e => e.IsDeleted)
                     .ThenBy(e => e.EmployeeId)
-                    .Where(e =>
-                        e.FullName.ToLower().Contains(keyword) ||
-                        e.Phone.ToLower().Contains(keyword) ||
-                        e.Role.ToLower().Contains(keyword) ||
-                        e.Workplace.Name.ToLower().Contains(keyword)
-                    )
                     .Select(e => new EmployeeDTO
                     {
                         EmployeeId = e.EmployeeId,
