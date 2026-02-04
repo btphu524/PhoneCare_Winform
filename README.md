@@ -13,7 +13,7 @@ Tài khoản: admin
 
 Mật khẩu: 123456
 
-- Quản lý (Manager) có quyền được quản lý toàn bộ nhân viên, chi nhánh và quản lý hóa đơn thuộc chi nhánh của quản lý đó
+- Quản lý (Manager) có quyền được quản lý toàn bộ nhân viên và quản lý hóa đơn thuộc chi nhánh của quản lý đó
 
 Manager của chi nhánh Phố vọng
 
