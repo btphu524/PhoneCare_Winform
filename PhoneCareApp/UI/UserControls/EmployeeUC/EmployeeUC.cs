@@ -85,7 +85,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
                 return;
             }
 
-            using (var form = new EmployeeForm(_selectedId))
+            using (var form = new EmployeeForm(_selectedId, _employee))
             {
                 if (form.ShowDialog() == DialogResult.OK)
                 {
@@ -96,7 +96,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
 
         private void AddEmployee()
         {
-            using (var form = new EmployeeForm())
+            using (var form = new EmployeeForm(_employee))
             {
                 if (form.ShowDialog() == DialogResult.OK)
                 {
@@ -118,7 +118,7 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
                 return;
             }
 
-            using (var form = new EmployeeForm(_selectedId))
+            using (var form = new EmployeeForm(_selectedId, _employee))
             {
                 if (form.ShowDialog() == DialogResult.OK)
                 {

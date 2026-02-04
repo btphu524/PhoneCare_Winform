@@ -27,7 +27,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private decimal _levelPrice = 0;
         private decimal _detailPrice = 0;
         int y;
-        int pageWidth = 315;   // K80
+        int pageWidth = 220;
         int leftMargin = 5;
         int rightMargin = 5;
         int orderId;
@@ -460,19 +460,19 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         {
             Graphics g = e.Graphics;
 
-            Font normal = new Font("Arial", 10);
-            Font italic = new Font("Arial", 10, FontStyle.Italic);
-            Font bold = new Font("Arial", 12, FontStyle.Bold);
-            Font title = new Font("Arial", 15, FontStyle.Bold);
+            Font normal = new Font("Arial", 9);
+            Font italic = new Font("Arial", 8, FontStyle.Italic);
+            Font bold = new Font("Arial", 9, FontStyle.Bold);
+            Font title = new Font("Arial", 11, FontStyle.Bold);
 
-            y = 10;
+            y = 5;
 
             DrawCenter(g, "PHONECARE", title);
             DrawCenter(g, "www.phonecare.com.vn", normal);
             DrawCenter(g, $"Địa chỉ: {_currentOrder.Workplace}", normal);
             DrawCenter(g, $"Điện thoại: {_currentEmployee.Phone}", normal);
 
-            y += 20;
+            y += 10;
 
             DrawCenter(g, "HÓA ĐƠN THANH TOÁN", bold);
             y += 20;
@@ -486,18 +486,17 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
             DrawLeft(g, $"Khách hàng: {txtCusName.Text}", normal);
             DrawLeft(g, $"Điện thoại: {txtCusPhone.Text}", normal);
-            DrawLeft(g, $"Địa chỉ: {txtCusAddress.Text}", normal);
-            y += 20;
+            DrawLeftWrap(g, $"Địa chỉ: {txtCusAddress.Text}", normal);
+            y += 10;
 
             DrawLeft(g, $"Model: {txtProModel.Text}", normal);
             DrawLeft(g, $"IMEI: {txtProIMEI.Text}", normal);
             DrawLeft(g, $"Màu sắc: {txtProColor.Text}", normal);
             DrawLeft(g, $"Mật khẩu: {txtProPassword.Text}", normal);
-            y += 20;
+            y += 10;
 
             DrawLine(g);
-
-            y -= 20;
+            y -= 5;
 
             decimal total = 0;
 
@@ -508,22 +507,27 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
                 string service = row.Cells["Name"].Value.ToString();
                 decimal price = Convert.ToDecimal(row.Cells["Price"].Value);
 
-                DrawLeft(g, service, normal);
+                DrawLeftWrap(g, service, normal);
                 DrawRight(g, price.ToString("#,##0"), normal);
 
                 total += price;
-                y += 18;
+                y += 5;
             }
 
+            y += 6;
             DrawLine(g);
 
             DrawRight(g, $"Tổng tiền: {total:#,##0} VNĐ", bold);
-            y += 30;
+            y += 15;
 
             DrawParagraph(g, "Lưu ý: Quý khách vui lòng kiểm tra máy trước khi rời khỏi cửa hàng.", italic);
-            y += 30;
+            y += 10;
 
             DrawCenter(g, "Cảm ơn quý khách!", normal);
+
+            g.DrawString("", normal, Brushes.Black, 0, y);
+            y += 30;
+            g.DrawString("", normal, Brushes.Black, 0, y);
 
             e.HasMorePages = false;
         }
@@ -531,15 +535,27 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         void DrawLeft(Graphics g, string text, Font font)
         {
             g.DrawString(text, font, Brushes.Black, 5, y);
-            y += 18;
+            y += 14;
+        }
+        void DrawLeftWrap(Graphics g, string text, Font font)
+        {
+            float width = printDocumentInvoice.DefaultPageSettings.PaperSize.Width - 30;
+
+            RectangleF rect = new RectangleF(5, y, width, 1000);
+
+            g.DrawString(text, font, Brushes.Black, rect);
+
+            SizeF size = g.MeasureString(text, font, (int)width);
+            y += (int)size.Height + 2;
         }
 
         void DrawRight(Graphics g, string text, Font font)
         {
-            y -= 18;
+            y += 2;
             int width = printDocumentInvoice.DefaultPageSettings.PaperSize.Width - 10;
             SizeF size = g.MeasureString(text, font);
             g.DrawString(text, font, Brushes.Black, width - size.Width, y);
+            y += 10;
         }
 
         void DrawCenter(Graphics g, string text, Font font)
@@ -547,25 +563,25 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             int width = printDocumentInvoice.DefaultPageSettings.PaperSize.Width;
             SizeF size = g.MeasureString(text, font);
             g.DrawString(text, font, Brushes.Black, (width - size.Width) / 2, y);
-            y += 18;
+            y += 14;
         }
 
         void DrawLine(Graphics g)
         {
             g.DrawLine(Pens.Black, 5, y,
                 printDocumentInvoice.DefaultPageSettings.PaperSize.Width - 5, y);
-            y += 30;
+            y += 12;
         }
 
         void DrawParagraph(Graphics g, string text, Font font)
         {
-            float width = pageWidth - leftMargin - rightMargin;
+            float width = pageWidth - leftMargin - rightMargin - 30;
 
             RectangleF rect = new RectangleF(
                 leftMargin,
                 y,
                 width,
-                1000
+                500
             );
 
             g.DrawString(text, font, Brushes.Black, rect);
@@ -582,13 +598,13 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         private void configDocument()
         {
             printDocumentInvoice.DefaultPageSettings.PaperSize =
-                new PaperSize("Receipt80mm", 315, 1000);
+                new PaperSize("Receipt58mm", 200, 1000);
 
             printDocumentInvoice.DefaultPageSettings.Margins =
                 new Margins(5, 5, 5, 5);
 
             printDocumentReceipt.DefaultPageSettings.PaperSize =
-                new PaperSize("Receipt80mm", 315, 1000);
+                new PaperSize("Receipt58mm", 200, 1000);
             printDocumentReceipt.DefaultPageSettings.Margins =
                 new Margins(5, 5, 5, 5);
         }
@@ -619,19 +635,19 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         {
             Graphics g = e.Graphics;
 
-            Font normal = new Font("Arial", 10);
-            Font italic = new Font("Arial", 10, FontStyle.Italic);
-            Font bold = new Font("Arial", 12, FontStyle.Bold);
-            Font title = new Font("Arial", 15, FontStyle.Bold);
+            Font normal = new Font("Arial", 9);
+            Font italic = new Font("Arial", 8, FontStyle.Italic);
+            Font bold = new Font("Arial", 9, FontStyle.Bold);
+            Font title = new Font("Arial", 11, FontStyle.Bold);
 
-            y = 10;
+            y = 5;
 
             DrawCenter(g, "PHONECARE", title);
             DrawCenter(g, "www.phonecare.com.vn", normal);
             DrawCenter(g, $"Địa chỉ: {_currentOrder.Workplace}", normal);
             DrawCenter(g, $"Điện thoại: {_currentEmployee.Phone}", normal);
 
-            y += 20;
+            y += 10;
 
             DrawCenter(g, "PHIẾU NHẬN MÁY", bold);
             y += 20;
@@ -644,20 +660,20 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
             DrawLeft(g, $"Khách hàng: {txtCusName.Text}", normal);
             DrawLeft(g, $"Điện thoại: {txtCusPhone.Text}", normal);
-            DrawLeft(g, $"Địa chỉ: {txtCusAddress.Text}", normal);
-            y += 20;
+            DrawLeftWrap(g, $"Địa chỉ: {txtCusAddress.Text}", normal);
+            y += 10;
 
             DrawLeft(g, $"Model: {txtProModel.Text}", normal);
             DrawLeft(g, $"IMEI: {txtProIMEI.Text}", normal);
             DrawLeft(g, $"Màu sắc: {txtProColor.Text}", normal);
             DrawLeft(g, $"Mật khẩu: {txtProPassword.Text}", normal);
-            y += 20;
+            y += 10;
 
             DrawParagraph(g, $"Lỗi gặp phải: {txtNote.Text}", normal); y += 20;
 
             DrawLine(g);
 
-            y -= 20;
+            y -= 5;
 
             decimal total = 0;
 
@@ -668,22 +684,27 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
                 string service = row.Cells["Name"].Value.ToString();
                 decimal price = Convert.ToDecimal(row.Cells["Price"].Value);
 
-                DrawLeft(g, service, normal);
+                DrawLeftWrap(g, service, normal);
                 DrawRight(g, price.ToString("#,##0"), normal);
 
                 total += price;
-                y += 18;
+                y += 5;
             }
 
+            y += 6;
             DrawLine(g);
 
             DrawRight(g, $"Tổng tiền: {total:#,##0} VNĐ", bold);
-            y += 30;
+            y += 15;
 
             DrawParagraph(g, "Lưu ý: Cửa hàng chỉ bảo quản máy trong 3 tháng. Máy để quá 3 tháng thất lạc cửa hàng không chịu trách nhiệm.", italic);
-            y += 30;
+            y += 10;
 
             DrawCenter(g, "Cảm ơn quý khách!", normal);
+
+            g.DrawString("", normal, Brushes.Black, 0, y);
+            y += 30;
+            g.DrawString("", normal, Brushes.Black, 0, y);
 
             e.HasMorePages = false;
         }

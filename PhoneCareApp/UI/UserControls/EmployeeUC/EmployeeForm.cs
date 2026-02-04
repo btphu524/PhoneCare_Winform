@@ -20,15 +20,18 @@ namespace PhoneCareApp.UI.UserControls.EmployeeUC
         private int _employeeId = -1;
         private Employee _employee;
 
-        public EmployeeForm()
+        public EmployeeForm(Employee employee)
         {
             InitializeComponent();
+            _employee = employee;
+            _serviceEmp = new EmployeeServices(_employee);
         }
 
-        public EmployeeForm(int employeeId)
+        public EmployeeForm(int employeeId, Employee employee)
         {
             InitializeComponent();
             _employeeId = employeeId;
+            _employee = employee;
             _serviceEmp = new EmployeeServices(_employee);
         }
 
