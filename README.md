@@ -36,10 +36,10 @@ Chi nhánh Nguyễn Xiển
 - Tạo / chỉnh sửa đơn hàng
 - Thêm nhiều dịch vụ cho một đơn
 - Lưu thông tin người tạo / người sửa
-- Lưu lịch sử thay đổi (OrderHistory, OrderDetailHistory)
+- Lưu lịch sử thay đổi
 - In hóa đơn thanh toán
 - In phiếu nhận máy
-- Xuất Excel từ DataGridView (Hỗ trợ .NET 8 bằng ClosedXML)
+- Xuất Excel từ DataGridView
 
 ## Quản lý tài khoản
 - Xem thông tin tài khoản
@@ -78,8 +78,8 @@ optionsBuilder.UseSqlServer(
 4. Tạo DB bằng code first
 - Sử dụng Nuget để tạo db và seed data
 
-Add-Migration InitDB
+    Add-Migration InitDB
 
-Update-Database
+    Update-Database
 
 5. Chạy chương trình
