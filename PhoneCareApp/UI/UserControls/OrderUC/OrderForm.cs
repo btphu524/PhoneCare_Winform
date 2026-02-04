@@ -17,7 +17,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 {
     public partial class OrderForm : Form
     {
-        OrderServices _serviceOrder = new OrderServices();
+        OrderServices _serviceOrder;
         OrderDetailService _serviceOrderDetail = new OrderDetailService();
         HistoryService _serviceHistory = new HistoryService();
         private Employee _currentEmployee;
@@ -36,6 +36,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         {
             InitializeComponent();
             _currentEmployee = currentEmployee;
+            _serviceOrder = new OrderServices(_currentEmployee);
             configDocument();
         }
 
@@ -44,6 +45,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
             InitializeComponent();
             _currentEmployee = currentEmployee;
             _currentOrder = currentorder;
+            _serviceOrder = new OrderServices(_currentEmployee);
             configDocument();
         }
 

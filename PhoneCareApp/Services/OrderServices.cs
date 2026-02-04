@@ -12,6 +12,13 @@ namespace PhoneCareApp.Services
 {
     public class OrderServices
     {
+        private readonly Employee _currentUser;
+
+        public OrderServices(Employee currentUser)
+        {
+            _currentUser = currentUser;
+        }
+
         public List<ServiceLevel> GetServicesLevel()
         {
             using var db = new PhoneCareDbContext();
@@ -89,6 +96,9 @@ namespace PhoneCareApp.Services
                 .AsNoTracking()
                 .Include(o => o.Employee)
                 .Include(o => o.Status);
+
+            if (_currentUser.Role != "Admin")
+                query = query.Where(o => o.WorkplaceId == _currentUser.WorkplaceId);
 
             // Search
             if (!string.IsNullOrWhiteSpace(keyword))

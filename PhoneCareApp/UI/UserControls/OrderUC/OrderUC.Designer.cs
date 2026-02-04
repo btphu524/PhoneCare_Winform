@@ -169,6 +169,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             groupBox1.Controls.Add(btnSearch);
             groupBox1.Controls.Add(txtSearch);
             groupBox1.Controls.Add(dtSecondDate);
@@ -181,11 +182,10 @@
             groupBox1.Controls.Add(label5);
             groupBox1.Controls.Add(label4);
             groupBox1.Controls.Add(label3);
-            groupBox1.Dock = DockStyle.Top;
             groupBox1.Location = new Point(0, 40);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(1282, 105);
-            groupBox1.TabIndex = 1;
+            groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Tìm kiếm";
             // 
@@ -207,21 +207,21 @@
             txtSearch.Location = new Point(245, 29);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(872, 27);
-            txtSearch.TabIndex = 10;
+            txtSearch.TabIndex = 2;
             // 
             // dtSecondDate
             // 
             dtSecondDate.Location = new Point(655, 67);
             dtSecondDate.Name = "dtSecondDate";
             dtSecondDate.Size = new Size(250, 27);
-            dtSecondDate.TabIndex = 9;
+            dtSecondDate.TabIndex = 8;
             // 
             // dtFirstDate
             // 
             dtFirstDate.Location = new Point(318, 67);
             dtFirstDate.Name = "dtFirstDate";
             dtFirstDate.Size = new Size(250, 27);
-            dtFirstDate.TabIndex = 8;
+            dtFirstDate.TabIndex = 6;
             // 
             // comboxWorkplace
             // 
@@ -231,7 +231,7 @@
             comboxWorkplace.Location = new Point(966, 66);
             comboxWorkplace.Name = "comboxWorkplace";
             comboxWorkplace.Size = new Size(151, 28);
-            comboxWorkplace.TabIndex = 7;
+            comboxWorkplace.TabIndex = 10;
             // 
             // comboxStatus
             // 
@@ -240,16 +240,17 @@
             comboxStatus.Location = new Point(88, 66);
             comboxStatus.Name = "comboxStatus";
             comboxStatus.Size = new Size(151, 28);
-            comboxStatus.TabIndex = 6;
+            comboxStatus.TabIndex = 4;
             // 
             // comboxStandard
             // 
+            comboxStandard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             comboxStandard.DropDownStyle = ComboBoxStyle.DropDownList;
             comboxStandard.FormattingEnabled = true;
             comboxStandard.Location = new Point(88, 28);
             comboxStandard.Name = "comboxStandard";
             comboxStandard.Size = new Size(151, 28);
-            comboxStandard.TabIndex = 5;
+            comboxStandard.TabIndex = 1;
             // 
             // label7
             // 
@@ -257,7 +258,7 @@
             label7.Location = new Point(911, 74);
             label7.Name = "label7";
             label7.Size = new Size(49, 20);
-            label7.TabIndex = 4;
+            label7.TabIndex = 9;
             label7.Text = "Cơ sở:";
             // 
             // label6
@@ -266,7 +267,7 @@
             label6.Location = new Point(574, 74);
             label6.Name = "label6";
             label6.Size = new Size(75, 20);
-            label6.TabIndex = 3;
+            label6.TabIndex = 7;
             label6.Text = "Đến ngày:";
             // 
             // label5
@@ -275,7 +276,7 @@
             label5.Location = new Point(247, 74);
             label5.Name = "label5";
             label5.Size = new Size(65, 20);
-            label5.TabIndex = 2;
+            label5.TabIndex = 5;
             label5.Text = "Từ ngày:";
             // 
             // label4
@@ -284,7 +285,7 @@
             label4.Location = new Point(6, 74);
             label4.Name = "label4";
             label4.Size = new Size(78, 20);
-            label4.TabIndex = 1;
+            label4.TabIndex = 3;
             label4.Text = "Trạng thái:";
             // 
             // label3

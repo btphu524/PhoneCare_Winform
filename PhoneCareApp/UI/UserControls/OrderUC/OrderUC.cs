@@ -19,7 +19,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 {
     public partial class OrderUC : UserControl
     {
-        OrderServices _serviceOrder = new OrderServices();
+        OrderServices _serviceOrder;
         WorkplaceServices _serviceWorkplace = new WorkplaceServices();
         private int _selectedId = -1;
         private Employee _currentEmployee;
@@ -33,6 +33,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
         {
             InitializeComponent();
             _currentEmployee = currentEmployee;
+            _serviceOrder = new OrderServices(_currentEmployee);
         }
 
         private void OrderUC_Load(object sender, EventArgs e)
@@ -99,19 +100,37 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void LoadWorkplaces()
         {
-            var workplaces = _serviceWorkplace.GetAll();
-
-            workplaces.Insert(0, new WorkplaceDTO
+            if (_currentEmployee.Role == "Admin")
             {
-                WorkplaceId = 0,
-                Name = "-"
-            });
+                var workplaces = _serviceWorkplace.GetAll();
 
-            comboxWorkplace.DataSource = workplaces;
-            comboxWorkplace.DisplayMember = "Name";
-            comboxWorkplace.ValueMember = "WorkplaceId";
-            comboxWorkplace.SelectedIndex = 0;
+                workplaces.Insert(0, new WorkplaceDTO
+                {
+                    WorkplaceId = 0,
+                    Name = "-"
+                });
+
+                comboxWorkplace.DataSource = workplaces;
+                comboxWorkplace.DisplayMember = "Name";
+                comboxWorkplace.ValueMember = "WorkplaceId";
+                comboxWorkplace.SelectedIndex = 0;
+            }
+            else
+            {
+                var workplaces = _serviceWorkplace
+                    .GetAll()
+                    .Where(w => w.WorkplaceId == _currentEmployee.WorkplaceId)
+                    .ToList();
+
+                comboxWorkplace.DataSource = workplaces;
+                comboxWorkplace.DisplayMember = "Name";
+                comboxWorkplace.ValueMember = "WorkplaceId";
+
+                comboxWorkplace.SelectedValue = _currentEmployee.WorkplaceId;
+                comboxWorkplace.Enabled = false;
+            }
         }
+
         private void LoadPageSize()
         {
             comboxPag.Items.Clear();

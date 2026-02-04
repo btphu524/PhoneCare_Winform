@@ -47,7 +47,7 @@
             // 
             // label1
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label1.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 12F);
             label1.Location = new Point(312, 126);
@@ -58,62 +58,62 @@
             // 
             // label2
             // 
-            label2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label2.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F);
             label2.Location = new Point(312, 426);
             label2.Name = "label2";
             label2.Size = new Size(86, 28);
-            label2.TabIndex = 1;
+            label2.TabIndex = 5;
             label2.Text = "Chức vụ:";
             // 
             // label3
             // 
-            label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label3.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 12F);
             label3.Location = new Point(312, 186);
             label3.Name = "label3";
             label3.Size = new Size(98, 28);
-            label3.TabIndex = 2;
+            label3.TabIndex = 1;
             label3.Text = "Tài khoản:";
             // 
             // label4
             // 
-            label4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label4.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 12F);
             label4.Location = new Point(312, 246);
             label4.Name = "label4";
             label4.Size = new Size(98, 28);
-            label4.TabIndex = 3;
+            label4.TabIndex = 2;
             label4.Text = "Mật khẩu:";
             // 
             // label5
             // 
-            label5.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label5.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 12F);
             label5.Location = new Point(312, 306);
             label5.Name = "label5";
             label5.Size = new Size(63, 28);
-            label5.TabIndex = 4;
+            label5.TabIndex = 3;
             label5.Text = "Email:";
             // 
             // label6
             // 
-            label6.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label6.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 12F);
             label6.Location = new Point(312, 366);
             label6.Name = "label6";
             label6.Size = new Size(132, 28);
-            label6.TabIndex = 5;
+            label6.TabIndex = 4;
             label6.Text = "Số điện thoại:";
             // 
             // txtFullName
             // 
-            txtFullName.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            txtFullName.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtFullName.BackColor = Color.White;
             txtFullName.Font = new Font("Segoe UI", 12F);
             txtFullName.Location = new Point(480, 124);
@@ -121,11 +121,11 @@
             txtFullName.Name = "txtFullName";
             txtFullName.ReadOnly = true;
             txtFullName.Size = new Size(491, 30);
-            txtFullName.TabIndex = 6;
+            txtFullName.TabIndex = 7;
             // 
             // txtUsername
             // 
-            txtUsername.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            txtUsername.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtUsername.BackColor = Color.White;
             txtUsername.Font = new Font("Segoe UI", 12F);
             txtUsername.Location = new Point(480, 184);
@@ -133,24 +133,24 @@
             txtUsername.Name = "txtUsername";
             txtUsername.ReadOnly = true;
             txtUsername.Size = new Size(491, 30);
-            txtUsername.TabIndex = 7;
+            txtUsername.TabIndex = 8;
             // 
             // txtPassword
             // 
-            txtPassword.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            txtPassword.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtPassword.BackColor = Color.White;
             txtPassword.Font = new Font("Segoe UI", 12F);
             txtPassword.Location = new Point(480, 244);
             txtPassword.Name = "txtPassword";
             txtPassword.ReadOnly = true;
             txtPassword.Size = new Size(491, 34);
-            txtPassword.TabIndex = 8;
+            txtPassword.TabIndex = 9;
             txtPassword.Text = "123456789";
             txtPassword.UseSystemPasswordChar = true;
             // 
             // txtEmail
             // 
-            txtEmail.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            txtEmail.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtEmail.BackColor = Color.White;
             txtEmail.Font = new Font("Segoe UI", 12F);
             txtEmail.Location = new Point(480, 304);
@@ -158,11 +158,11 @@
             txtEmail.Name = "txtEmail";
             txtEmail.ReadOnly = true;
             txtEmail.Size = new Size(491, 30);
-            txtEmail.TabIndex = 9;
+            txtEmail.TabIndex = 10;
             // 
             // txtPhone
             // 
-            txtPhone.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            txtPhone.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtPhone.BackColor = Color.White;
             txtPhone.Font = new Font("Segoe UI", 12F);
             txtPhone.Location = new Point(480, 364);
@@ -170,11 +170,11 @@
             txtPhone.Name = "txtPhone";
             txtPhone.ReadOnly = true;
             txtPhone.Size = new Size(491, 30);
-            txtPhone.TabIndex = 10;
+            txtPhone.TabIndex = 11;
             // 
             // txtRole
             // 
-            txtRole.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            txtRole.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtRole.BackColor = Color.White;
             txtRole.Font = new Font("Segoe UI", 12F);
             txtRole.Location = new Point(480, 424);
@@ -182,34 +182,36 @@
             txtRole.Name = "txtRole";
             txtRole.ReadOnly = true;
             txtRole.Size = new Size(491, 30);
-            txtRole.TabIndex = 11;
+            txtRole.TabIndex = 12;
             // 
             // btnEditPass
             // 
-            btnEditPass.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            btnEditPass.Anchor = AnchorStyles.Right;
             btnEditPass.Font = new Font("Segoe UI", 12F);
-            btnEditPass.Location = new Point(568, 561);
+            btnEditPass.Location = new Point(813, 558);
+            btnEditPass.MaximumSize = new Size(158, 40);
+            btnEditPass.MinimumSize = new Size(158, 40);
             btnEditPass.Name = "btnEditPass";
             btnEditPass.Size = new Size(158, 40);
-            btnEditPass.TabIndex = 12;
+            btnEditPass.TabIndex = 14;
             btnEditPass.Text = "Đổi mật khẩu";
             btnEditPass.UseVisualStyleBackColor = true;
             btnEditPass.Click += btnEditPass_Click;
             // 
             // label7
             // 
-            label7.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label7.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 12F);
             label7.Location = new Point(312, 488);
             label7.Name = "label7";
             label7.Size = new Size(65, 28);
-            label7.TabIndex = 13;
+            label7.TabIndex = 6;
             label7.Text = "Cơ sở:";
             // 
             // txtWorkplace
             // 
-            txtWorkplace.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            txtWorkplace.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtWorkplace.BackColor = Color.White;
             txtWorkplace.Font = new Font("Segoe UI", 12F);
             txtWorkplace.Location = new Point(480, 486);
@@ -217,7 +219,7 @@
             txtWorkplace.Name = "txtWorkplace";
             txtWorkplace.ReadOnly = true;
             txtWorkplace.Size = new Size(491, 30);
-            txtWorkplace.TabIndex = 14;
+            txtWorkplace.TabIndex = 13;
             // 
             // AccountUC
             // 

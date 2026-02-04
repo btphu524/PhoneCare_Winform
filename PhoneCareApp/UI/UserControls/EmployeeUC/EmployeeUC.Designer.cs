@@ -105,7 +105,7 @@
             lblMessage.AutoSize = true;
             lblMessage.Font = new Font("Segoe UI", 8F);
             lblMessage.ForeColor = Color.Red;
-            lblMessage.Location = new Point(1061, 35);
+            lblMessage.Location = new Point(121, 57);
             lblMessage.Name = "lblMessage";
             lblMessage.Size = new Size(177, 19);
             lblMessage.TabIndex = 5;
@@ -114,9 +114,10 @@
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(119, 27);
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtSearch.Location = new Point(121, 27);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(936, 27);
+            txtSearch.Size = new Size(1129, 27);
             txtSearch.TabIndex = 4;
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 
@@ -124,7 +125,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 10F);
-            label1.Location = new Point(30, 31);
+            label1.Location = new Point(32, 31);
             label1.Name = "label1";
             label1.Size = new Size(83, 23);
             label1.TabIndex = 3;
