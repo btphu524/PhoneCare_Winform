@@ -28,10 +28,10 @@ namespace PhoneCareApp.Services
                                            .AsNoTracking()
                                            .Include(e => e.Workplace);
 
-            if (_currentUser.Role == "Manager")
+            if (_currentUser.Role == "manager")
                 query = query.Where(e => e.WorkplaceId == _currentUser.WorkplaceId &&
                                          e.EmployeeId != _currentUser.EmployeeId &&
-                                         e.Role != "Admin");
+                                         e.Role != "admin");
 
             return query
                     .OrderBy(e => e.IsDeleted)
@@ -87,12 +87,12 @@ namespace PhoneCareApp.Services
                                            .Include(e => e.Workplace);
 
             // Phân quyền giống GetAll
-            if (_currentUser.Role == "Manager")
+            if (_currentUser.Role == "manager")
             {
                 query = query.Where(e =>
                     e.WorkplaceId == _currentUser.WorkplaceId &&
                     e.EmployeeId != _currentUser.EmployeeId &&
-                    e.Role != "Admin"
+                    e.Role != "admin"
                 );
             }
 
@@ -133,7 +133,6 @@ namespace PhoneCareApp.Services
             using var db = new PhoneCareDbContext();
             return db.Employees.Any(e =>
                 e.Username == username &&
-                !e.IsDeleted &&
                 (excludeId == -1 || e.EmployeeId != excludeId)
             );
         }
@@ -143,7 +142,6 @@ namespace PhoneCareApp.Services
             using var db = new PhoneCareDbContext();
             return db.Employees.Any(e =>
                 e.Email == email &&
-                !e.IsDeleted &&
                 (excludeId == -1 || e.EmployeeId != excludeId)
             );
         }
@@ -153,7 +151,6 @@ namespace PhoneCareApp.Services
             using var db = new PhoneCareDbContext();
             return db.Employees.Any(e =>
                 e.Phone == phone &&
-                !e.IsDeleted &&
                 (excludeId == -1 || e.EmployeeId != excludeId)
             );
         }

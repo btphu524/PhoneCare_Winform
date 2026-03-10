@@ -124,7 +124,7 @@ namespace PhoneCareApp.UI.UserControls.OrderUC
 
         private void LoadWorkplaces()
         {
-            if (_currentEmployee.Role == "Admin")
+            if (_currentEmployee.Role == "admin")
             {
                 var workplaces = _serviceWorkplace.GetAll();
 

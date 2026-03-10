@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
+using Microsoft.EntityFrameworkCore;
+using PhoneCareAPI.Models.DB;
 using PhoneCareApp.Models;
 using System;
 using System.Collections.Generic;
@@ -30,6 +32,7 @@ namespace PhoneCareApp.Data
         public DbSet<ServiceLevel> ServiceLevels => Set<ServiceLevel>();
         public DbSet<OrderHistory> OrderHistories => Set<OrderHistory>();
         public DbSet<OrderDetailHistory> OrderDetailHistories => Set<OrderDetailHistory>();
+        public DbSet<Developer> Developers => Set<Developer>();
 
 
         // Config DB structure
@@ -275,6 +278,25 @@ namespace PhoneCareApp.Data
                     .HasDefaultValueSql("GETDATE()");
 
                 d.HasIndex(x => x.OrderDetailId);
+            });
+
+
+            // Deverlopers
+            modelBuilder.Entity<Developer>(d =>
+            {
+                d.HasKey(x => x.DevId);
+
+                d.Property(x => x.DevName)
+                    .IsRequired()
+                    .HasMaxLength(150);
+
+                d.Property(x => x.Email)
+                    .IsRequired()
+                    .HasMaxLength(150);
+
+                d.Property(x => x.Phone)
+                    .IsRequired()
+                    .HasMaxLength(20);
             });
 
 

@@ -22,6 +22,7 @@ namespace PhoneCareApp
         private Employee _currentEmployee;
         private Dictionary<ScreenType, UserControl> _screens = new();
         private bool _isLoggibgOut = false;
+        private HelpForm _helpForm;
 
         public MainForm(Employee employee)
         {
@@ -31,12 +32,12 @@ namespace PhoneCareApp
 
         private void MainForm_Load(object sender, EventArgs e)
         {
-            if (_currentEmployee.Role != "Admin" && _currentEmployee.Role != "Manager")
+            if (_currentEmployee.Role != "admin" && _currentEmployee.Role != "manager")
             {
                 mnuQuanTri.Visible = false;
             }
 
-            if (_currentEmployee.Role == "Manager")
+            if (_currentEmployee.Role == "manager")
             {
                 mnuQLCN.Visible = false;
             }
@@ -126,8 +127,18 @@ namespace PhoneCareApp
 
         private void mnuHoTro_Click(object sender, EventArgs e)
         {
-            HelpForm frm = new HelpForm();
-            frm.Show();
+            if (_helpForm == null || _helpForm.IsDisposed)
+            {
+                _helpForm = new HelpForm();
+                _helpForm.Show();
+            }
+            else
+            {
+                if (_helpForm.WindowState == FormWindowState.Minimized)
+                    _helpForm.WindowState = FormWindowState.Normal;
+
+                _helpForm.Activate();
+            }
         }
 
         private void MainForm_Resize(object sender, EventArgs e)

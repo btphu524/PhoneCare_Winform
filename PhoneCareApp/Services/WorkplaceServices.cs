@@ -94,7 +94,6 @@ namespace PhoneCareApp.Services
             using var db = new PhoneCareDbContext();
             return db.Workplaces.Any(w =>
                 w.Code == code &&
-                !w.IsDeleted &&
                 (excludeId == -1 || w.WorkplaceId != excludeId)
             );
         }
@@ -104,7 +103,6 @@ namespace PhoneCareApp.Services
             using var db = new PhoneCareDbContext();
             return db.Workplaces.Any(w =>
                 w.Address == address &&
-                !w.IsDeleted &&
                 (excludeId == -1 || w.WorkplaceId != excludeId)
             );
         }
@@ -114,7 +112,6 @@ namespace PhoneCareApp.Services
             using var db = new PhoneCareDbContext();
             return db.Workplaces.Any(w =>
                 w.HomePhone == phone &&
-                !w.IsDeleted &&
                 (excludeId == -1 || w.WorkplaceId != excludeId)
             );
         }
@@ -124,7 +121,6 @@ namespace PhoneCareApp.Services
             using var db = new PhoneCareDbContext();
             return db.Workplaces.Any(w =>
                 w.Hotline == phone &&
-                !w.IsDeleted &&
                 (excludeId == -1 || w.WorkplaceId != excludeId)
             );
         }

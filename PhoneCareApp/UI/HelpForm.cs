@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using PhoneCareApp.Data;
+using PhoneCareApp.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +18,18 @@ namespace PhoneCareApp.UI
         public HelpForm()
         {
             InitializeComponent();
+        }
+
+        private void HelpForm_Load(object sender, EventArgs e)
+        {
+            using var db = new PhoneCareDbContext();
+            var dev = db.Developers.AsNoTracking().FirstOrDefault();
+            if (dev != null)
+            {
+                lblDevName.Text = dev.DevName;
+                lblDevEmail.Text = dev.Email;
+                lblDevPhone.Text = dev.Phone;
+            }
         }
     }
 }

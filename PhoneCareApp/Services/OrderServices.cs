@@ -36,7 +36,7 @@ namespace PhoneCareApp.Services
             using var db = new PhoneCareDbContext();
             return db.Employees
                     .AsNoTracking()
-                    .Where(e => e.Role == "Technician")
+                    .Where(e => e.Role == "technician")
                     .Select(e => new EmployeeDTO
                     {
                         EmployeeId = e.EmployeeId,
@@ -97,7 +97,7 @@ namespace PhoneCareApp.Services
                 .Include(o => o.Employee)
                 .Include(o => o.Status);
 
-            if (_currentUser.Role != "Admin")
+            if (_currentUser.Role != "admin")
                 query = query.Where(o => o.WorkplaceId == _currentUser.WorkplaceId);
 
             // Search
